@@ -1,0 +1,142 @@
+---
+title: "Session 1 — A CLI Tool with a Custom File Format"
+session: 1
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Build a CLI app with a custom binary or text file format for
+            storing the collection**;
+            same app but storing as a flat CSV manually (no library);
+            *add a second entity and handle the relationship in the file format*
+Concepts:   CLI design, custom file formats, data representation decisions,
+            the cost of inventing your own format
+Notes:      Domain chosen here and fixed for the booklet. The pain of the
+            custom format is deliberate — it motivates everything that follows.
+            Don't hide the awkwardness.
+--->
+
+::: {.callout-tip title="Coach's note"}
+Two things to do before writing any code. First: help the student choose a
+domain and stick with it. It should have 2–3 natural entities (for recipes:
+Recipe, Ingredient, Category) and be something the student finds genuinely
+interesting. Second: do not hint at JSON or databases yet. The point of the
+custom format is that it feels right at first and becomes awkward fast. The
+awkwardness is the lesson, not something to avoid.
+:::
+
+## Review
+
+*(No previous session — this is the start of the project.)*
+
+Before writing any code, make a decision: what are you building a collection
+of? Choose a domain that interests you:
+
+- Recipes: Recipe, Ingredient, Category
+- Music: Track, Album, Artist
+- Sports: Match, Team, Player
+- Trees: Species, Sighting, Location
+- Something else entirely
+
+The worked examples in this booklet use **recipes**. Wherever you see
+"recipe," substitute your own domain's primary entity.
+
+Choose now. The same domain stays with you for all 14 sessions.
+
+## Alternatives
+
+How do you store data between program runs? You need persistence — a way for
+your program to remember what was added in a previous session. Options:
+
+- Write everything to a text file you design yourself
+- Use a standard format like CSV or JSON
+- Use a database
+
+Start with the first option. Not because it is the best choice — you will
+find out exactly why it is not — but because building it yourself makes the
+alternatives meaningful when you encounter them.
+
+## What This Opens Up
+
+Your program will need to:
+- Add a new item to the collection
+- List all items
+- Show details of a specific item
+- Save the collection so it persists between runs
+
+All of that requires a file format: a way to write your data to disk and read
+it back. You are going to invent one.
+
+## New Task
+
+**Build a CLI tool with a custom file format for storing your collection.**
+
+Design a simple text format. For recipes, something like:
+
+```
+---
+name: Pasta Carbonara
+category: Italian
+servings: 4
+ingredients: 200g spaghetti, 150g pancetta, 3 eggs, 50g parmesan
+---
+name: Greek Salad
+category: Mediterranean
+servings: 2
+ingredients: 2 tomatoes, 1 cucumber, 100g feta, olives
+```
+
+Write a program with these commands:
+
+```bash
+python recipes.py add          # prompt for details, append to file
+python recipes.py list         # show all recipe names
+python recipes.py show "Pasta Carbonara"  # show full details
+```
+
+```python
+import sys
+
+DATA_FILE = "recipes.txt"
+
+def parse_file(filename):
+    recipes = []
+    try:
+        with open(filename, 'r') as f:
+            current = {}
+            for line in f:
+                line = line.strip()
+                if line == '---':
+                    if current:
+                        recipes.append(current)
+                        current = {}
+                elif ':' in line:
+                    key, _, value = line.partition(':')
+                    current[key.strip()] = value.strip()
+            if current:
+                recipes.append(current)
+    except FileNotFoundError:
+        pass
+    return recipes
+
+def save_file(filename, recipes):
+    with open(filename, 'w') as f:
+        for recipe in recipes:
+            f.write('---\n')
+            for key, value in recipe.items():
+                f.write(f'{key}: {value}\n')
+```
+
+Implement `add`, `list`, and `show`. Make sure the round-trip works: add a
+recipe, quit, run the program again, and list it.
+
+Notice what the format cannot handle easily: what if a recipe name contains
+a colon? What if an ingredient description spans multiple lines? These are
+not bugs to fix now — they are friction to notice.
+
+---
+
+*Extension: Add a second entity — for recipes, add an Ingredient entity that
+has its own fields (name, unit, quantity). Store the relationship between
+a Recipe and its Ingredients in your file format. Notice how much more
+complicated the format becomes.*

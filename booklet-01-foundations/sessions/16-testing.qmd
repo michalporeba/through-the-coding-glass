@@ -1,0 +1,146 @@
+---
+title: "Session 16 — Testing"
+session: 16
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Write a test suite covering 2–3 earlier programs of the student's
+            choice; seeded-bug variant: a bug is planted in an earlier program,
+            student writes a failing test that pinpoints it, then fixes it**;
+            open choice of which programs to test;
+            *add edge-case tests the student missed first time round (empty
+            input, single-element stack, zero-frequency Huffman input)*
+Concepts:   testing as specification, regression protection, red-green-fix
+            workflow, edge cases
+Notes:      True capstone. Explicitly asks the student to revisit earlier work
+            with a critical eye — closes the loop on the "alternatives
+            discussion" habit from every session's Beat 2, now made formal and
+            code-backed. Closing line: "every session you discussed whether a
+            solution was good — now you can prove it."
+--->
+
+::: {.callout-tip title="Coach's note"}
+The closing line of the session is important: "every session you discussed
+whether a solution was good — now you can prove it." This makes explicit
+the connection between the alternatives discussion that has been running
+throughout the booklet and formal testing. The seeded-bug variant is
+especially valuable if available: watching a test fail for a specific reason,
+then passing after a fix, is the red-green-fix loop in its simplest form.
+:::
+
+## Review
+
+Look back at every session. Each one ended with a "New Task." Each one began
+with a "Review" of the previous task. The question in Review was always the
+same: does it work? Is it right?
+
+You answered that question by reading the code, running it, and thinking about
+it. That is a reasonable approach for a short program in a single session.
+It is not a reliable approach for code that needs to be maintained, extended,
+or handed to someone else.
+
+## Alternatives
+
+There are two ways to know your code is correct:
+
+1. Convince yourself by reading it and running it on a few examples
+2. Write down the examples as tests that can be run automatically
+
+The first is fast and fragile — it depends on you being in the right state of
+mind, on the right day, thinking of the right examples. The second is slower
+to write but can be run any time, by anyone, without thinking about it.
+
+Tests are not just a safety net — they are a specification. A test says: "given
+this input, this is the correct output." Before you write the code, the test
+tells you what "done" means. After you write the code, the test tells you if
+it still means the same thing.
+
+## What This Opens Up
+
+You have built programs across 15 sessions. Each one was reviewed and
+discussed. Now you formalise that review: write tests that express what you
+believed to be true about the programs, and see if the programs agree.
+
+## New Task
+
+**Write a test suite for at least two of your earlier programs.**
+
+Choose programs you care about. Good candidates:
+- The RPN calculator (Sessions 8–11): many edge cases to test
+- The Huffman encoder (Session 15): round-trip correctness is the key property
+- The stack (Session 10): boundary conditions (empty stack, single element)
+- The file reader (Sessions 4, 11): missing file, empty file
+
+Use Python's built-in `unittest` module:
+
+```python
+import unittest
+from calculator import calculate
+
+class TestCalculator(unittest.TestCase):
+
+    def test_simple_addition(self):
+        self.assertEqual(calculate("3 4 +"), 7.0)
+
+    def test_chain_operations(self):
+        self.assertEqual(calculate("5 1 2 + 4 * + 3 -"), 14.0)
+
+    def test_division(self):
+        self.assertAlmostEqual(calculate("10 3 /"), 3.333, places=2)
+
+    def test_division_by_zero(self):
+        with self.assertRaises(ValueError):
+            calculate("10 0 /")
+
+    def test_empty_expression(self):
+        with self.assertRaises((ValueError, IndexError)):
+            calculate("")
+
+    def test_unknown_token(self):
+        with self.assertRaises(ValueError):
+            calculate("3 foo +")
+
+if __name__ == '__main__':
+    unittest.main()
+```
+
+Run the tests: `python -m pytest test_calculator.py` or
+`python test_calculator.py`.
+
+---
+
+**Seeded-bug variant:** ask your coach to introduce a subtle bug into one of
+your earlier programs — an off-by-one error in the Huffman tree, a wrong
+condition in the stack's `is_empty`, a boundary error in Base64 padding.
+Your task: write a test that fails because of the bug, then fix the bug
+and make the test pass. This is the red-green-fix cycle.
+
+---
+
+*Extension: Go back to your tests and think about what you did not test.
+What happens with:
+- An empty string passed to the Huffman encoder?
+- A single-element stack when you call `pop()` twice?
+- A Huffman frequency table where all characters appear equally often?
+- RLE encoding an empty string?
+
+Write tests for the cases you missed. Do any of them fail? If so, is the
+failure in the test expectation or in the code?*
+
+::: {.callout-note title="The end of the beginning"}
+Every session in this booklet, you discussed whether a solution was good —
+in "Alternatives" at the start and by reading the code you wrote. Now you
+have a way to prove it.
+
+Testing does not make programs correct. It makes correctness *visible* — now
+and in the future, for you and for anyone else who touches the code. That is
+the last idea this booklet wanted to give you, and you have arrived at it by
+building everything that made it necessary.
+
+Booklet 2, *Curiouser and Curiouser*, takes one continuous project from a
+command-line tool all the way to a deployed web application. The question
+there is not "what does a computer do with data?" but "how do you build
+something that works in the real world?" Same four-beat structure. New set
+of problems. Same habit of asking whether the solution is good.
+:::

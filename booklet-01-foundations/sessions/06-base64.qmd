@@ -1,0 +1,111 @@
+---
+title: "Session 6 — Base64"
+session: 6
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Base64 encode and decode at bit level**;
+            Base64 a small binary file and verify round-trip;
+            *measure ~33% size overhead and discuss why the trade is still
+            worth it (email, URLs, JSON payloads)*
+Concepts:   bit grouping/regrouping, size vs compatibility tradeoff
+Notes:      Pair explicitly with Session 5 as "shrink vs grow" — name this
+            contrast in the text.
+--->
+
+::: {.callout-tip title="Coach's note"}
+The pairing with Session 5 is the lesson: RLE makes data smaller (sometimes);
+Base64 makes data bigger (always). Yet Base64 is enormously widely used. Why?
+Because the constraint is not size — it is compatibility. Binary data cannot
+safely travel through systems designed for text. The size penalty is the price
+of safe transit. Make the student feel the logic of that trade before showing
+the implementation.
+:::
+
+## Review
+
+RLE from Session 5 was a compression algorithm — in the right conditions, it
+made data smaller. It could be reversed perfectly. The data before and after
+encoding are semantically identical; the encoded form just takes less space
+(sometimes).
+
+What is the encoded form made of? Characters. Digits and letters. Text.
+
+## Alternatives
+
+RLE trades size for repetition. It assumes that data has runs to exploit.
+Natural language does not — RLE on English prose often makes it *bigger*.
+
+So: when you need to reduce size, you need a smarter algorithm. Session 15
+covers one (Huffman encoding). But reducing size is not the only reason to
+transform data. What if the problem is not size but *what characters appear*?
+
+## What This Opens Up
+
+Some systems — email servers, URLs, JSON, HTML — were built for text. They
+handle the visible characters (letters, digits, punctuation) reliably. They
+do not handle arbitrary binary data (images, audio, compressed files) reliably
+— they may corrupt it, strip bytes, or refuse it entirely.
+
+Base64 solves this by representing arbitrary binary data using only 64
+characters that every text system can handle. The cost: roughly 33% overhead.
+The benefit: your binary data arrives intact no matter what text-handling
+system it passes through.
+
+## New Task
+
+**Implement Base64 encoding and decoding at the bit level.**
+
+> Why no built-in? Because the bit-grouping and regrouping is the lesson.
+> Once you have done it yourself, `import base64` is just shorthand.
+
+Base64 takes 3 bytes at a time (24 bits), splits them into four 6-bit groups,
+and maps each group to a character from a 64-character alphabet.
+
+```
+Alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+Padding:  =  (used when input is not a multiple of 3 bytes)
+```
+
+```python
+ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
+def base64_encode(data: bytes) -> str:
+    result = []
+    # process 3 bytes at a time
+    for i in range(0, len(data), 3):
+        chunk = data[i:i+3]
+        # combine bytes into a single integer
+        combined = 0
+        for byte in chunk:
+            combined = (combined << 8) | byte
+        # extract 6-bit groups (left to right)
+        pad = 3 - len(chunk)
+        combined <<= (pad * 8)   # pad missing bytes on the right
+        for shift in [18, 12, 6, 0]:
+            if shift == 0 and pad > 0:
+                result.append('=')
+            elif shift == 6 and pad > 1:
+                result.append('=')
+            else:
+                result.append(ALPHABET[(combined >> shift) & 0x3F])
+    return ''.join(result)
+```
+
+Write `base64_decode(text: str) -> bytes` as well. Test:
+
+```python
+encoded = base64_encode(b"Man")
+assert encoded == "TWFu"
+assert base64_decode(encoded) == b"Man"
+```
+
+---
+
+*Extension: Encode a small image file (e.g. a tiny PNG) and measure the
+size before and after. Confirm the overhead is close to 33% and explain
+arithmetically why it must be: 3 bytes in → 4 characters out, so the
+ratio is always 4/3. Then discuss: emails send images as attachments; URLs
+embed small images as `data:` URIs. In both cases, Base64 is the mechanism.
+Why is the size penalty worth it?*

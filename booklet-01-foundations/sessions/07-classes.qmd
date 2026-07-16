@@ -1,0 +1,109 @@
+---
+title: "Session 7 — Classes and Encapsulation"
+session: 7
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Bank account class: balance, deposit, withdraw (withdraw must
+            refuse to go negative)**;
+            simple inventory/character class (items, health, use_item);
+            *add a transaction history attribute and a method to print it*
+Concepts:   classes, encapsulation, state + behaviour together, why not
+            just a dict
+Notes:      "Memory objects" session. Callback: "remember the calculator's
+            malformed-input problem? Encapsulation is one way to prevent
+            bad state happening at all."
+--->
+
+::: {.callout-tip title="Coach's note"}
+The question to provoke at the start: "could you do this with a dict?" The
+answer is yes — and then ask what the dict cannot prevent. A dict cannot stop
+you setting `account['balance'] = -1000`. A class with a withdraw method can
+refuse. That is encapsulation — not a design pattern but a decision about what
+code is allowed to change the state. The malformed-input callback comes in
+Session 8 and 11; plant the seed here.
+:::
+
+## Review
+
+Look at any function from the previous sessions. Each one takes input and
+returns output. The function itself has no memory — call it twice with the
+same input and you get the same output. It does not remember previous calls.
+
+Is that always what you want? In the Base64 encoder, yes. In a bank account,
+no.
+
+## Alternatives
+
+You could represent a bank account as a dictionary:
+
+```python
+account = {"owner": "Alice", "balance": 100}
+account["balance"] -= 200  # now -100
+```
+
+That works. But it does not stop you putting the balance negative. It does
+not enforce any rules at all — anyone who has access to the dict can set any
+value to anything.
+
+You could add a function: `withdraw(account, amount)` that checks the balance.
+But that is discipline, not structure. Someone else (or you, in a hurry) can
+still bypass the function.
+
+## What This Opens Up
+
+You need a way to keep data and the rules about that data together, and to
+prevent code outside the pair from breaking the rules. That is what a class
+is: data and behaviour bundled together, with the bundle in control of what
+can change.
+
+## New Task
+
+**Build a `BankAccount` class.**
+
+It must have:
+- An `__init__` method setting the owner name and an initial balance (default 0)
+- A `deposit(amount)` method that increases the balance
+- A `withdraw(amount)` method that decreases the balance *but refuses if it
+  would go negative*, printing an error message instead
+- A `balance` property that returns the current balance
+- A `__str__` method that returns something like `"Alice's account: £150"`
+
+```python
+class BankAccount:
+    def __init__(self, owner, initial_balance=0):
+        self._owner = owner
+        self._balance = initial_balance
+
+    def deposit(self, amount):
+        self._balance += amount
+
+    def withdraw(self, amount):
+        if amount > self._balance:
+            print(f"Refused: cannot withdraw £{amount}, balance is only £{self._balance}")
+            return False
+        self._balance -= amount
+        return True
+
+    @property
+    def balance(self):
+        return self._balance
+
+    def __str__(self):
+        return f"{self._owner}'s account: £{self._balance}"
+```
+
+Test it: make a deposit, a valid withdrawal, and a withdrawal that should fail.
+Then try to set `account._balance = -1000` directly — it works (Python does not
+truly prevent it), but the convention of the leading underscore signals
+"do not do this from outside the class."
+
+---
+
+*Extension: Add a `_transactions` list as a private attribute. Append a record
+to it each time deposit or withdraw is called (successful withdrawals only, or
+all attempts — your choice, but decide and be consistent). Write a
+`print_history()` method that displays the transaction log. How would you
+represent each transaction? A dict? A named tuple? A small class? Consider
+what you actually need before choosing.*

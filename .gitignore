@@ -1,0 +1,15 @@
+# Quarto output
+_book/
+.quarto/
+*_files/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db

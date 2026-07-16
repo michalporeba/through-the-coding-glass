@@ -1,0 +1,111 @@
+---
+title: "Session 3 — Numbers, Characters, and Encoding"
+session: 3
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Manual binary + hex conversion (no built-ins), ROT13 via ord/chr**;
+            Caesar cipher generalised + decoder;
+            ASCII explorer (char → bin/dec/hex/printable?);
+            *reverse/upcase a string with accents or emoji and explain what breaks*
+Concepts:   number bases, encoding, ASCII, ord/chr, intro to Unicode problem
+Notes:      Typical start for experienced students.
+            Italic extension is a teaser for Unicode pain — not meant to be
+            fully solved here.
+--->
+
+::: {.callout-tip title="Coach's note"}
+This is where most students begin. Sessions 1 and 2 are warm-ups; this is
+the first session that teaches something computers actually do that is not
+visible from the surface. The key moment is `ord('A')` — when the student
+sees that a character is a number, a door opens. Everything else in this
+booklet follows from that.
+:::
+
+## Review
+
+*(If you did Sessions 1 and 2: look at your functions from Session 2.
+Does each function do exactly one thing? Does the name tell you what it does?
+If you started here: welcome — Sessions 1 and 2 are optional groundwork.)*
+
+## Alternatives
+
+Consider: how does a computer store the letter `'A'`? It cannot store a
+shape — it can only store numbers. So somewhere, there must be an agreement
+about which number represents which letter.
+
+That agreement is called an *encoding*. The simplest widely-used one is
+ASCII, which assigns numbers 0–127 to the characters that early computers
+needed: letters, digits, punctuation, and some control codes.
+
+Could the assignment have been different? Absolutely — it is arbitrary. It
+*is* different in some older systems (EBCDIC, for example, puts letters in
+a completely different order). The agreement is the encoding; the number is
+just a number.
+
+## What This Opens Up
+
+Once you know that a character is a number, you can do arithmetic on it.
+`ord('A')` is 65. `ord('B')` is 66. Adding 1 to the number for `'A'` gives
+you `'B'`. Subtracting 32 from a lowercase letter gives you the uppercase
+version. And you can represent any number in any base — including binary
+(base 2) and hexadecimal (base 16).
+
+## New Task
+
+**Part 1: Manual number-base conversion**
+
+Write functions to convert a positive integer to binary and to hexadecimal,
+*without using Python's built-in `bin()`, `hex()`, or `format()` functions*.
+
+> Why no built-in? Because the algorithm is the lesson. Once you have written
+> it yourself, `bin()` is just shorthand for something you understand.
+
+```python
+def to_binary(n):
+    # divide repeatedly by 2, collect remainders
+    ...
+
+def to_hex(n):
+    # divide repeatedly by 16, map remainders to hex digits
+    digits = "0123456789ABCDEF"
+    ...
+```
+
+Check your results: `to_binary(42)` should give `"101010"`.
+`to_hex(255)` should give `"FF"`.
+
+**Part 2: ROT13 using `ord` and `chr`**
+
+ROT13 rotates each letter 13 positions through the alphabet. `'A'` becomes
+`'N'`, `'B'` becomes `'O'`, and so on. Applying ROT13 twice returns the
+original, which makes it its own inverse.
+
+Write `rot13(text)` using `ord()` and `chr()` arithmetic — no string
+replacement methods, no lookup tables.
+
+```python
+def rot13(text):
+    result = []
+    for char in text:
+        if 'A' <= char <= 'Z':
+            # shift within the uppercase range
+            rotated = chr((ord(char) - ord('A') + 13) % 26 + ord('A'))
+            result.append(rotated)
+        elif 'a' <= char <= 'z':
+            rotated = chr((ord(char) - ord('a') + 13) % 26 + ord('a'))
+            result.append(rotated)
+        else:
+            result.append(char)
+    return ''.join(result)
+```
+
+Check: `rot13(rot13("Hello, World!"))` should give back `"Hello, World!"`.
+
+---
+
+*Extension: Try `text.upper()` on a string that contains an accented character
+like `'café'` or an emoji like `'👋'`. What happens? Now try reversing the
+string — does the emoji survive? This is a preview of the Unicode problem.
+You do not need to fully solve it here; the point is to notice that it exists.*

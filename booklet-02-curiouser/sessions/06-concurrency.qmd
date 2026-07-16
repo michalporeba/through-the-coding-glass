@@ -1,0 +1,94 @@
+---
+title: "Session 6 — The Concurrency Problem"
+session: 6
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Demonstrate the concurrency problem: two clients connect
+            simultaneously and corrupt the data — make this visible and
+            reproducible**;
+            same but with a file-based store to show the problem is not
+            database-specific;
+            *try naive locking and show how it can deadlock*
+Concepts:   concurrency, race conditions, why shared mutable state is
+            dangerous, the limits of "just add a lock"
+Notes:      The student should be able to see the corruption happen, not
+            just be told it can. Design the exercise so it fails visibly.
+            Sets up Session 7.
+--->
+
+::: {.callout-tip title="Coach's note"}
+The student must see the corruption, not just be told it can happen. Design
+the exercise so it is observable: add a `time.sleep()` inside the write
+operation to widen the race window, run two clients simultaneously (two
+terminal windows, or use Python's `threading` module to simulate), and show
+that the data ends up wrong. The emotional impact of watching it happen is
+the lesson; the theoretical explanation is secondary.
+:::
+
+## Review
+
+The socket server from Session 5 handles one connection at a time. Try to
+connect two clients simultaneously — the second one waits until the first
+is done. That is a limitation, but also a protection: because only one client
+runs at a time, there is no risk of two clients interfering with each other.
+
+What if you fix the limitation by handling multiple connections concurrently?
+The protection disappears.
+
+## Alternatives
+
+Two ways to handle multiple connections:
+- **Threading:** spawn a thread per connection; all threads share the same
+  process memory
+- **Forking:** spawn a subprocess per connection; each has its own memory copy
+
+Threading is faster to set up but introduces shared state. Forking isolates
+state but is heavier. Both introduce the concurrency problem; they just make
+it appear in different forms.
+
+## What This Opens Up
+
+When two threads run simultaneously and both try to modify the same data,
+the result depends on which operation happens first — and you cannot control
+that from your code. This is a *race condition*: the correctness of the
+program depends on the timing of events you cannot predict or enforce.
+
+## New Task
+
+**Make the concurrency problem visible.**
+
+Add threading to your server so it can handle multiple connections at once:
+
+```python
+import threading
+
+def start_server(host='localhost', port=9000):
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    server.bind((host, port))
+    server.listen(5)
+
+    while True:
+        conn, addr = server.accept()
+        thread = threading.Thread(target=handle_connection, args=(conn,))
+        thread.start()
+```
+
+Now design an "ADD" operation that:
+1. Reads the current list of recipes from the database
+2. Sleeps for 100ms (simulating a slow operation)
+3. Appends the new recipe and saves
+
+Run two clients simultaneously that both try to add a recipe. What happens?
+Add 10 different recipes this way. How many end up in the database?
+
+---
+
+*Extension: Add a `threading.Lock` around the read-modify-write operation
+and re-run the test. Does the corruption stop? Now try to create a deadlock:
+add two resources (e.g. a "data lock" and an "index lock") and write code
+where Thread A acquires them in one order and Thread B in the reverse order.
+Run it and observe. A deadlock is when both threads wait for each other
+forever — the program freezes. Can you make it happen?*

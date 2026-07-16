@@ -1,0 +1,120 @@
+---
+title: "Session 10 — CLI and Web, Sharing One Core"
+session: 10
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Refactor the CLI and the web API to share the same data layer
+            and business logic — the interface is different, the core is the
+            same**;
+            same but add a third interface (e.g. a simple batch import script)
+            that also uses the shared core;
+            *draw the architecture as it now stands and identify where each
+            concern lives*
+Concepts:   separation of concerns, interface vs core, why the same logic
+            shouldn't be written twice, architecture without calling it
+            architecture
+Notes:      This is the conceptual payoff of building the same thing two
+            ways. The student should feel that "add a new interface" is now
+            easy because the core is cleanly separated.
+--->
+
+::: {.callout-tip title="Coach's note"}
+This is the most important architectural moment in the booklet. Before starting,
+ask the student: "if you wanted to add a third way to access your recipes —
+say, a batch import script — how much code would you copy?" If the answer is
+"most of it," the refactor is overdue. After the refactor, "add a third
+interface" should mean writing only the interface code. The core — database
+access, business rules — is shared. Draw this with the student: three boxes
+(CLI, API, batch) on top, one box (core) underneath.
+:::
+
+## Review
+
+You have two working interfaces to your recipe collection:
+- A CLI from Sessions 1–4 that reads arguments and prints text
+- A web API from Session 9 that reads HTTP requests and returns JSON
+
+Both talk to the same SQLite database. But how did you write them? Did you
+copy the database functions? Did you duplicate the business logic?
+
+If so, you now have the same code in two places. Change one, and you need to
+change the other. Add a bug to one, and it might not appear in the other.
+This is the classic problem of duplicated logic.
+
+## Alternatives
+
+There are two shapes a multi-interface application can take:
+
+**Copy-paste:** each interface has its own copy of the data access code.
+Quick to write; expensive to maintain.
+
+**Shared core:** the interfaces call the same functions, which live in a
+shared module. More structure upfront; trivial to add interfaces later.
+
+## What This Opens Up
+
+When the core is shared and the interface is separate, adding a new interface
+is just writing the interface. The core does not change. This is separation
+of concerns: the question "how do I access a recipe?" is answered once, in
+one place.
+
+## New Task
+
+**Refactor so that the CLI and API share one data layer.**
+
+Create a module `core.py` (or `database.py`) that contains all the functions
+that talk to the database:
+
+```python
+# core.py
+import sqlite3
+
+DB_PATH = "recipes.db"
+
+def get_connection():
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+def list_all_recipes():
+    with get_connection() as conn:
+        return [dict(r) for r in conn.execute(
+            "SELECT id, name, category, servings FROM recipes ORDER BY name"
+        ).fetchall()]
+
+def get_recipe_by_id(recipe_id):
+    with get_connection() as conn:
+        row = conn.execute(
+            "SELECT * FROM recipes WHERE id = ?", (recipe_id,)
+        ).fetchone()
+        return dict(row) if row else None
+
+def create_recipe(name, category, servings, ingredients=None):
+    with get_connection() as conn:
+        cursor = conn.execute(
+            "INSERT INTO recipes (name, category, servings) VALUES (?, ?, ?)",
+            (name, category, servings)
+        )
+        return cursor.lastrowid
+
+def delete_recipe(recipe_id):
+    with get_connection() as conn:
+        conn.execute("DELETE FROM recipes WHERE id = ?", (recipe_id,))
+```
+
+Update `cli.py` to import from `core`. Update `api.py` to import from `core`.
+Neither file should contain any SQL.
+
+Now add a `batch_import.py` that reads a CSV file and imports all rows using
+`create_recipe()`. Count the lines you wrote: it should be mostly the CSV
+parsing, with `create_recipe()` calls at the end.
+
+---
+
+*Extension: Draw the current architecture. Three boxes at the top (CLI, API,
+batch import); one box in the middle (core); one box at the bottom (SQLite
+database). Each arrow represents a function call or database query. Where
+does each concern live? What would need to change if you switched from SQLite
+to PostgreSQL? (Answer: only `core.py`.)*

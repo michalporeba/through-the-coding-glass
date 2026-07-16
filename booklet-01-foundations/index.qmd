@@ -1,0 +1,175 @@
+---
+title: "Preface"
+---
+
+# Beyond the Prompt
+
+There is a thing that generative AI cannot do.
+
+It can produce working code — often good code, sometimes surprisingly elegant
+code — faster than most humans can type. Ask it to sort a list, parse a file,
+build a simple web server, and it will deliver. For many tasks, this is
+genuinely useful, and there is no shame in using it.
+
+But there is a question that comes before all of those tasks, and one that
+comes after, and AI cannot answer either of them well.
+
+The question that comes before: *What should I actually build?* Not the
+implementation — the shape of it. What data structure fits this problem? What
+are the failure modes? Is this a sorting problem or a search problem? Is
+the bottleneck in reading data or processing it? These are not questions
+that yield to a prompt. They require a mental model of how computers work,
+how programs execute, what structures exist and why.
+
+The question that comes after: *Is this right?* Not "does it run" — it ran.
+But does it handle empty input? Does it do what I think when the data has
+accents in it? Does it slow to a crawl when the list has a million entries
+instead of ten? You cannot evaluate code you do not understand. You cannot
+catch the edge case you cannot imagine.
+
+This booklet is not about producing code. It is about building the internal
+model that lets you understand the code you produce — or that AI produces
+for you — and judge whether it is correct, efficient, and fit for purpose.
+
+---
+
+## What this booklet is
+
+A series of short sessions, each built around a small coding exercise.
+The exercises are chosen to illuminate specific computer science and
+software engineering ideas — the ideas drive the sessions, and Python
+is the vehicle. You will learn just enough Python to do each task. You
+will not be learning Python comprehensively.
+
+By the end you will have:
+
+- Written programs that manipulate bits, bytes, characters, and files
+- Built data structures from scratch and understood why they have the
+  shapes they do
+- Seen compression, encoding, search, and pathfinding ideas applied to
+  real problems
+- Developed the habit of asking "is there a better way?" and sometimes
+  knowing the answer
+- Written tests that prove your code works, including tests that catch
+  bugs you didn't know you had
+
+This is **Booklet 1** of a planned series called *Through the Coding Glass*.
+The title is a nod to Alice stepping through the looking glass into a world
+where things are stranger, more interesting, and more powerful the deeper
+you go. Each booklet takes you further in. This one is the moment of crossing
+over.
+
+---
+
+## What this booklet is not
+
+It is not a comprehensive Python course. It is not a reference. It is not
+a collection of programming puzzles disconnected from each other. And it is
+not a substitute for reading more, thinking more, and writing more code than
+this booklet contains.
+
+It is a starting point, deliberately structured so that each session opens
+a door the previous one didn't show existed.
+
+---
+
+## The "no shortcuts" rule
+
+Several exercises in this booklet ask you not to use a Python built-in that
+would solve the problem immediately. No `bin()` when converting to binary.
+No `base64` module when encoding in Base64. No `stack` library when you need
+a stack.
+
+This is not dogma. Each time the rule applies, the text will say why in one
+sentence. The reason is always the same in spirit: you cannot understand what
+a tool does if you have never done the thing yourself. Once you have built it
+by hand, using the built-in is fine — you will use it knowing what is
+happening underneath.
+
+---
+
+## The four-beat structure
+
+Every session in this booklet follows the same shape. This is not just
+organisational tidiness — it is how the material is meant to be used.
+
+**1. Review**
+Look at the previous session's solution together. What did you write? Does it
+work? Is it clear?
+
+**2. Alternatives**
+Could it have been done differently? Is there a version that is shorter,
+faster, more readable, or more robust? Neither the original nor the
+alternative is necessarily better — the question is the point.
+
+**3. What this opens up**
+The solution you reviewed exposes something: a limitation, an edge case, a
+natural next question. This is the hook for the new session. The new concept
+is not introduced from nowhere — it grows out of something you already built.
+
+**4. New task**
+The next exercise. Tied to the new concept. Self-contained enough to attempt
+in one sitting.
+
+If you are working through this book with a coach, the four headings structure
+your session together. If you are working alone, they are checkpoints: read
+the review, think about alternatives before reading what the book says, notice
+what the opening-up section is pointing at before you see the new task.
+
+---
+
+## Task notation
+
+Throughout this booklet, tasks are marked as follows:
+
+- **Bold** — the primary task. This is the one you should do.
+- Normal weight — an alternative: a different path to the same concept.
+  Useful if you want variety on a second pass, or if your coach is using
+  this material with multiple students.
+- *Italic* — an extension: a stretch or depth addition to the core task,
+  not a substitute. Do it if you want to go further; skip it if you want
+  to move on.
+
+---
+
+## How to use this book
+
+**With a coach:** each session is designed for about 30–45 minutes together.
+The coach leads the review and alternatives discussion; the student works on
+the new task between sessions (or in the session, depending on your setup).
+The four-beat structure is explicit so that any coach can replicate the method
+with their own students — this book is also a run-sheet.
+
+**Solo:** work at whatever pace suits you. Read the session, attempt the task,
+then come back to look at the alternatives before moving on. The extensions
+are there when you want to go deeper.
+
+**Time commitment:** 16 sessions (plus two optional warm-ups), each 30–45
+minutes. Under 10 hours total. Suitable for an hour a day for two weeks, once
+or twice a week for six to twelve weeks with a coach, or intensively over a
+few days.
+
+---
+
+## The series
+
+This is Booklet 1. It ends with you understanding what a computer is
+actually doing with data — encoding it, compressing it, structuring it,
+and searching it.
+
+Booklet 2, *Curiouser and Curiouser*, takes one continuous project — a small
+application you build from scratch — and develops it across 14 sessions from
+a CLI tool with a hand-rolled file format all the way to a deployed web
+application. Booklet 1 ends with understanding; Booklet 2 ends with something
+shipped.
+
+Booklet 3, *We're All Mad Here*, covers what happens when the real world hits
+your application: validation, authentication, observability, error handling
+at scale. That is where the production topics live — deliberately deferred
+until you have something worth making production-worthy.
+
+---
+
+The sessions begin on the next page. The first two are optional warm-ups —
+skip them if you are already comfortable writing loops, conditionals, and
+functions. Session 3 is where most students start.

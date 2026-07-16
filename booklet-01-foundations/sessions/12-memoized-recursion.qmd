@@ -1,0 +1,109 @@
+---
+title: "Session 12 — Recursion and Memoization"
+session: 12
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Memoized Fibonacci: write naive recursive version first, observe
+            it slow down, add dict cache**;
+            recursive "count change combinations" memoized;
+            *visualise the cache filling by printing memo state at each call,
+            then count how many calls are saved*
+Concepts:   recursion, memoization, dict as cache, why structure changes
+            behaviour not just style
+Notes:      Natural lead-in to complexity intuition — "watch it slow, then
+            watch the fix" does the Big-O lesson without a separate session.
+            Place immediately before Session 13.
+--->
+
+::: {.callout-tip title="Coach's note"}
+The sequence matters here. Write naive first. Run it on small inputs (5, 10, 20).
+Then run it on 35 and let the student wait. Then on 40 and stop them before
+they wait too long. Then add memoization and run it on 100. The visceral
+experience of "watched it slow down, then watched the fix" teaches complexity
+intuition more effectively than any diagram.
+:::
+
+## Review
+
+Sessions 8–11 built and refined a single calculator. Each session improved
+the design without breaking the behaviour. That is what refactoring looks
+like in practice: the same thing, better shaped.
+
+The calculator evaluates expressions by maintaining a stack — a sequence of
+pending values that it works through step by step. That is an iterative
+approach. There is another approach: break a problem into smaller versions
+of itself, solve those, and combine the results.
+
+## Alternatives
+
+Fibonacci defined iteratively:
+
+```python
+def fib_iterative(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+```
+
+Fibonacci defined recursively:
+
+```python
+def fib_recursive(n):
+    if n <= 1:
+        return n
+    return fib_recursive(n - 1) + fib_recursive(n - 2)
+```
+
+Both compute the same thing. The iterative version is fast; the recursive
+version is elegant but dangerously slow for large inputs. Why?
+
+## What This Opens Up
+
+The recursive version computes `fib(30)` by computing `fib(29)` and `fib(28)`.
+To compute `fib(29)`, it computes `fib(28)` and `fib(27)`. Notice that
+`fib(28)` is computed twice. The further down the tree you go, the more times
+each value is recomputed. For `fib(40)`, `fib(20)` is computed hundreds of
+thousands of times.
+
+The fix: store the result the first time you compute it. The next time it is
+needed, return the stored result instead of recomputing. A dict is the right
+structure for this — it maps inputs to outputs, and lookup is fast.
+
+## New Task
+
+**Implement Fibonacci with memoization.**
+
+First, run the naive version on inputs 10, 20, 30, 35. Record how long each
+takes (you can use `time.time()` around the call). Then memoize:
+
+```python
+def fib(n, memo={}):
+    if n in memo:
+        return memo[n]
+    if n <= 1:
+        return n
+    result = fib(n - 1, memo) + fib(n - 2, memo)
+    memo[n] = result
+    return result
+```
+
+Run the memoized version on 100, 500, 1000. Compare with the naive version
+at 35.
+
+::: {.callout-note}
+The `memo={}` default argument is a Python quirk: default dict arguments
+are shared across all calls to the function. This happens to be useful here
+(the cache persists between calls) but is a common source of bugs in other
+contexts. In production code you would use `functools.lru_cache` instead.
+:::
+
+---
+
+*Extension: Print the state of the memo dict at each recursive call —
+just `print(f"Computing fib({n}), memo size: {len(memo)}")`. Watch the
+cache fill. Count how many calls are made with and without memoization for
+`fib(10)`. The ratio is the speedup. Can you derive a formula for how many
+calls the naive version makes for `fib(n)`?*

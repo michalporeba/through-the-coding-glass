@@ -1,0 +1,91 @@
+---
+title: "Session 1 — Getting Started"
+session: 1
+optional: true
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **CLI greeting with parameter, conditional, loop**;
+            number-guessing game;
+            small CLI form with validation;
+            *extended FizzBuzz*
+Concepts:   variables, output, conditionals, loops, CLI args, git basics
+Notes:      Skip if student already fluent in loops/conditionals.
+            No functions or classes yet.
+            Git introduced as rollback safety net.
+--->
+
+::: {.callout-note title="Optional session"}
+Skip this session if you are already comfortable writing programs that use
+variables, conditionals, and loops. Session 3 is where most students begin.
+:::
+
+::: {.callout-tip title="Coach's note"}
+This session is for students who have never written a program, or who have
+only seen code in passing. The goal is not comprehensiveness — it is getting
+something running that does something visible. Introduce git here not as
+version control theory but as a safety net: "you can always go back."
+:::
+
+## Review
+
+*(No previous session to review — this is the first session.)*
+
+Start by checking that Python is installed and you can run a file from the
+terminal. Type `python --version` and confirm you see a number. If not, stop
+here and get Python installed.
+
+## Alternatives
+
+*(No previous solution to discuss — but introduce the idea now.)*
+
+The habit of asking "could this be done differently?" starts here, even before
+you have written anything. There are already multiple ways to print something
+to the screen in Python. We will use `print()`. Later you will see that there
+are others.
+
+## What This Opens Up
+
+Before writing anything, notice: a program takes input and produces output.
+Everything in this booklet is a variation on that theme. The question is always
+what form the input takes, what happens to it, and what form the output has.
+
+## New Task
+
+**Write a command-line program that greets a person by name.**
+
+The name should be passed as an argument when running the program:
+
+```
+python greet.py Alice
+```
+
+Should print:
+
+```
+Hello, Alice!
+```
+
+Add a condition: if no name is given, print `Hello, stranger!` instead.
+
+Then add a loop: greet five people whose names are in a list, one per line.
+
+**Before you start:** create a git repository for your work. After each step
+that works, commit it. The commit message does not need to be clever — `"greet
+one person"` is fine. The point is that you can always go back.
+
+---
+
+*Extension: Write FizzBuzz — print numbers 1 to 100, replacing multiples of 3
+with "Fizz", multiples of 5 with "Buzz", and multiples of both with
+"FizzBuzz". Then extend it: instead of hardcoding 3 and 5, accept the two
+divisors as command-line arguments.*
+
+```python
+# starter: reading a command-line argument
+import sys
+
+name = sys.argv[1] if len(sys.argv) > 1 else "stranger"
+print(f"Hello, {name}!")
+```

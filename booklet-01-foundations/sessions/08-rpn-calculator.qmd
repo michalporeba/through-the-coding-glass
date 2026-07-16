@@ -1,0 +1,110 @@
+---
+title: "Session 8 — The RPN Calculator"
+session: 8
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **RPN calculator using a plain array as stack, one function per
+            operation**;
+            same but operations passed as a list rather than typed
+            interactively;
+            *handle malformed input (mismatched operators/operands) gracefully*
+Concepts:   stacks conceptually (not yet abstracted), parsing, evaluation
+Notes:      Deliberately inelegant — this version exists to set up Sessions 9
+            and 10. Tell the student this explicitly.
+--->
+
+::: {.callout-tip title="Coach's note"}
+This session is deliberately rough. The calculator works, but the design has
+obvious problems — a long chain of `if/elif` for operators, a bare list used
+as a stack with no protection, no error handling. These problems are features,
+not bugs: Sessions 9 and 10 will fix them, and the fixes will mean more
+because the student has felt the problem first. Tell the student explicitly
+that this is the plan.
+:::
+
+## Review
+
+The `BankAccount` from Session 7 kept state between operations. It had an
+internal balance that changed over time. A `deposit` and then a `withdraw`
+are sequential — the second depends on the result of the first.
+
+That pattern — accumulate a result step by step through a sequence of
+operations — appears in many places. One of them is arithmetic evaluation.
+
+## Alternatives
+
+How do you evaluate `2 + 3 * 4`? In standard (infix) notation, you need
+to know operator precedence: multiplication before addition. The parentheses
+version `(2 + (3 * 4))` is unambiguous but verbose.
+
+Reverse Polish Notation (RPN) eliminates the ambiguity entirely by writing
+the operator after its operands: `2 3 4 * +`. You read left to right; when
+you hit an operator, you apply it to the two most recent numbers. No
+precedence rules needed.
+
+## What This Opens Up
+
+To evaluate RPN, you need a structure that remembers "the most recent thing"
+and can get to "the one before that" after you pop the most recent thing off.
+First in, last out. That is a stack.
+
+For now, we will use a plain Python list as our stack. Lists support `append`
+(push) and `pop`. That is all we need. But there is nothing stopping us
+from accidentally reading from the middle, or forgetting what the list
+represents, or using it for something else. We will come back to that problem
+in Session 10.
+
+## New Task
+
+**Build an RPN calculator using a plain list as a stack.**
+
+The calculator reads a line of input like `"3 4 + 2 *"`, processes each
+token left to right, pushes numbers onto the stack, and applies operators
+to the top two numbers.
+
+```python
+def calculate(expression):
+    stack = []
+    tokens = expression.split()
+
+    for token in tokens:
+        if token == '+':
+            b, a = stack.pop(), stack.pop()
+            stack.append(a + b)
+        elif token == '-':
+            b, a = stack.pop(), stack.pop()
+            stack.append(a - b)
+        elif token == '*':
+            b, a = stack.pop(), stack.pop()
+            stack.append(a * b)
+        elif token == '/':
+            b, a = stack.pop(), stack.pop()
+            stack.append(a / b)
+        else:
+            stack.append(float(token))
+
+    return stack[0]
+
+# test
+print(calculate("3 4 + 2 *"))   # (3 + 4) * 2 = 14
+print(calculate("5 1 2 + 4 * + 3 -"))  # 14
+```
+
+Get this working. Then notice what you do not like about it.
+
+::: {.callout-note}
+What happens if you type `"+"` with nothing on the stack? What if you enter
+`"3 4 5 +"` (one number left over)? What if you enter `"abc"`? None of these
+are handled. They crash in various ways. This is intentional — Session 11
+addresses error handling. For now, note where things could go wrong.
+:::
+
+---
+
+*Extension: What does malformed input look like? Try to enumerate the failure
+modes: too few operands, unrecognised token, leftover values on the stack.
+Don't fix them yet — just make a list. You will be asked to fix them in
+Session 11, and having already thought about the failure modes will make that
+session faster.*

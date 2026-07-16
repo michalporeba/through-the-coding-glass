@@ -1,0 +1,117 @@
+---
+title: "Session 14 — Shortest Path"
+session: 14
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Shortest path on the town map from Session 13c (Dijkstra,
+            simplified)**;
+            BFS-only shortest path on unweighted graph (legitimate easier
+            alternative for less experienced cohorts);
+            *compare the two approaches and explain when BFS alone is not enough*
+Concepts:   weighted graphs, greedy choice, complexity intuition
+Notes:      The unweighted/BFS version is a genuine alternative, not just
+            practice.
+--->
+
+::: {.callout-tip title="Coach's note"}
+This session requires Session 13c — the student should have a town map already
+built. Extend it with road distances before starting. The key intuition for
+Dijkstra is "always visit the cheapest unvisited node next" — the greedy
+choice. Ask the student: what goes wrong if you always visit the nearest
+neighbour instead of the globally cheapest unvisited node? Construct a small
+example where the greedy-neighbour approach gives the wrong answer; Dijkstra
+gives the right one.
+:::
+
+## Review
+
+Session 13c's BFS found the path with the fewest hops — it treated all roads
+as equal. Real roads are not equal: driving 10 km is not the same as driving
+100 km. When connections have different costs, "fewest hops" is not the same
+as "shortest path."
+
+Add distances to the town map from Session 13c:
+
+```python
+town_map = {
+    "Ayton":  [("Beeton", 4),  ("Ceeton", 2)],
+    "Beeton": [("Ayton", 4),   ("Deeton", 5)],
+    "Ceeton": [("Ayton", 2),   ("Eeeton", 3)],
+    "Deeton": [("Beeton", 5),  ("Feeton", 1)],
+    "Eeeton": [("Ceeton", 3),  ("Feeton", 6)],
+    "Feeton": [("Deeton", 1),  ("Eeeton", 6), ("Geeton", 2)],
+    "Geeton": [("Feeton", 2)],
+}
+```
+
+## Alternatives
+
+On an unweighted graph, BFS gives the shortest path (fewest hops). On a
+weighted graph, it does not — BFS ignores edge weights entirely.
+
+Dijkstra's algorithm generalises BFS for weighted graphs by always visiting
+the unvisited node with the lowest *cumulative cost* so far. It uses a
+priority queue instead of a plain queue: instead of "who has been waiting
+longest?" the question is "who is cheapest to reach right now?"
+
+## What This Opens Up
+
+Dijkstra is an example of a *greedy algorithm*: at each step, make the
+locally optimal choice (visit the cheapest unvisited node). For shortest
+paths on graphs with non-negative weights, greedy is globally optimal.
+That is not always true — many problems where greedy fails locally are
+the interesting cases — but for this problem it works.
+
+## New Task
+
+**Find the shortest path between two towns using Dijkstra's algorithm.**
+
+```python
+import heapq
+
+def dijkstra(graph, start, end):
+    # distances[town] = best known cost to reach town from start
+    distances = {town: float('inf') for town in graph}
+    distances[start] = 0
+    previous = {town: None for town in graph}
+
+    # priority queue: (cost, town)
+    queue = [(0, start)]
+
+    while queue:
+        cost, current = heapq.heappop(queue)
+
+        if current == end:
+            # reconstruct path
+            path = []
+            while current is not None:
+                path.append(current)
+                current = previous[current]
+            return cost, list(reversed(path))
+
+        if cost > distances[current]:
+            continue  # stale entry in the queue
+
+        for neighbour, weight in graph.get(current, []):
+            new_cost = cost + weight
+            if new_cost < distances[neighbour]:
+                distances[neighbour] = new_cost
+                previous[neighbour] = current
+                heapq.heappush(queue, (new_cost, neighbour))
+
+    return float('inf'), []  # no path found
+
+cost, path = dijkstra(town_map, "Ayton", "Geeton")
+print(f"Shortest path: {' → '.join(path)}, cost: {cost}")
+```
+
+Compare with the BFS result from Session 13c: are they different? Why?
+
+---
+
+*Extension: Run both BFS (hop count) and Dijkstra (weighted distance) on
+several pairs and compare. Find a pair where the fewest-hops path and the
+shortest-distance path are different routes. Explain why: a direct road with
+high cost vs a longer route with lower total cost.*

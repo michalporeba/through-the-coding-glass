@@ -1,0 +1,115 @@
+---
+title: "Preface"
+---
+
+# Curiouser and Curiouser
+
+Booklet 1 ended with understanding. You built programs that manipulate bits
+and bytes, explored encoding and compression, constructed data structures from
+scratch, and wrote tests that prove your code does what you think. You crossed
+from "I can write a loop" to "I understand what a computer is actually doing
+with data."
+
+This booklet ends with something shipped.
+
+By the final session you will have a real application — a CLI tool and a web
+interface sharing the same database — running on a real server at a real URL.
+Not a tutorial project. Not a skeleton you filled in. Something you built
+from the first line of code to the deployed process, understanding every layer
+as you added it.
+
+---
+
+## What this booklet is
+
+A single continuous project, built across 14 sessions. You start with the
+simplest possible thing — a command-line tool that stores data in a file you
+design yourself — and end with a deployed web application. Every session
+builds on the previous one. You never throw anything away; you extend,
+refactor, or migrate it.
+
+The project's domain is your choice. The worked examples in this booklet use
+a recipe collection. Choose something that interests you: a music library, a
+sports results tracker, a tree species catalogue, anything with 2–3 entities
+and some natural relationships between them. The concepts are the same
+regardless of the domain; the investment is higher when it is yours.
+
+---
+
+## What this booklet is not
+
+It is not a web development tutorial. It is not a database course. It is not
+a networking textbook. Each of those topics appears here — but only as far
+as the project requires, and only when the project's current state makes the
+need visible.
+
+The pattern is deliberate: the problem appears before the solution. You will
+feel the awkwardness of a custom file format before you see why JSON exists.
+You will watch concurrent clients corrupt your data before you see why
+queues exist. The friction is the lesson.
+
+---
+
+## How this differs from Booklet 1
+
+Booklet 1 was concept-driven: each session existed to illuminate a specific
+computer science idea, and the exercise was the vehicle. The concepts were
+the destination.
+
+Booklet 2 is project-driven: one application is the destination, and the
+concepts emerge from the problems that building it exposes. The coaching
+structure adapts slightly — the "what this opens up" beat becomes less "here
+is a new idea" and more "here is a problem our application now has."
+
+The four-beat session structure stays the same. The arc changes.
+
+---
+
+## The four-beat structure
+
+As in Booklet 1:
+
+1. **Review** — look at the previous session's work together
+2. **Alternatives** — other ways it could have been done
+3. **What this opens up** — the new problem the current state exposes
+4. **New task** — the next step in building the application
+
+If you are working with a coach, these headings structure your time together.
+If you are working alone, they are checkpoints — not just progress markers but
+thinking prompts. Do not skip the alternatives discussion just because there
+is no one to discuss it with. Think it through yourself; the habit is worth
+building.
+
+---
+
+## Task notation
+
+- **Bold** — primary task
+- Normal weight — alternative (a different path to the same concept)
+- *Italic* — extension (stretch or depth, not a substitute)
+
+---
+
+## Time commitment
+
+14 sessions, each 30–45 minutes. A little over 10 hours total. Some sessions
+(especially the deployment in Session 14) may take longer if your environment
+needs setup. Pace yourself accordingly.
+
+---
+
+## What comes after
+
+Booklet 3, *We're All Mad Here*, covers what happens when the real world hits
+your application: input validation, authentication, logging, error handling
+at scale, rate limiting. These topics were deliberately excluded here. Booklet 2
+builds something that works; Booklet 3 makes it production-worthy.
+
+The health check endpoint in Session 14's extension is a seed for that
+conversation. If you did the extension, you already have the first piece.
+
+---
+
+The sessions begin on the next page. Session 1 starts where every real project
+starts: with a choice about how to store data, made before you know enough to
+make it well.

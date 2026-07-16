@@ -1,0 +1,110 @@
+---
+title: "Session 4 — Text and Files"
+session: 4
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Word/character frequency counter reading a real text file,
+            writing results to output file**;
+            palindrome/anagram checker against a wordlist file;
+            tokeniser with stats (longest word, average length, most common);
+            *strip punctuation, save frequency table — it will be reused in
+            Session 15*
+Concepts:   file open/read/write, text as data vs text as code, parsing,
+            tokenisation, frequency counting
+Notes:      Bridges naturally from Session 3 ("we know what a character is —
+            now count them in something real").
+            Extension explicitly seeds Session 15 (Huffman).
+--->
+
+::: {.callout-tip title="Coach's note"}
+The bridge from Session 3 is important to name explicitly: in Session 3 the
+student learned that characters are numbers. Now the question is: given a
+file full of characters, what can you measure? Frequency is the answer — and
+it connects forward to Session 15 (Huffman encoding), where the frequency of
+characters in a text determines how efficiently you can compress it. If the
+student does the extension here, they will have a file they can reuse in
+Session 15.
+:::
+
+## Review
+
+Look at the ROT13 function from Session 3. It processes a string character
+by character. What if the string is very long? What if it came from a file
+instead of being typed inline?
+
+Notice that the function does not care where the string came from — it just
+receives characters and returns characters. That separation is useful.
+
+## Alternatives
+
+There are two ways to think about text: as a sequence of characters to be
+processed (what Session 3 did), and as data to be understood — words,
+structure, meaning. A word-frequency counter lives at the boundary between
+those two ideas.
+
+Could you count frequencies without storing all the words first? Yes — you
+could count as you read. Would that be better? Depends on the file size.
+This is an early example of a tension between simplicity and efficiency.
+
+## What This Opens Up
+
+Session 3 gave you individual characters. Now you have files: persistent
+stores of text that exist before and after your program runs. Reading from
+and writing to files is how programs interact with the world beyond the
+terminal session. It also means your data can be as large as the file —
+you are no longer limited to what you can type.
+
+## New Task
+
+**Build a word and character frequency counter.**
+
+Download any plain-text file — a book from Project Gutenberg is ideal, for
+example the first chapter of *Alice's Adventures in Wonderland*. Save it as
+`input.txt`.
+
+Write a program that:
+
+1. Reads `input.txt`
+2. Counts how often each word appears (case-insensitive)
+3. Counts how often each character appears
+4. Writes the results to `output.txt`, sorted by frequency (most common first)
+
+```python
+def count_words(text):
+    words = text.lower().split()
+    counts = {}
+    for word in words:
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+def write_frequency_table(counts, filename):
+    sorted_items = sorted(counts.items(), key=lambda x: x[1], reverse=True)
+    with open(filename, 'w', encoding='utf-8') as f:
+        for item, count in sorted_items:
+            f.write(f"{count:6d}  {item}\n")
+
+with open('input.txt', 'r', encoding='utf-8') as f:
+    text = f.read()
+
+word_counts = count_words(text)
+write_frequency_table(word_counts, 'output.txt')
+print(f"Found {len(word_counts)} unique words.")
+```
+
+Look at the output. Does the most common word surprise you? Does the least
+common?
+
+---
+
+*Extension: Strip punctuation before counting — commas attached to words,
+full stops at the end of sentences, and so on — so that `"word"` and
+`"word,"` are counted as the same word. Then compute character frequencies
+the same way and save both tables. You will use the character frequency table
+again in Session 15, where it will become the input to a Huffman encoder.*
+
+::: {.callout-note}
+**Save the character frequency table if you do the extension.** Session 15
+will optionally use it as real input data rather than a generated example.
+:::

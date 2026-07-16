@@ -1,0 +1,91 @@
+---
+title: "Session 9 — Refactoring and Dynamic Dispatch"
+session: 9
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Refactor calculator: dispatch operations dynamically via dict of
+            op→function so adding an operator needs no new if/elif**;
+            same refactor but operations loaded from a config/spec;
+            *add a new operator (modulo, power) and notice how little changes*
+Concepts:   dynamic dispatch, open/closed thinking, why structure matters as
+            code grows
+Notes:      First explicitly "engineering" session — name that shift to the
+            student.
+--->
+
+::: {.callout-tip title="Coach's note"}
+This is the first explicitly "engineering" session — name that shift to the
+student. The calculator works. The question is whether the design is good:
+would you want to maintain it? What happens when someone asks you to add
+modulo? The existing if/elif chain means touching the middle of the function
+every time. The dict-based dispatch means adding one line at the end. Make
+the student add an operator both ways and feel the difference.
+:::
+
+## Review
+
+The Session 8 calculator works. Given `"3 4 + 2 *"`, it returns 14. But look
+at the `for token in tokens` loop: there is a long chain of `if/elif`
+branches, one per operator. If you want to add modulo (`%`), you add another
+`elif`. If you want power (`**`), another `elif`. The function grows every
+time the set of supported operations grows.
+
+Is that a problem? For four operators, no. For forty? For a plugin system
+where operators come from outside your code? Yes.
+
+## Alternatives
+
+An `if/elif` chain is one way to map a token to a behaviour. A dict is
+another: `{'+': add, '-': subtract, ...}`. Both work. The dict version
+separates the mapping (which grows) from the dispatch mechanism (which stays
+the same). Adding a new operator means adding one entry to the dict — nothing
+else changes.
+
+This idea — that code should be open to extension but closed to modification
+— is sometimes called the open/closed principle. It is not a rule to follow
+dogmatically; it is a shape to notice when it appears.
+
+## What This Opens Up
+
+When you replace a chain of conditionals with a lookup table, the lookup
+itself becomes data. Data can be moved: into a config file, into a database,
+into a function argument. The dispatch mechanism becomes general, independent
+of what it dispatches to. That generalisation is worth something.
+
+## New Task
+
+**Refactor the Session 8 calculator to use a dict of operator → function.**
+
+```python
+import operator
+
+OPERATIONS = {
+    '+': operator.add,
+    '-': operator.sub,
+    '*': operator.mul,
+    '/': operator.truediv,
+}
+
+def calculate(expression, operations=OPERATIONS):
+    stack = []
+    for token in expression.split():
+        if token in operations:
+            b, a = stack.pop(), stack.pop()
+            stack.append(operations[token](a, b))
+        else:
+            stack.append(float(token))
+    return stack[0]
+```
+
+Now add modulo and power. Count the lines you changed: it should be two
+additions to `OPERATIONS` and nothing else.
+
+---
+
+*Extension: Move `OPERATIONS` to a separate dict that you pass in as a
+parameter (note it is already done above as `operations=OPERATIONS`). Write
+a test that passes in a custom operations dict with a `^` operator that maps
+to power, and verify the calculator uses it. Notice that the `calculate`
+function itself did not change at all — you extended it without modifying it.*

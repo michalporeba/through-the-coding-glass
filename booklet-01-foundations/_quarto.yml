@@ -1,0 +1,64 @@
+project:
+  type: book
+
+book:
+  title: "Through the Coding Glass"
+  subtitle: "Foundations — Booklet 1"
+  author: "Michał Poręba"
+  date: today
+  chapters:
+    - index.qmd
+    - part: "Optional warm-up sessions"
+      chapters:
+        - sessions/01-basics.qmd
+        - sessions/02-functions.qmd
+    - part: "Core sessions"
+      chapters:
+        - sessions/03-encoding.qmd
+        - sessions/04-text-and-files.qmd
+        - sessions/05-run-length-encoding.qmd
+        - sessions/06-base64.qmd
+        - sessions/07-classes.qmd
+        - sessions/08-rpn-calculator.qmd
+        - sessions/09-refactoring.qmd
+        - sessions/10-custom-stack.qmd
+        - sessions/11-error-handling.qmd
+        - sessions/12-memoized-recursion.qmd
+    - part: "Session 13 — choose your path"
+      chapters:
+        - sessions/13a-josephus.qmd
+        - sessions/13b-directory-tree.qmd
+        - sessions/13c-town-map.qmd
+    - part: "Closing sessions"
+      chapters:
+        - sessions/14-shortest-path.qmd
+        - sessions/15-huffman.qmd
+        - sessions/16-testing.qmd
+  navbar:
+    right:
+      - icon: github
+        href: https://github.com/michalpor/through-the-coding-glass
+  page-footer:
+    left: "Through the Coding Glass — Beyond the Prompt"
+    right:
+      - text: "Series overview"
+        href: ../README.md
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    code-fold: false
+    highlight-style: github
+  pdf:
+    documentclass: scrbook
+    papersize: a5
+    fontsize: 11pt
+    toc: true
+  epub:
+    toc: true
+
+execute:
+  enabled: true
+  freeze: auto

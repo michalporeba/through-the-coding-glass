@@ -1,0 +1,175 @@
+---
+title: "Session 14 — Deployment"
+session: 14
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Deploy the application to a real server: install dependencies,
+            configure environment variables, run the web server as a persistent
+            process, verify the CLI and web app both work against the deployed
+            database**;
+            same but automate the deployment with a simple shell script;
+            *add a basic health check endpoint and explain what monitoring means*
+Concepts:   deployment, environment configuration, process management, the
+            difference between dev and production, what "running in production"
+            actually means
+Notes:      True capstone — the student now has something at a real URL that
+            they built entirely themselves from a CLI tool upward. Worth an
+            explicit "look at the stack you're standing on" callback to
+            Session 1. The health check extension seeds Booklet 3.
+--->
+
+::: {.callout-tip title="Coach's note"}
+This session has more setup variance than any other — it depends on where the
+student is deploying (a cloud VM, a Raspberry Pi, a shared host). Allow extra
+time and be prepared to troubleshoot environment-specific issues. The
+important concepts are environment-independent: environment variables for
+configuration, a process manager to keep the server running after you log out,
+and a check that both the CLI and web app work against the deployed database.
+The specific tools are secondary.
+:::
+
+## Review
+
+Your application runs on your laptop. When you close the terminal, the
+server stops. When someone else tries to access it, they cannot — there is
+no URL for them to go to.
+
+Deployment means running your application on a server that is always on,
+accessible from anywhere, and that keeps running after you log out.
+
+## Alternatives
+
+Three common deployment options:
+
+**Cloud VM (EC2, DigitalOcean Droplet, Hetzner):** you rent a server, install
+your dependencies, run your code. Full control; full responsibility.
+
+**Platform-as-a-Service (Heroku, Railway, Render):** you push your code and
+the platform handles servers, OS, scaling. Less control; less responsibility.
+
+**Serverless (AWS Lambda, Vercel functions):** your code runs on demand, not
+as a persistent process. Excellent for APIs with variable load; less
+appropriate for applications that need a persistent database connection.
+
+This session uses a cloud VM — the most educational option because you can
+see every layer.
+
+## What This Opens Up
+
+The difference between development and production is not just scale — it is
+configuration, persistence, and reliability. In development, you run the
+server from a terminal; if it crashes, you restart it. In production, something
+else needs to restart it. In development, your secrets are in a `.env` file
+on your machine. In production, they need to be set as environment variables
+on the server, not in a file that could accidentally be included in a commit.
+
+## New Task
+
+**Deploy your application to a real server.**
+
+**Step 1: Prepare the server.**
+
+On a fresh Ubuntu VM:
+
+```bash
+sudo apt update && sudo apt install -y python3 python3-pip git
+pip install uv
+```
+
+Clone your repository:
+```bash
+git clone https://github.com/yourusername/your-repo.git
+cd your-repo
+uv sync
+```
+
+**Step 2: Configure environment variables.**
+
+Do not hardcode the database path or any secrets in your code. Use environment
+variables:
+
+```python
+import os
+DB_PATH = os.environ.get("DB_PATH", "recipes.db")
+```
+
+On the server:
+```bash
+export DB_PATH="/data/recipes.db"
+```
+
+**Step 3: Run the web server persistently.**
+
+Use `systemd` to keep the server running:
+
+```ini
+# /etc/systemd/system/recipes.service
+[Unit]
+Description=Recipe Collection Web App
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/your-repo
+Environment=DB_PATH=/data/recipes.db
+ExecStart=/home/ubuntu/.local/bin/uv run flask run --host=0.0.0.0 --port=5000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl enable recipes
+sudo systemctl start recipes
+sudo systemctl status recipes
+```
+
+**Step 4: Verify both interfaces.**
+
+Open `http://your-server-ip:5000/recipes/html` in a browser. Then SSH into
+the server and run the CLI:
+
+```bash
+python cli.py list
+python cli.py add
+```
+
+Both should be reading from and writing to the same database.
+
+---
+
+*Extension: Add a health check endpoint:*
+
+```python
+@app.route('/health')
+def health():
+    try:
+        # verify the database is accessible
+        conn = get_connection()
+        conn.execute("SELECT 1")
+        return jsonify({"status": "ok", "database": "connected"})
+    except Exception as e:
+        return jsonify({"status": "error", "detail": str(e)}), 500
+```
+
+*A health check is the first step toward monitoring: a URL that operations
+teams and automated systems can poll to confirm the application is alive.
+Booklet 3, "We're All Mad Here," covers monitoring, alerting, and what happens
+when the health check starts returning errors. The seed is planted here.*
+
+::: {.callout-note title="Look at the stack you're standing on"}
+In Session 1, you built a CLI tool that wrote data to a text file you designed
+yourself. Now you have a deployed web application: a database, a REST API, an
+HTML interface, a CLI — all sharing the same data layer — running on a real
+server at a real URL.
+
+Every component of that stack was built one session at a time. You did not
+add the database until the file format showed its limitations. You did not add
+the web interface until the data layer was solid. You did not deploy until
+there was something worth deploying.
+
+That is how software gets built.
+:::

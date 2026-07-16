@@ -1,0 +1,147 @@
+---
+title: "Session 15 — Huffman Encoding"
+session: 15
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Huffman encoding: build frequency tree, encode a string, decode
+            it back**
+Concepts:   trees, greedy algorithms, priority queues (lightly), full-circle
+            callback to Sessions 3–6
+Notes:      No real alternative. Extensions only:
+            *compare output size against Base64 and RLE on the same input;
+            use the frequency table saved in Session 4 if the student did
+            that extension.*
+            Natural closing concept — worth an explicit "look how far you've
+            come" callback to Session 3.
+--->
+
+::: {.callout-tip title="Coach's note"}
+This is a capstone session for the encoding arc (Sessions 3–6). Name the
+callbacks explicitly before starting: "in Session 3, you saw that characters
+are numbers. In Session 4, you counted how often each character appears. In
+Session 5, you built an encoder that exploited repetition in sequences. In
+Session 6, you built an encoder that traded size for compatibility. Today's
+algorithm uses character frequency to assign shorter codes to more common
+characters — it combines ideas from all of those sessions." The greedy
+connection to Session 14 (Dijkstra as a greedy algorithm) is also worth
+noting if the student has done it.
+:::
+
+## Review
+
+Look back at the journey across Sessions 3–6:
+
+- Session 3: characters are numbers. `ord('A')` is 65. Every character has
+  a fixed-size representation.
+- Session 4: some characters appear more often than others. In English text,
+  `e` is far more common than `z`.
+- Session 5: RLE exploits patterns in sequences to make data smaller.
+- Session 6: Base64 makes data bigger to make it compatible.
+
+Fixed-size encoding (like ASCII, where every character is 8 bits) wastes
+space: rare characters get the same allocation as common ones. What if you
+could give shorter codes to common characters and longer ones to rare
+characters?
+
+## Alternatives
+
+The idea of variable-length codes is natural. The challenge is making them
+*decodable*: if `a` is `0` and `b` is `01`, you cannot tell whether `0` is
+`a` or the start of `b`. Huffman's insight is the prefix property: no code
+is the prefix of another. If you build the codes from a tree, the prefix
+property is guaranteed automatically.
+
+## What This Opens Up
+
+Huffman encoding is used in JPEG, MP3, PNG, and many other formats — anywhere
+you want to compress data without losing any of it. It is lossless (unlike
+JPEG's lossy colour compression) and it is optimal: no other prefix-code
+assignment can do better on the same input.
+
+## New Task
+
+**Build a Huffman encoder and decoder.**
+
+```python
+import heapq
+from collections import Counter
+
+class HuffmanNode:
+    def __init__(self, char, freq):
+        self.char = char
+        self.freq = freq
+        self.left = None
+        self.right = None
+
+    def __lt__(self, other):
+        return self.freq < other.freq
+
+def build_tree(text):
+    freq = Counter(text)
+    heap = [HuffmanNode(char, count) for char, count in freq.items()]
+    heapq.heapify(heap)
+
+    while len(heap) > 1:
+        left = heapq.heappop(heap)
+        right = heapq.heappop(heap)
+        merged = HuffmanNode(None, left.freq + right.freq)
+        merged.left = left
+        merged.right = right
+        heapq.heappush(heap, merged)
+
+    return heap[0]
+
+def build_codes(node, prefix="", codes=None):
+    if codes is None:
+        codes = {}
+    if node.char is not None:
+        codes[node.char] = prefix or "0"  # single-character edge case
+    else:
+        build_codes(node.left,  prefix + "0", codes)
+        build_codes(node.right, prefix + "1", codes)
+    return codes
+
+def huffman_encode(text):
+    tree = build_tree(text)
+    codes = build_codes(tree)
+    encoded = ''.join(codes[char] for char in text)
+    return encoded, codes, tree
+
+def huffman_decode(encoded, tree):
+    result = []
+    node = tree
+    for bit in encoded:
+        node = node.left if bit == "0" else node.right
+        if node.char is not None:
+            result.append(node.char)
+            node = tree
+    return ''.join(result)
+
+text = "this is an example of huffman encoding"
+encoded, codes, tree = huffman_encode(text)
+decoded = huffman_decode(encoded, tree)
+assert decoded == text
+print(f"Original:  {len(text) * 8} bits (at 8 bits per character)")
+print(f"Encoded:   {len(encoded)} bits")
+print(f"Ratio:     {len(encoded) / (len(text) * 8):.2%}")
+```
+
+If you saved a character frequency table in Session 4's extension, use that
+as your input instead of the short example above.
+
+---
+
+*Extension: Compare the compression ratio of Huffman, RLE, and Base64 on
+the same input string. Huffman should win easily against RLE on natural
+language; Base64 will be larger than the original. Can you find an input
+where RLE beats Huffman? (Hint: highly repetitive inputs.)*
+
+::: {.callout-note title="Look how far you've come"}
+In Session 3, you wrote `ord('A')` and saw that a character is a number.
+Today you built a system that assigns *different-length* numbers to different
+characters based on how often they appear — and proved that it can reconstruct
+the original exactly. Every session between then and now contributed something
+to making that possible.
+:::

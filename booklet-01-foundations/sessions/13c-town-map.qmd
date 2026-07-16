@@ -1,0 +1,120 @@
+---
+title: "Session 13c — Town Map"
+session: 13
+variant: c
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Town map graph: places and roads as adjacency list, find if two
+            towns are connected, count hops between them (BFS)**;
+            friend network / degrees-of-separation framing;
+            *find all towns reachable within N hops*
+Concepts:   graphs, adjacency representation, BFS as "spreading out from a
+            point"
+Notes:      Hands the exact data and structure forward to Session 14 — the
+            map built here is the one used there. Say so explicitly.
+--->
+
+::: {.callout-note title="Choose your path"}
+Session 13 has three variants. Choose one (or let your coach choose):
+
+- **13a — The Josephus Problem:** circular linked lists, node removal
+- **13b — Directory Tree Walk:** recursion applied to real OS interaction
+- **13c — Town Map:** graphs and BFS (leads directly to Session 14)
+
+**If you plan to do Session 14 (shortest path), do 13c first.** Session 14
+uses the same town map you build here.
+:::
+
+::: {.callout-tip title="Coach's note"}
+The forward connection to Session 14 is load-bearing — say it explicitly:
+"the map we build today is the one Session 14 will find the shortest path on."
+That makes this session feel like preparation rather than an isolated exercise.
+BFS as "spreading out from a point" is the right mental model: not "try every
+path" but "visit everything at distance 1, then distance 2, then distance 3."
+The queue (FIFO) is what enforces that ordering.
+:::
+
+## Review
+
+Session 12 introduced the idea of breaking problems into smaller versions of
+themselves (recursion). Session 13b applied that to trees — structures where
+each node has children but no cycles. Now consider a different kind of
+structure: one where connections can go in any direction and there can be
+cycles. A road network, for example.
+
+## Alternatives
+
+A tree is a special case of a graph: a connected graph with no cycles. The
+traversal techniques generalise — but cycle detection becomes necessary.
+Without it, a recursive traversal of a graph with a cycle will loop forever.
+
+BFS and DFS (breadth-first and depth-first search) are the two fundamental
+traversal strategies. BFS visits everything at distance 1 before anything at
+distance 2; DFS goes as deep as possible before backtracking. For "is there
+a path?" both work. For "what is the shortest path?" BFS is the right choice
+on unweighted graphs.
+
+## What This Opens Up
+
+Real-world relationships — roads, friendships, web links, package dependencies
+— are graphs. Every "find the shortest route" problem, every "six degrees of
+separation" question, every "what depends on what" analysis is a graph
+problem. BFS is the starting tool.
+
+## New Task
+
+**Build a town map as an adjacency list and answer connectivity questions.**
+
+```python
+# adjacency list: each town maps to its directly connected neighbours
+town_map = {
+    "Ayton":     ["Beeton", "Ceeton"],
+    "Beeton":    ["Ayton", "Deeton"],
+    "Ceeton":    ["Ayton", "Eeeton"],
+    "Deeton":    ["Beeton", "Feeton"],
+    "Eeeton":    ["Ceeton", "Feeton"],
+    "Feeton":    ["Deeton", "Eeeton", "Geeton"],
+    "Geeton":    ["Feeton"],
+}
+
+def are_connected(graph, start, end):
+    visited = set()
+    queue = [start]
+    while queue:
+        current = queue.pop(0)
+        if current == end:
+            return True
+        if current not in visited:
+            visited.add(current)
+            queue.extend(graph.get(current, []))
+    return False
+
+def hops_between(graph, start, end):
+    visited = set()
+    queue = [(start, 0)]  # (town, distance)
+    while queue:
+        current, distance = queue.pop(0)
+        if current == end:
+            return distance
+        if current not in visited:
+            visited.add(current)
+            for neighbour in graph.get(current, []):
+                queue.append((neighbour, distance + 1))
+    return -1  # not connected
+```
+
+Test: how many hops from Ayton to Geeton? Are all towns connected?
+
+::: {.callout-note}
+**Keep this map.** Session 14 (Dijkstra's shortest path) will add road
+distances to it and find the shortest weighted path on the same structure.
+:::
+
+---
+
+*Extension: Write `reachable_within(graph, start, n)` that returns all towns
+reachable from `start` in at most `n` hops. What does the set look like for
+n=1, 2, 3? At what value of n does it stop growing (i.e. every reachable town
+is included)?*

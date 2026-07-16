@@ -1,0 +1,115 @@
+---
+title: "Session 11 — Error Handling"
+session: 11
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Add error handling to the calculator (try/except on bad input,
+            useful error messages)**;
+            error handling in the file reader from Session 4 (missing file,
+            empty file);
+            *distinguish expected errors from unexpected ones in how you
+            handle them*
+Concepts:   exceptions, try/except, fail gracefully vs fail loudly
+Notes:      Reuses two earlier programs — no new domain to learn, which lets
+            the engineering concept breathe.
+--->
+
+::: {.callout-tip title="Coach's note"}
+The two programs used here (calculator and file reader) are already known to
+the student. That is intentional: no new domain means the student's attention
+can go entirely to the error-handling patterns. The key distinction to draw
+is between errors you expect (file not found, bad input) and errors you do
+not (out of memory, assertion failed inside a library). Expected errors should
+be caught and handled gracefully; unexpected errors should propagate — the
+worst thing you can do is catch everything and hide bugs.
+:::
+
+## Review
+
+The Session 9/10 calculator crashes on bad input. Try `calculate("+ 3")` and
+it raises `IndexError: pop from empty stack`. That is technically a correct
+response — something did go wrong — but it is not a useful one. The user
+gets a traceback instead of a message that says what was wrong with their
+expression.
+
+## Alternatives
+
+There are two schools of thought about errors:
+
+**Fail loudly:** let errors propagate as exceptions. The program crashes, but
+the crash tells you exactly where and why. Good for unexpected errors.
+
+**Fail gracefully:** catch errors and handle them — print a message, return a
+default, ask the user to try again. Good for expected errors (bad user input,
+missing file).
+
+The skill is knowing which kind of error you have.
+
+## What This Opens Up
+
+Python's exception system lets you distinguish failure types: `ValueError` for
+bad values, `FileNotFoundError` for missing files, `ZeroDivisionError` for
+division by zero. Catching the specific exception you expect, and letting
+others propagate, is the pattern.
+
+## New Task
+
+**Add error handling to the RPN calculator.**
+
+The calculator should handle:
+
+- Division by zero: `"10 0 /"` — print a useful message, return `None`
+- Unknown token: `"3 foo +"` — print which token was unrecognised
+- Too few operands: `"3 +"` — print a message about missing operands
+- Leftover values: `"3 4 5 +"` — print a message about unconsumed values
+
+```python
+def calculate(expression, operations=OPERATIONS):
+    stack = Stack()
+    tokens = expression.split()
+
+    for token in tokens:
+        if token in operations:
+            if len(stack) < 2:
+                raise ValueError(f"Not enough operands for '{token}'")
+            b, a = stack.pop(), stack.pop()
+            try:
+                stack.push(operations[token](a, b))
+            except ZeroDivisionError:
+                raise ValueError("Division by zero")
+        else:
+            try:
+                stack.push(float(token))
+            except ValueError:
+                raise ValueError(f"Unknown token: '{token}'")
+
+    if len(stack) != 1:
+        raise ValueError(f"Expression left {len(stack)} values on stack (expected 1)")
+
+    return stack.pop()
+```
+
+Then add error handling to the file reader from Session 4:
+
+```python
+try:
+    with open(filename, 'r', encoding='utf-8') as f:
+        text = f.read()
+except FileNotFoundError:
+    print(f"Error: file '{filename}' not found.")
+    text = None
+except PermissionError:
+    print(f"Error: no permission to read '{filename}'.")
+    text = None
+```
+
+---
+
+*Extension: Write a function `safe_calculate(expression)` that wraps
+`calculate()` in a try/except and returns either `(True, result)` or
+`(False, error_message)`. Then write a loop that asks the user for
+expressions until they type "quit", printing the result or error for each.
+Notice how the clean separation between "the calculation" and "handling
+failure" makes both parts easier to read.*

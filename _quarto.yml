@@ -1,0 +1,22 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Through the Coding Glass"
+  navbar:
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Booklet 1 — Foundations"
+        href: booklet-01-foundations/index.qmd
+      - text: "Booklet 2 — Curiouser and Curiouser"
+        href: booklet-02-curiouser/index.qmd
+    right:
+      - icon: github
+        href: https://github.com/michalpor/through-the-coding-glass
+
+format:
+  html:
+    theme: cosmo
+    toc: false

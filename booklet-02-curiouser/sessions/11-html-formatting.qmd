@@ -1,0 +1,118 @@
+---
+title: "Session 11 — HTML and Templates"
+session: 11
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Add HTML responses to the web API: return a formatted page
+            instead of JSON for at least one route; discuss why the browser
+            needs more than JSON**;
+            same but build the HTML by string concatenation first, then
+            switch to a template;
+            *inspect the HTTP response in the browser's dev tools and explain
+            each part*
+Concepts:   HTML basics, why formatting exists, templates vs concatenation,
+            the browser as a document renderer not just an HTTP client
+Notes:      Keep HTML minimal — semantic structure, not design. The point is
+            "the browser renders documents, not data."
+--->
+
+::: {.callout-tip title="Coach's note"}
+Two things to avoid: spending time on CSS/design (the point is structure,
+not appearance) and over-explaining HTML syntax (the student does not need
+to memorise tags — they need to understand what HTML is for). The key insight
+is the browser vs data consumer distinction: your API returns JSON for another
+program; your HTML endpoint returns a rendered document for a human looking
+at a browser. Open the browser's dev tools Network tab and show the response
+headers and body — this connects back to Sessions 5 and 8 where the raw
+HTTP exchange was visible.
+:::
+
+## Review
+
+The web API from Session 9 returns JSON. JSON is ideal for another program
+to consume — it is structured, unambiguous, easy to parse. But open a browser
+and go to `http://localhost:5000/recipes`. What do you see?
+
+Raw JSON. Correct. But not useful to a human who wants to browse their recipe
+collection.
+
+## Alternatives
+
+Two ways to make the browser display something readable:
+
+1. **Server-side rendering:** the server returns HTML that the browser displays
+2. **Client-side rendering:** the server returns JSON and JavaScript in the
+   browser builds the HTML
+
+Both are widely used. Server-side rendering is simpler to start with and works
+without JavaScript. Session 13 will show where client-side rendering makes
+sense.
+
+## What This Opens Up
+
+HTML is a document format — a way of describing the structure of content so
+a browser can render it. A paragraph is a `<p>`. A heading is an `<h1>`. A
+list is a `<ul>` with `<li>` items. The browser takes the structure and
+renders it visually.
+
+Your web server can return HTML instead of JSON for any route. For a human-
+facing page, it should.
+
+## New Task
+
+**Add an HTML list page to your web API.**
+
+First, build it by string concatenation so you can see the mechanics:
+
+```python
+@app.route('/recipes/html', methods=['GET'])
+def recipes_html():
+    recipes = list_all_recipes()
+    items = ''.join(f'<li>{r["name"]} ({r["category"]})</li>' for r in recipes)
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Recipes</title></head>
+<body>
+  <h1>My Recipe Collection</h1>
+  <ul>{items}</ul>
+</body>
+</html>"""
+    return html, 200, {'Content-Type': 'text/html'}
+```
+
+Then switch to a Jinja2 template:
+
+```html
+<!-- templates/recipes.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Recipes</title></head>
+<body>
+  <h1>My Recipe Collection</h1>
+  <ul>
+    {% for recipe in recipes %}
+    <li>{{ recipe.name }} ({{ recipe.category }})</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
+```
+
+```python
+from flask import render_template
+
+@app.route('/recipes/html', methods=['GET'])
+def recipes_html():
+    recipes = list_all_recipes()
+    return render_template('recipes.html', recipes=recipes)
+```
+
+---
+
+*Extension: Open the browser's developer tools (F12), go to the Network tab,
+and reload the page. Click on the request. Examine: the status code, the
+Content-Type header, the response body. Compare with the JSON endpoint.
+What is different? What is the same? This is the same HTTP exchange you
+saw raw in Session 8 — now rendered in a UI.*

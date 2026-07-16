@@ -1,0 +1,98 @@
+---
+title: "Session 10 — Building a Stack"
+session: 10
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Build a custom Stack class (push/pop/peek/is_empty) and plug it
+            into the calculator**;
+            Stack with fixed max size and overflow handling;
+            *implement the stack on a linked list and discuss why you might*
+Concepts:   encapsulation, what a stack actually guarantees, data structure as
+            part of the design
+Notes:      Linked list extension deliberately previews Session 12.
+--->
+
+::: {.callout-tip title="Coach's note"}
+The callback to Session 7 (BankAccount) is explicit: both are about wrapping
+state in something that enforces rules. In Session 7 the rule was "balance
+cannot go negative." Here the rule is "you can only access the top element."
+A list already lets you do `stack[5]` or `stack.insert(0, x)` — a Stack class
+can refuse those operations, leaving only the push/pop/peek interface.
+:::
+
+## Review
+
+The Session 9 calculator uses a list as a stack. It calls `stack.append()` to
+push and `stack.pop()` to pop. It works. But the list also supports `stack[2]`,
+`stack.insert(0, x)`, `len(stack)`, and dozens of other operations that a
+stack is not supposed to offer.
+
+Nothing in the current design prevents misuse. If someone (or you, six months
+later) accidentally writes `stack[0]` when they meant `stack[-1]`, the code
+runs but gives a wrong answer. No error. No warning.
+
+## Alternatives
+
+Session 7's `BankAccount` had the same shape of problem — a dict could hold a
+balance, but a dict cannot enforce the "no negative" rule. The solution there
+was a class. The same solution applies here.
+
+The difference is the guarantee offered: a bank account guarantees the balance
+rule. A stack guarantees the access rule: you can only see, add to, and remove
+from the top.
+
+## What This Opens Up
+
+When you build a data structure as a class, the class defines the interface:
+what operations are allowed, in what order, with what preconditions. Users of
+the class do not need to know what is inside — they just need to know the
+interface. That separation makes your code easier to reason about, because
+you can think about the stack as a stack (with its guarantee) rather than as
+a list (with all of its operations).
+
+## New Task
+
+**Build a `Stack` class and plug it into the RPN calculator.**
+
+The class should support exactly four operations:
+
+```python
+class Stack:
+    def __init__(self):
+        self._items = []
+
+    def push(self, item):
+        self._items.append(item)
+
+    def pop(self):
+        if self.is_empty():
+            raise IndexError("pop from empty stack")
+        return self._items.pop()
+
+    def peek(self):
+        if self.is_empty():
+            raise IndexError("peek at empty stack")
+        return self._items[-1]
+
+    def is_empty(self):
+        return len(self._items) == 0
+
+    def __len__(self):
+        return len(self._items)
+```
+
+Now update the calculator from Session 9 to use `Stack` instead of a plain
+list. The change should be small — replace the list creation and the `append`
+calls with their Stack equivalents. Verify the calculator still works.
+
+---
+
+*Extension: Implement the stack's storage using a linked list instead of a
+Python list. Each element in the linked list is a `Node` object with a
+`value` and a `next` pointer. The Stack class keeps a pointer to the top
+node. Push adds a new node at the front; pop removes it. The interface
+(`push`, `pop`, `peek`, `is_empty`) stays identical. This previews Session 12,
+where a linked list appears again — but there, the interesting operation is
+removal from the middle, not just from the end.*

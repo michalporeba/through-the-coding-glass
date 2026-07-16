@@ -1,0 +1,97 @@
+---
+title: "Session 2 — Serialisation"
+session: 2
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Identify what breaks in the custom format and replace it with a
+            standard format (JSON first, then discuss CSV and XML as
+            alternatives)**;
+            same migration but to CSV with manual parsing;
+            *write a converter that reads the old custom format and outputs
+            JSON — i.e. the migration problem*
+Concepts:   serialisation, why standards exist, format tradeoffs
+            (human-readable vs compact vs structured), the cost of custom
+            formats made concrete
+Notes:      The student should feel the relief of JSON after the custom format.
+            That emotional contrast is the lesson.
+--->
+
+::: {.callout-tip title="Coach's note"}
+Let the student list the problems with their format before introducing JSON.
+What breaks? What is ambiguous? What is awkward to extend? The longer that
+list gets, the more satisfying the JSON replacement will feel. The lesson is
+not "JSON is good" — it is "agreed-upon standards solve problems you did not
+know you had yet, and they solve them in ways that many people have already
+thought about."
+:::
+
+## Review
+
+Look at the custom format from Session 1. Try to break it:
+- Add a recipe with a colon in its name
+- Add an ingredient with a multi-line description
+- Add special characters: quotes, backslashes, line breaks
+
+What happens? Does your parser handle them? Probably not — your parser was
+written to handle the inputs you anticipated, not all possible inputs. Every
+custom format has this problem.
+
+## Alternatives
+
+Three common formats for structured text data:
+
+**CSV:** rows and columns. Simple for flat data; fragile for structured data.
+Fields with commas must be quoted; fields with quotes must be escaped.
+Invented many times, standardised imperfectly.
+
+**XML:** structured, verbose, widely used in the 1990s–2000s. Supports
+arbitrary nesting. Requires a parser. Hard to read manually.
+
+**JSON:** structured, compact, widely supported. The standard for web APIs.
+Supports strings, numbers, lists, and dicts. All edge cases in strings
+(quotes, backslashes, Unicode) are handled by the spec.
+
+## What This Opens Up
+
+Your custom format is a subset of what JSON can do, but without the edge-case
+handling, without the ecosystem of parsers, and without anyone else knowing
+how to read it. The cost of inventing your own format is that you maintain
+it alone.
+
+## New Task
+
+**Migrate from your custom format to JSON.**
+
+```python
+import json
+
+DATA_FILE = "recipes.json"
+
+def load(filename=DATA_FILE):
+    try:
+        with open(filename, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+def save(recipes, filename=DATA_FILE):
+    with open(filename, 'w', encoding='utf-8') as f:
+        json.dump(recipes, f, indent=2, ensure_ascii=False)
+```
+
+Update your CLI to use `json.load` and `json.dump` instead of your custom
+parser. The command interface (`add`, `list`, `show`) should not change at
+all — only the storage layer changes.
+
+Now try the inputs that broke your custom format. Do they work in JSON?
+
+---
+
+*Extension: Write a migration script — a one-time program that reads the old
+custom-format file and writes a new JSON file. This is the migration problem:
+you have existing data in an old format, new data goes to the new format, and
+at some point you run a converter to move everything across. This is a common
+real-world operation and it is worth doing at least once, even on a small
+dataset.*

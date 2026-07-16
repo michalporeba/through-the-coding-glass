@@ -1,0 +1,117 @@
+---
+title: "Session 13 — A Dynamic Website"
+session: 13
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Make the website dynamic: a form to add a recipe, server-side
+            rendering, a page that reflects live database state**;
+            same but add a simple search form;
+            *add a small piece of client-side JavaScript and explain what the
+            browser runtime is doing that the server cannot*
+Concepts:   dynamic websites, server-side rendering, forms and POST requests,
+            the browser as a runtime not just a viewer, the client-server
+            boundary
+Notes:      The JavaScript note is a concept session not a JS tutorial —
+            "here is why the browser is different from the server" is the
+            point, not "here is how to write JS."
+--->
+
+::: {.callout-tip title="Coach's note"}
+The form and POST request is the core task. Keep the JavaScript extension
+firmly in concept territory — one line of JavaScript is enough to illustrate
+"the browser can do things the server cannot, because the browser is running
+code on the user's machine." Do not let this become a JavaScript session.
+The goal is the mental model: server renders HTML, browser displays it;
+browser can also run code that modifies what is displayed without talking
+to the server.
+:::
+
+## Review
+
+The static website from Session 12 is a collection of files. Adding a recipe
+requires running the build script and regenerating all the files. The website
+does not update itself — it cannot, because it is just files.
+
+What does "dynamic" mean? It means the server responds differently based on
+the current state of the database, the content of the request, or who is
+asking. A page that shows "you have 12 recipes" is dynamic: if you add one,
+it shows 13.
+
+## Alternatives
+
+A search form that works without JavaScript: the user types in a box, clicks
+Submit, the browser sends a `GET` request with the query in the URL, and the
+server returns a new page with the results. The entire interaction is between
+the browser and the server; the browser is just a display.
+
+A search form that works with JavaScript: the user types, and the results
+update as they type, without the page reloading. This requires code running
+in the browser — JavaScript — that intercepts keystrokes, sends its own
+requests to the server, and updates the page.
+
+Both work. The first is simpler and requires less JavaScript. The second
+provides a better user experience. Most real applications use both.
+
+## What This Opens Up
+
+The browser is two things: a document renderer (displays HTML) and a runtime
+(executes JavaScript). The server can only influence what the browser displays
+when a new page is loaded. JavaScript gives the browser the ability to change
+what is displayed without loading a new page.
+
+Understanding the client-server boundary — what the server does vs what the
+browser does — is fundamental to web development.
+
+## New Task
+
+**Add a form to add a recipe and a dynamic list page.**
+
+```html
+<!-- templates/add.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Add Recipe</title></head>
+<body>
+  <h1>Add a Recipe</h1>
+  <form method="POST" action="/recipes/add">
+    <label>Name: <input type="text" name="name" required></label><br>
+    <label>Category: <input type="text" name="category"></label><br>
+    <label>Servings: <input type="number" name="servings" min="1"></label><br>
+    <button type="submit">Add Recipe</button>
+  </form>
+</body>
+</html>
+```
+
+```python
+@app.route('/recipes/add', methods=['GET', 'POST'])
+def add_recipe_form():
+    if request.method == 'POST':
+        name = request.form['name']
+        category = request.form.get('category', '')
+        servings = int(request.form.get('servings', 1))
+        create_recipe(name, category, servings)
+        return redirect('/recipes/html')
+    return render_template('add.html')
+```
+
+Test the full flow: visit the form in a browser, submit it, and verify the
+new recipe appears in the list page.
+
+---
+
+*Extension: Add a single line of JavaScript that shows a character count
+below the name field as the user types:*
+
+```html
+<input type="text" name="name" id="name" required
+       oninput="document.getElementById('count').textContent = this.value.length + ' characters'">
+<span id="count">0 characters</span>
+```
+
+*This runs in the browser, not on the server. The server never sees the
+character count — it only receives the final value when the form is submitted.
+That distinction — server vs browser, request time vs interaction time — is
+what JavaScript makes visible.*

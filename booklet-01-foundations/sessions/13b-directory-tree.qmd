@@ -1,0 +1,104 @@
+---
+title: "Session 13b — Directory Tree Walk"
+session: 13
+variant: b
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Directory tree walk: recursive traversal printing structure and
+            file sizes, composite pattern**;
+            same with configurable depth limit or file-type filter;
+            *read file contents and compute word counts across the whole tree*
+Concepts:   trees, recursion applied to real OS interaction, composite pattern,
+            real-world I/O
+Notes:      Recursion already familiar from Session 12 — this is application,
+            not introduction. Good place to show "the same idea, now doing
+            real work."
+--->
+
+::: {.callout-note title="Choose your path"}
+Session 13 has three variants. Choose one (or let your coach choose):
+
+- **13a — The Josephus Problem:** circular linked lists, node removal
+- **13b — Directory Tree Walk:** recursion applied to real OS interaction
+- **13c — Town Map:** graphs and BFS (leads directly to Session 14)
+
+If you plan to do Session 14 (shortest path), do 13c first.
+:::
+
+::: {.callout-tip title="Coach's note"}
+The key moment is when the student realises that the recursive call for
+subdirectories is exactly the same function — it does not need to know whether
+it is at the top level or three levels deep. That is the composite pattern
+in action: the structure of the problem (trees have subtrees) matches the
+structure of the solution (functions that call themselves). Connect explicitly
+to Session 12: "you have already written recursive functions — now you are
+applying the same pattern to real OS structures."
+:::
+
+## Review
+
+Session 12's Fibonacci function solved a problem by breaking it into smaller
+versions of the same problem: `fib(n)` in terms of `fib(n-1)` and `fib(n-2)`.
+The key property was self-similarity — the smaller versions had the same shape
+as the original.
+
+A directory tree has the same property. A directory contains files and
+subdirectories. A subdirectory contains files and subdirectories. The
+structure is the same at every level.
+
+## Alternatives
+
+You could walk a directory tree iteratively using an explicit stack (like
+the Session 10 Stack). Push the root, pop a directory, add its contents,
+repeat. The iterative and recursive versions do the same work — they just
+manage the "what to do next" stack differently. Recursion uses the call
+stack implicitly; iteration manages it explicitly.
+
+## What This Opens Up
+
+The same pattern — a function that calls itself on its own components —
+appears everywhere in computing: file systems, HTML documents, arithmetic
+expressions, organisational hierarchies. It is called the *composite pattern*.
+Once you can write it, you can traverse any tree-shaped structure.
+
+## New Task
+
+**Write a recursive directory tree walker.**
+
+Given a starting path, print the tree structure with indentation showing
+depth, and include file sizes.
+
+```python
+import os
+
+def walk_tree(path, indent=0):
+    name = os.path.basename(path)
+    if os.path.isfile(path):
+        size = os.path.getsize(path)
+        print(f"{'  ' * indent}{name}  ({size} bytes)")
+    elif os.path.isdir(path):
+        print(f"{'  ' * indent}{name}/")
+        try:
+            for entry in sorted(os.listdir(path)):
+                walk_tree(os.path.join(path, entry), indent + 1)
+        except PermissionError:
+            print(f"{'  ' * (indent+1)}[permission denied]")
+
+walk_tree(".")
+```
+
+Run it on a directory you know. Then add a `max_depth` parameter: if the
+current depth exceeds `max_depth`, stop descending.
+
+Also compute and print total directory sizes: a directory's size is the sum
+of its contents recursively.
+
+---
+
+*Extension: Walk a directory tree and compute word counts for every `.txt`
+or `.py` file. Print a summary: total words across all files, the five largest
+files by word count, and the most common word across all files. This uses
+the file-reading code from Session 4 — the word count function you wrote
+there should work unchanged here.*

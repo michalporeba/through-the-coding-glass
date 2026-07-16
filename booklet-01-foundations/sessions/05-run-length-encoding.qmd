@@ -1,0 +1,104 @@
+---
+title: "Session 5 — Run-Length Encoding"
+session: 5
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Run-length encoding: encode and decode**;
+            RLE on a 2D grid / bitmap-like input;
+            *compare compression ratio across input types (text, repetitive,
+            random) and explain when RLE makes things bigger*
+Concepts:   compression basics, encode/decode symmetry, when algorithm
+            assumptions fail
+Notes:      Sets up Session 6's "bigger not smaller" contrast.
+--->
+
+::: {.callout-tip title="Coach's note"}
+The key insight in this session is encode/decode symmetry: a compression
+algorithm that cannot losslessly reconstruct the original is not a
+compression algorithm, it is a destruction algorithm. Make sure the student
+tests round-trip correctness, not just that encode() produces something.
+The extension — when RLE makes data *bigger* — is important for setting up
+Session 6's Base64 discussion, which is the opposite: deliberately making
+data bigger in exchange for something else.
+:::
+
+## Review
+
+Look at the frequency counter from Session 4. It reads a file and produces
+a summary — a much shorter representation of the data. Could you reconstruct
+the original text from the frequency table? No. The table is lossy.
+
+Is that a problem? Depends on what you need. If you just want to know which
+words are common, the table is everything. If you need the original text, you
+need something different.
+
+## Alternatives
+
+There are two fundamentally different kinds of data transformation: *lossy*
+and *lossless*. A lossy transformation throws away information — the frequency
+table is lossy. A lossless transformation keeps everything: you can always get
+the original back. Compression that claims to be lossless must be lossless by
+definition — otherwise it is not compression, it is data loss.
+
+## What This Opens Up
+
+The frequency table was a summary — useful, but lossy. What if you want to
+make data smaller while keeping everything? That is what compression is for.
+The simplest possible compression idea: if a value repeats, say so once and
+say how many times, instead of writing it out every time.
+
+## New Task
+
+**Implement run-length encoding (RLE) — encode and decode.**
+
+RLE replaces runs of repeated characters with the character and a count.
+`"AAAAABBBCC"` becomes `"5A3B2C"`. A single character with no repetition
+is still written with a count: `"ABCD"` becomes `"1A1B1C1D"`.
+
+Write two functions:
+
+```python
+def rle_encode(text):
+    if not text:
+        return ""
+    result = []
+    count = 1
+    for i in range(1, len(text)):
+        if text[i] == text[i-1]:
+            count += 1
+        else:
+            result.append(f"{count}{text[i-1]}")
+            count = 1
+    result.append(f"{count}{text[-1]}")
+    return ''.join(result)
+
+def rle_decode(encoded):
+    result = []
+    i = 0
+    while i < len(encoded):
+        # read the number
+        num_str = ""
+        while i < len(encoded) and encoded[i].isdigit():
+            num_str += encoded[i]
+            i += 1
+        # read the character
+        result.append(encoded[i] * int(num_str))
+        i += 1
+    return ''.join(result)
+```
+
+**Test round-trip correctness:** `rle_decode(rle_encode(original)) == original`
+must be true for every input you try.
+
+Then measure: for which inputs does RLE make the data smaller? For which does
+it make it bigger?
+
+---
+
+*Extension: Try RLE on three different inputs: a highly repetitive string
+(`"AAAAAAAAAA..."`), natural language text, and a random string of characters.
+Compute the compression ratio (encoded length / original length) for each.
+For which is RLE a win? For which is it a loss? Can you characterise the
+inputs where RLE helps?*

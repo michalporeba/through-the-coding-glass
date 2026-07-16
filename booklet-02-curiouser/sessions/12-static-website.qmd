@@ -1,0 +1,103 @@
+---
+title: "Session 12 — A Static Website"
+session: 12
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Build a static website for the collection: a home page, a list
+            page, a detail page, served as files**;
+            same but generate the static files from the database at build time
+            (static site generation);
+            *discuss when static is enough and when you need dynamic*
+Concepts:   static sites, file serving, the distinction between build time
+            and request time, when static is the right choice
+Notes:      A deliberately simple version of a website — no JavaScript, no
+            forms. Sets up Session 13's contrast.
+--->
+
+::: {.callout-tip title="Coach's note"}
+The contrast with Session 13 is the point. A static site is fast, cheap to
+host, and trivially scalable — but it cannot change at request time. If a
+user adds a recipe, the static site does not update until it is regenerated.
+That limitation is the hook for Session 13. Set it up clearly here: "this
+site is fast and simple, but notice what it cannot do."
+:::
+
+## Review
+
+Session 11 added HTML responses to the web API. The server generates HTML
+on the fly — every request triggers a database query, builds the HTML, and
+returns it. That is dynamic: the response can vary based on the database
+state, the request parameters, or the time of day.
+
+Is dynamic always necessary? For a recipe collection that changes rarely,
+generating new HTML on every request is doing more work than needed.
+
+## Alternatives
+
+A static website is pre-built HTML files served directly. The server does
+not run code for each request — it just sends files. This is how most
+websites worked before server-side scripting was common, and it is how
+many modern documentation sites and blogs work (including, by the way,
+the Quarto book you are reading now).
+
+Static has advantages: fast, cheap, no server-side code, scales to any
+traffic automatically through CDN. Disadvantage: cannot react to user input
+or show data that changes per-request.
+
+## What This Opens Up
+
+Many applications benefit from a hybrid: a static site for pages that do not
+change (home page, about page, a browsable catalogue) and a dynamic layer
+for pages that do (a form, search results, a user account).
+
+Understanding when to use which is an architectural skill.
+
+## New Task
+
+**Generate a static website from your database.**
+
+Write a Python script (not a server — a build script) that:
+
+1. Reads all recipes from the database
+2. Generates an `index.html` with a list of all recipes (each linking to its own page)
+3. Generates a `recipes/[id].html` page for each recipe
+4. Writes all files to an `output/` directory
+
+```python
+import os
+from jinja2 import Environment, FileSystemLoader
+from core import list_all_recipes, get_recipe_by_id
+
+env = Environment(loader=FileSystemLoader('templates'))
+os.makedirs('output/recipes', exist_ok=True)
+
+recipes = list_all_recipes()
+
+# generate index
+template = env.get_template('index.html')
+with open('output/index.html', 'w') as f:
+    f.write(template.render(recipes=recipes))
+
+# generate detail pages
+detail_template = env.get_template('recipe.html')
+for recipe in recipes:
+    full = get_recipe_by_id(recipe['id'])
+    with open(f'output/recipes/{recipe["id"]}.html', 'w') as f:
+        f.write(detail_template.render(recipe=full))
+
+print(f"Generated {len(recipes)} recipe pages.")
+```
+
+Serve the output directory with Python's built-in server to verify:
+`python -m http.server 8080 --directory output`
+
+---
+
+*Extension: Add a recipe and run the build script again. The new page
+appears. Now think about: what would need to happen for the site to update
+automatically when the database changes? (Answer: the build script would
+need to run on every change, or on a schedule.) This is the tradeoff:
+static sites require a rebuild to reflect changes; dynamic sites reflect
+them immediately but at higher cost per request.*

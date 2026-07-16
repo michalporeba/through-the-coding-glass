@@ -1,0 +1,104 @@
+---
+title: "Session 7 — Event-Driven Architecture"
+session: 7
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Replace direct writes with a simple event queue: clients post
+            events, a single worker processes them in order**;
+            same but implement a basic publish-subscribe pattern instead;
+            *discuss how this pattern scales and where it breaks — what
+            happens if the queue fills up?*
+Concepts:   event-driven architecture, queues, why serialising writes solves
+            the concurrency problem, the tradeoff between simplicity and
+            throughput
+Notes:      This is the seed of async thinking and message brokers without
+            naming them yet. Keep it small — an in-process queue is enough
+            to demonstrate the idea. Note that this leads toward the CI/CD
+            and larger architecture booklets.
+--->
+
+::: {.callout-tip title="Coach's note"}
+Keep this session small and focused on the insight, not the implementation
+complexity. An in-process `queue.Queue` with a single worker thread is enough
+to demonstrate the idea. The key insight: by serialising all writes through
+a single worker, you eliminate the race condition without locking. The worker
+is the single point of access, and it processes one event at a time. This is
+the message queue pattern — Kafka, RabbitMQ, and Redis Streams are all
+elaborations of the same idea.
+:::
+
+## Review
+
+Session 6 showed that concurrent writes to shared state produce corrupted
+data. One solution was a lock — acquire it before writing, release it after.
+The lock works, but it creates new problems: threads wait on each other,
+and a poorly designed locking scheme can deadlock.
+
+There is a different approach: instead of threads fighting over shared data,
+have them put requests in a queue and a single worker process the queue one
+item at a time.
+
+## Alternatives
+
+Locks give threads direct access to shared data, with synchronisation
+enforced by the lock mechanism. Queues give threads a way to request
+operations without accessing the data directly — they send a message, the
+worker processes it.
+
+Locks are simpler to understand but harder to get right. Queues are a layer
+of indirection, but they make the data flow explicit and auditable.
+
+## What This Opens Up
+
+The queue pattern separates the production of work (clients submitting
+requests) from the consumption of work (the worker processing them). The
+worker is single-threaded, so there is no race condition. Clients do not
+wait for each other — they put their requests in the queue and either wait
+for a result or move on.
+
+This is event-driven architecture in miniature. It scales to message brokers
+(Kafka, RabbitMQ) that handle millions of events, but the underlying idea
+is the same.
+
+## New Task
+
+**Replace direct database writes with an event queue.**
+
+```python
+import queue
+import threading
+
+event_queue = queue.Queue()
+
+def database_worker(db_path):
+    conn = get_db(db_path)
+    while True:
+        event = event_queue.get()
+        if event is None:
+            break  # shutdown signal
+        event_type = event['type']
+        if event_type == 'add_recipe':
+            add_recipe(conn, **event['data'])
+        event_queue.task_done()
+
+# start the worker thread once
+worker = threading.Thread(target=database_worker, args=("recipes.db",), daemon=True)
+worker.start()
+
+def handle_add_request(data):
+    event_queue.put({'type': 'add_recipe', 'data': data})
+    event_queue.join()  # wait for it to be processed
+```
+
+Run the same concurrent-client test from Session 6. Does the corruption
+disappear? Why?
+
+---
+
+*Extension: What happens if the queue fills up faster than the worker can
+process it? Modify `queue.Queue(maxsize=10)` and try to submit 100 requests
+quickly. What happens to the clients that try to put requests in a full queue?
+How would you handle this in a real system — reject the request, wait, or
+drop it? Each choice has a different implication for users.*

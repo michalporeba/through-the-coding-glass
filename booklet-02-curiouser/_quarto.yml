@@ -1,0 +1,60 @@
+project:
+  type: book
+
+book:
+  title: "Curiouser and Curiouser"
+  subtitle: "Foundations — Booklet 2"
+  author: "Michał Poręba"
+  date: today
+  chapters:
+    - index.qmd
+    - part: "Building the foundation"
+      chapters:
+        - sessions/01-cli-custom-format.qmd
+        - sessions/02-serialisation.qmd
+        - sessions/03-indexing-search.qmd
+        - sessions/04-database.qmd
+    - part: "Into the network"
+      chapters:
+        - sessions/05-sockets.qmd
+        - sessions/06-concurrency.qmd
+        - sessions/07-event-driven.qmd
+        - sessions/08-http.qmd
+    - part: "Building the web layer"
+      chapters:
+        - sessions/09-web-api.qmd
+        - sessions/10-cli-and-web-together.qmd
+        - sessions/11-html-formatting.qmd
+        - sessions/12-static-website.qmd
+        - sessions/13-dynamic-website.qmd
+    - part: "Shipping it"
+      chapters:
+        - sessions/14-deployment.qmd
+  navbar:
+    right:
+      - icon: github
+        href: https://github.com/michalpor/through-the-coding-glass
+  page-footer:
+    left: "Through the Coding Glass — Beyond the Prompt"
+    right:
+      - text: "Series overview"
+        href: ../README.md
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    code-fold: false
+    highlight-style: github
+  pdf:
+    documentclass: scrbook
+    papersize: a5
+    fontsize: 11pt
+    toc: true
+  epub:
+    toc: true
+
+execute:
+  enabled: true
+  freeze: auto

@@ -1,0 +1,108 @@
+---
+title: "Through the Coding Glass"
+subtitle: "Beyond the Prompt"
+---
+
+There is a thing that generative AI cannot do.
+
+It can produce working code faster than most people can type. Ask it to sort a
+list, parse a file, build a server, and it will deliver. For many tasks, this
+is genuinely useful.
+
+But two questions sit on either side of every piece of code, and AI cannot
+answer either of them well. The question that comes *before*: what should I
+actually build — what structure fits this problem, what are the failure modes,
+where is the bottleneck? The question that comes *after*: is this right — does
+it handle the edge cases, does it slow to a crawl at scale, does it do what
+I think when the input is unexpected?
+
+You cannot answer those questions without a mental model of what the code is
+actually doing. This series is about building that model.
+
+---
+
+## The series
+
+The title comes from the Alice in Wonderland sense of stepping through a
+looking glass into a world that is stranger, more interesting, and more
+powerful the deeper you go. Each booklet takes you further in.
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+### Booklet 1
+**[Through the Coding Glass](booklet-01-foundations/index.qmd)**
+
+*The moment of crossing over*
+
+Foundations. Computer science and software engineering concepts explored
+through small, self-contained coding exercises. You cross from "I can write
+a loop" to "I understand what a computer is actually doing with data."
+
+Ends with Huffman encoding and a test suite.
+Ends with **understanding**.
+
+[Start reading →](booklet-01-foundations/index.qmd)
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Booklet 2
+**[Curiouser and Curiouser](booklet-02-curiouser/index.qmd)**
+
+*Every layer reveals another layer beneath it*
+
+A single continuous application, built across 14 sessions. You start with a
+CLI tool and a hand-rolled file format. You end with a deployed web application
+where the CLI and web interface share the same database.
+
+Ends at a real URL you built from scratch.
+Ends with **something shipped**.
+
+[Start reading →](booklet-02-curiouser/index.qmd)
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Booklet 3
+**We're All Mad Here**
+
+*Production systems are chaotic — here's how you navigate it*
+
+Status: **coming soon.**
+
+The topics deliberately deferred from Booklet 2: validation, authentication,
+logging, error handling at scale, rate limiting. What happens when the real
+world hits something you built. Booklet 2 builds something that works;
+Booklet 3 makes it production-worthy.
+:::
+
+:::
+
+---
+
+## How the sessions work
+
+Every session in every booklet follows the same four-beat structure:
+
+**Review** — look at the previous session's work together. Does it work? Is it clear?
+
+**Alternatives** — could it have been done differently? Is there a version that is shorter, faster, or more robust? The question is the point, not the answer.
+
+**What this opens up** — the solution you just reviewed exposes something: a limitation, an edge case, a natural next question. This is the hook for the new session.
+
+**New task** — a single exercise, tied to the new concept, completable in one sitting.
+
+This structure is explicit and labelled throughout — it teaches coaches how to run the material, not just students how to learn it.
+
+---
+
+## Who this is for
+
+**If you are new to programming,** or have written some code but want to understand what is actually happening: start with Booklet 1. The two optional warm-up sessions (loops, functions) are there if you need them; Session 3 is where most students begin.
+
+**If you have completed Booklet 1,** or already have a grasp of core CS concepts and want to build something real: Booklet 2 is the next step.
+
+**If you are a coach or mentor** using this as a run-sheet: the four-beat structure and the coach's notes throughout are designed so you can replicate the method with your own students.
+
+---
+
+*Each booklet is available as a website (you are on it), a PDF (for download), and an EPUB (for e-readers).*

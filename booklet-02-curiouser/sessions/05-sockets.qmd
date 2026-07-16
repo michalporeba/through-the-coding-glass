@@ -1,0 +1,107 @@
+---
+title: "Session 5 — Sockets"
+session: 5
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Build a simple socket server that accepts connections and serves
+            recipe data; build a matching client**;
+            same but client sends a query and server filters before responding;
+            *handle the case where the server crashes mid-response*
+Concepts:   client-server architecture, raw sockets, what a protocol is (you're
+            inventing one), the request-response pattern
+Notes:      Deliberately low-level — the student invents a tiny protocol. The
+            awkwardness of this is the point. Sets up Session 8 (HTTP as a
+            solved version of this problem).
+--->
+
+::: {.callout-tip title="Coach's note"}
+The key moment is when the student realises they have to decide: how does the
+client know the server has finished sending? How does the server know what the
+client is asking for? They are designing a protocol. Every choice they make
+has a consequence, and some of them will be wrong in subtle ways. That is the
+lesson — not socket API syntax, but the fact that communication requires
+agreement. Session 8's HTTP is the same problem, solved and standardised.
+:::
+
+## Review
+
+The database from Session 4 is a local file. Only one program, running on
+your machine, can use it at a time. What if you want to access your collection
+from a different machine? Or share it with someone else? Or let a web browser
+display it?
+
+For all of that, you need a server: a program that runs continuously, accepts
+connections, and responds to requests.
+
+## Alternatives
+
+There are many ways to build a server. The lowest-level option is a raw socket
+— a communication channel between two programs. HTTP, which web browsers use,
+is built on top of sockets. So is every other network protocol.
+
+Starting with raw sockets means you design your own protocol. That is
+uncomfortable — but the discomfort shows you why HTTP exists.
+
+## What This Opens Up
+
+A socket is a two-way communication channel. Your server listens for
+connections; a client connects and exchanges messages. You need to agree
+on how those messages are formatted — that agreement is your protocol.
+
+## New Task
+
+**Build a socket server and client for your recipe collection.**
+
+Server:
+
+```python
+import socket
+import json
+
+def start_server(host='localhost', port=9000):
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    server.bind((host, port))
+    server.listen(1)
+    print(f"Server listening on {host}:{port}")
+
+    while True:
+        conn, addr = server.accept()
+        print(f"Connection from {addr}")
+        try:
+            data = conn.recv(1024).decode('utf-8').strip()
+            response = handle_request(data)
+            conn.sendall(response.encode('utf-8'))
+        finally:
+            conn.close()
+```
+
+Client:
+
+```python
+def query_server(command, host='localhost', port=9000):
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.connect((host, port))
+        s.sendall(command.encode('utf-8'))
+        response = s.recv(65536).decode('utf-8')
+        return response
+```
+
+Design a simple protocol: the client sends a command string (`LIST`,
+`SHOW Pasta Carbonara`), the server responds with JSON. Document your
+protocol — write down what the client can send and what the server will
+return. This documentation is a contract.
+
+Notice the problem: how does the client know the server has finished
+sending? Your `recv(65536)` works for small responses, but what about large
+ones? What if the response is exactly 65536 bytes?
+
+---
+
+*Extension: Add a length-prefix protocol: before sending data, the server
+sends the number of bytes as a 4-byte integer. The client reads that integer
+first, then reads exactly that many bytes. This solves the "how do I know
+it's done?" problem. Implement it. Then consider: HTTP solves this differently
+— how?*

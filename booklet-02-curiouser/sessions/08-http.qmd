@@ -1,0 +1,98 @@
+---
+title: "Session 8 — HTTP"
+session: 8
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Replace the custom socket protocol with HTTP: rewrite the server
+            to speak HTTP manually (raw sockets, but valid HTTP responses),
+            then switch to a library**;
+            curl against it to verify;
+            *decode an HTTP request by hand and explain each line*
+Concepts:   HTTP as a protocol, request/response structure, headers, status
+            codes, what a web server actually does
+Notes:      The contrast with Session 5's invented protocol is the lesson —
+            HTTP is a solved version of the same problem. Make that explicit.
+--->
+
+::: {.callout-tip title="Coach's note"}
+The contrast with Session 5 is the lesson: in Session 5, the student designed
+a protocol and immediately ran into "how does the client know the response
+is finished?" HTTP solves this with the Content-Length header. The student
+designed a protocol from scratch; HTTP is a protocol designed by people who
+thought about all the cases they missed. Make that explicit before showing
+the implementation.
+:::
+
+## Review
+
+In Session 5, you designed a protocol: the client sends a command string, the
+server responds with JSON. You ran into a problem: how does the client know
+when the server has finished sending?
+
+You either hard-coded a buffer size (fragile), added a length prefix (works,
+but you had to invent and implement it), or used a delimiter (fragile for
+binary data). Each solution had a catch.
+
+## Alternatives
+
+HTTP solves all of these problems in a standardised way that every browser,
+curl, Postman, and HTTP library already understands:
+
+- The request format specifies the method (`GET`, `POST`), path, and headers
+- The response includes status code, headers (including `Content-Length` or
+  `Transfer-Encoding: chunked`), and body
+- Both sides know exactly how much data to read
+
+The protocol was designed by people who ran into exactly the problems you ran
+into in Session 5, plus many more.
+
+## What This Opens Up
+
+HTTP is the universal protocol for web communication. Any tool that speaks
+HTTP can talk to your server: a browser, curl, Python's `requests` library,
+a mobile app, another server. Building on HTTP means you stop maintaining
+your own protocol and start using the ecosystem.
+
+## New Task
+
+**Step 1: Speak HTTP manually over raw sockets.**
+
+Send a valid HTTP response from your socket server without using any HTTP
+library:
+
+```python
+def handle_connection(conn):
+    raw = conn.recv(4096).decode('utf-8')
+    # parse the request line
+    request_line = raw.split('\r\n')[0]
+    method, path, _ = request_line.split(' ', 2)
+
+    body = json.dumps({"message": f"You requested {path}"})
+    response = (
+        f"HTTP/1.1 200 OK\r\n"
+        f"Content-Type: application/json\r\n"
+        f"Content-Length: {len(body.encode())}\r\n"
+        f"\r\n"
+        f"{body}"
+    )
+    conn.sendall(response.encode('utf-8'))
+```
+
+Test with `curl -v http://localhost:9000/recipes`. Read the verbose output —
+every line of the exchange is visible.
+
+**Step 2: Switch to a proper HTTP library.**
+
+Use Python's built-in `http.server` or install Flask/FastAPI. The Session 9
+web API will use Flask/FastAPI — this step confirms the switch.
+
+---
+
+*Extension: Print the raw HTTP request received from curl and read each line:
+the request line (method, path, HTTP version), the Host header, User-Agent,
+Accept, and the blank line that separates headers from the body. Write a
+description of each line in plain English. Understanding an HTTP request by
+reading raw bytes is a skill that pays off whenever something is not working
+and you need to know what is actually being sent.*

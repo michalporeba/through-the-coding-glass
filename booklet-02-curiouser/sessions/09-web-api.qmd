@@ -1,0 +1,113 @@
+---
+title: "Session 9 — Web API"
+session: 9
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Build a web API for the collection using Flask or FastAPI:
+            routes for list, get, add, delete**;
+            same but design the API RESTfully and discuss what REST actually
+            means;
+            *add pagination and discuss why it matters*
+Concepts:   web APIs, REST as a convention, JSON over HTTP, routes and
+            handlers, the difference between a web API and a web page
+Notes:      The student now has two ways to access their data: CLI and API.
+            Session 10 makes this explicit.
+--->
+
+::: {.callout-tip title="Coach's note"}
+Keep the focus on routes and HTTP methods rather than Flask/FastAPI syntax.
+The student should understand: GET is for reading, POST is for creating,
+PUT/PATCH is for updating, DELETE is for deleting. These are conventions,
+not requirements — but conventions that every HTTP client and API user
+expects. Test every route with curl before moving on to Session 10.
+:::
+
+## Review
+
+Session 8 showed you the raw HTTP protocol. Session 9 uses a library to
+handle the boilerplate so you can focus on what your server actually does:
+deciding what to return for each path and method.
+
+The CLI from Sessions 1–4 gives you one interface to your data. The web API
+you will build now gives you a second. Session 10 will make those two
+interfaces share the same data layer.
+
+## Alternatives
+
+REST (Representational State Transfer) is a convention for designing web APIs:
+resources are identified by URLs, operations are expressed with HTTP methods.
+`GET /recipes` lists all recipes. `GET /recipes/42` shows one. `POST /recipes`
+creates one. `DELETE /recipes/42` removes one.
+
+This is a convention, not a technical requirement. You could use `GET
+/getRecipes` and `GET /deleteRecipe?id=42` and it would work. But the
+convention is so widely expected that deviating from it confuses every tool
+and developer who uses your API.
+
+## What This Opens Up
+
+A web API is a program interface delivered over HTTP. A web page is a document
+delivered over HTTP. The protocol is the same; the content and intended
+consumer differ. A web API returns JSON for another program to consume;
+a web page returns HTML for a browser to render.
+
+## New Task
+
+**Build a REST API for your collection using Flask or FastAPI.**
+
+```python
+from flask import Flask, request, jsonify, abort
+from database import get_db, list_recipes, get_recipe, add_recipe, delete_recipe
+
+app = Flask(__name__)
+
+@app.route('/recipes', methods=['GET'])
+def get_recipes():
+    conn = get_db()
+    recipes = list_recipes(conn)
+    return jsonify([dict(r) for r in recipes])
+
+@app.route('/recipes/<int:recipe_id>', methods=['GET'])
+def get_one_recipe(recipe_id):
+    conn = get_db()
+    recipe = get_recipe(conn, recipe_id)
+    if recipe is None:
+        abort(404)
+    return jsonify(dict(recipe))
+
+@app.route('/recipes', methods=['POST'])
+def create_recipe():
+    data = request.get_json()
+    conn = get_db()
+    recipe_id = add_recipe(conn, **data)
+    return jsonify({'id': recipe_id}), 201
+
+@app.route('/recipes/<int:recipe_id>', methods=['DELETE'])
+def remove_recipe(recipe_id):
+    conn = get_db()
+    delete_recipe(conn, recipe_id)
+    return '', 204
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+Test every route with curl:
+
+```bash
+curl http://localhost:5000/recipes
+curl http://localhost:5000/recipes/1
+curl -X POST -H "Content-Type: application/json" \
+     -d '{"name": "Test", "category": "Test", "servings": 2}' \
+     http://localhost:5000/recipes
+curl -X DELETE http://localhost:5000/recipes/99
+```
+
+---
+
+*Extension: Add pagination to the list endpoint: `GET /recipes?page=1&per_page=10`.
+Return metadata with the response: total count, current page, total pages.
+Why does pagination matter? What happens to the server if someone requests
+all 50,000 recipes at once?*

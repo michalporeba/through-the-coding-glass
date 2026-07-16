@@ -1,0 +1,97 @@
+---
+title: "Session 3 — Indexing and Search"
+session: 3
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Build a hand-rolled index (dict of field → list of record IDs)
+            on top of the JSON store, then search by ingredient / artist /
+            team**;
+            same but index multiple fields;
+            *measure search time with and without the index on a larger
+            generated dataset and explain why*
+Concepts:   indexing, why search over a file is slow, dict as index structure,
+            tradeoff between write cost and read speed
+Notes:      Connects back to Booklet 1 Session 12 (dict as cache) — same idea,
+            different application. Name that callback.
+--->
+
+::: {.callout-tip title="Coach's note"}
+The connection to Booklet 1 Session 12 (dict as cache) is worth naming: in
+both cases, a dict stores computed results so they do not need to be
+recomputed. The difference is what is being cached — in Session 12 it was
+the output of a pure function; here it is a lookup table for data. Same
+structure, different application. If the student did not do Booklet 1, the
+analogy is a book's index: you do not read every page to find all mentions
+of "pasta" — you look in the index.
+:::
+
+## Review
+
+The JSON store works. `add`, `list`, `show` — all functional. Now try: add
+50 recipes and search for all recipes that contain "garlic" as an ingredient.
+
+How do you do it? You read the entire file and scan every recipe. That works.
+But what if you have 50,000 recipes? You still read every single one. The time
+to search grows with the number of recipes. For a small collection, that is
+fine. For a large one, it is not.
+
+## Alternatives
+
+Think about how a book solves this. A book does not make you read every page
+to find mentions of a term — it has an index at the back: a sorted list of
+terms, each with the page numbers where it appears. Looking up a term is fast;
+finding all pages is a list lookup.
+
+The same idea applies here. You could sort your recipes by a field and use
+binary search. Or you could build a dict: field value → list of recipe IDs.
+
+## What This Opens Up
+
+An index trades write cost for read speed: when you add a recipe, you must
+also update the index. But when you search, you look in the index first and
+only retrieve the matching records. For large datasets where reads vastly
+outnumber writes (which is common), that trade is worth making.
+
+## New Task
+
+**Build a search index on top of your JSON store.**
+
+For recipes, index by ingredient name:
+
+```python
+def build_index(recipes):
+    index = {}
+    for i, recipe in enumerate(recipes):
+        for ingredient in recipe.get('ingredients', []):
+            # normalise: lowercase, strip whitespace
+            key = ingredient.strip().lower()
+            if key not in index:
+                index[key] = []
+            index[key].append(i)
+    return index
+
+def search_by_ingredient(recipes, index, ingredient):
+    key = ingredient.strip().lower()
+    ids = index.get(key, [])
+    return [recipes[i] for i in ids]
+```
+
+Add a `search` command to your CLI:
+
+```bash
+python recipes.py search garlic
+```
+
+Then think about where the index lives: you rebuild it every time the program
+starts (load all recipes, build index). For a large dataset this gets slow.
+What would it take to persist the index to its own file?
+
+---
+
+*Extension: Generate a dataset of 10,000 recipes (write a script to create
+them with random ingredient lists). Measure search time with and without
+the index. Time the difference: the unindexed scan is O(N); the indexed
+lookup is O(1) for the dict and O(K) for the K matching records. If N is
+10,000 and K is 50, how much faster should the index be?*

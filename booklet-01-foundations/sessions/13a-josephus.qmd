@@ -1,0 +1,106 @@
+---
+title: "Session 13a — The Josephus Problem"
+session: 13
+variant: a
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Josephus problem as a circular linked list elimination game:
+            choose N, watch each elimination, find the survivor**;
+            same with player-choice mode ("where should you stand to survive?");
+            *generalise to variable step size and compare survivor positions*
+Concepts:   circular linked lists, node removal mid-list, why not an array
+Notes:      The reverse-direction / removal trick is the payoff — cheap in a
+            linked list, awkward in an array. Make that comparison explicit.
+--->
+
+::: {.callout-note title="Choose your path"}
+Session 13 has three variants. Choose one (or let your coach choose):
+
+- **13a — The Josephus Problem:** circular linked lists, node removal
+- **13b — Directory Tree Walk:** recursion applied to real OS interaction
+- **13c — Town Map:** graphs and BFS (leads directly to Session 14)
+
+If you plan to do Session 14 (shortest path), do 13c first.
+:::
+
+::: {.callout-tip title="Coach's note"}
+The payoff moment is the removal step. Removing the Nth element from a
+circular linked list means following N pointers and then changing two of them.
+Removing the Nth element from a Python list means shifting every element after
+it left by one. Make the student implement both, or at least think through what
+the array version would do. The linked list removal is O(N); the array shift
+is also O(N), but the constant factor matters when N is large, and the
+structural clarity of "I am changing pointers" versus "the runtime is doing
+memory moves" is the conceptual lesson.
+:::
+
+## Review
+
+Memoization in Session 12 used a dict as a cache — same input, same output,
+stored so you do not recompute. The dict is a perfect fit for that because
+keys map directly to values.
+
+But not every data structure maps inputs to outputs. Some model *relationships*
+between things. Session 10's linked list (in the extension) modelled a
+sequence where each element knows only its neighbour. That is a different
+kind of structure.
+
+## Alternatives
+
+The Josephus problem: N people stand in a circle. Every Kth person is
+eliminated until one remains. Given N and K, who survives?
+
+You could simulate this with a Python list: `people.pop(index)`. That works.
+But list removal shifts every element after the removed one — it is doing
+memory work you cannot see. A linked list removal changes two pointers
+and nothing else.
+
+## What This Opens Up
+
+Circular linked lists model circular sequences naturally: each node has a
+`next` pointer, and the last node's `next` points back to the first. Removal
+in the middle is a pointer change. There is no "shift everything after."
+
+## New Task
+
+**Simulate the Josephus problem using a circular linked list.**
+
+```python
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
+
+def build_circle(n):
+    head = Node(1)
+    current = head
+    for i in range(2, n + 1):
+        current.next = Node(i)
+        current = current.next
+    current.next = head  # close the circle
+    return head
+
+def josephus(n, k):
+    current = build_circle(n)
+    while current.next != current:  # more than one person
+        # advance k-1 steps (current will be the one before the eliminated)
+        for _ in range(k - 1):
+            current = current.next
+        print(f"Eliminating {current.next.value}")
+        current.next = current.next.next  # remove the next node
+        current = current.next
+    return current.value
+
+survivor = josephus(7, 3)
+print(f"Survivor: {survivor}")
+```
+
+Run it with different values of N and K. Watch who gets eliminated at each step.
+
+---
+
+*Extension: Write a function `safe_position(n, k)` that returns the starting
+position (1-indexed) you should choose to survive. Does the survivor position
+change smoothly as N increases, or does it jump around? Plot it if you can.*

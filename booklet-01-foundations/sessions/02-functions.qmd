@@ -1,0 +1,94 @@
+---
+title: "Session 2 — Functions"
+session: 2
+optional: true
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Refactor Session 1 into functions**;
+            temperature converter with separate functions per direction;
+            *function calling function*
+Concepts:   functions, parameters, return values, scope
+Notes:      Skip if student comfortable with functions.
+            Framed as organising existing code, not new syntax for its own sake.
+--->
+
+::: {.callout-note title="Optional session"}
+Skip this session if you are already comfortable writing and calling functions
+with parameters and return values.
+:::
+
+::: {.callout-tip title="Coach's note"}
+Frame this session entirely as tidying up what already exists. The student has
+a working program from Session 1. The question is: what happens when it gets
+longer? Functions are the answer to that question, not a new topic introduced
+for completeness. Avoid the word "abstraction" — use "naming" instead.
+:::
+
+## Review
+
+Look at the program from Session 1 together. It works. Does it feel organised?
+
+Pick one part and ask: if you came back to this in a month, would you know
+what this piece does just from reading it?
+
+## Alternatives
+
+Could you write the greeting differently? What if you put the name-lookup
+logic at the top, the loop in the middle, and the printing at the bottom?
+Does that make it easier to read? Does it make anything harder?
+
+Rearranging code without changing what it does is called *refactoring*. You
+have already done it if you have ever reworded a sentence in a document
+without changing its meaning.
+
+## What This Opens Up
+
+Programs get longer. The Session 1 program is short enough to hold in your
+head at once. Real programs are not. The technique for managing that is
+giving names to pieces of code that do one thing — so you can think about
+the name instead of the details every time you use it.
+
+That is what a function is: a named piece of code that you can call by name,
+pass things into, and get a result back from.
+
+## New Task
+
+**Take your Session 1 program and refactor it into functions.**
+
+You should end up with at least:
+
+- A function `greet(name)` that returns a greeting string (not prints it —
+  *returns* it)
+- A function `greet_list(names)` that calls `greet()` for each name and
+  prints the results
+- A short main block at the bottom that calls `greet_list()`
+
+The program should behave identically from the outside. Nothing the user sees
+should change.
+
+```python
+def greet(name):
+    return f"Hello, {name}!"
+
+def greet_list(names):
+    for name in names:
+        print(greet(name))
+
+# main block
+names = ["Alice", "Bob", "Charlie", "Diana", "Eve"]
+greet_list(names)
+```
+
+Once you have that working, try a temperature converter: separate functions
+`celsius_to_fahrenheit(c)` and `fahrenheit_to_celsius(f)`, each accepting a
+number and returning a number. Write a main block that converts a list of
+temperatures both ways.
+
+---
+
+*Extension: Write a function that calls another function — for example, a
+`describe_temperature(celsius)` function that calls `celsius_to_fahrenheit()`
+and returns a sentence like `"20°C is 68°F, which is warm."` Notice how
+composing functions lets you build up behaviour without rewriting logic.*

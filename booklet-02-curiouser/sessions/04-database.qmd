@@ -1,0 +1,128 @@
+---
+title: "Session 4 — Moving to a Database"
+session: 4
+---
+
+<!---
+SESSION TABLE ROW:
+Problems:   **Migrate the collection from JSON file to SQLite: design a schema,
+            write the migration script, rewrite the CLI to query the database**;
+            same but design the schema differently (denormalised vs normalised)
+            and discuss tradeoffs;
+            *add a second table and a JOIN query*
+Concepts:   relational databases, schema design, SQL basics, what a database
+            buys over a file, migration as a concept
+Notes:      The migration from Session 2's JSON format to a database is the
+            primary task — the student writes the actual conversion. Schema
+            design decisions should be made explicitly, not assumed.
+--->
+
+::: {.callout-tip title="Coach's note"}
+The migration is the most important part of this session, not the SQL syntax.
+SQL can be looked up; understanding why you are migrating — what the database
+gives you that the JSON file did not — is the concept. The four things a
+database buys: ACID transactions (changes are atomic and consistent), indexed
+queries built in, concurrent access without corruption, and query language
+more expressive than Python loops over a list.
+:::
+
+## Review
+
+The JSON store and index from Sessions 2 and 3 work. But think about what
+you are doing manually:
+
+- You load the whole file every time the program starts
+- You save the whole file every time you add one recipe
+- You maintain a separate index structure that can become stale
+- If two processes wrote at the same time, the later write would overwrite
+  the earlier one
+
+For a personal recipe collection these are tolerable. For any serious
+application, they are not.
+
+## Alternatives
+
+A database is the standard solution to these problems. The most lightweight
+option is SQLite — a file-based database that needs no server, ships with
+Python, and handles all the above concerns correctly.
+
+You could also persist the JSON in a more sophisticated way (append-only log,
+write-ahead log) but you would be rebuilding what databases already solved.
+
+## What This Opens Up
+
+A database stores data in *tables* (structured rows and columns), manages
+concurrent access, supports queries that filter and join data without loading
+everything, and provides atomic updates. You get the index built in; you
+express queries in SQL instead of Python loops.
+
+## New Task
+
+**Migrate your collection from JSON to SQLite.**
+
+Step 1: design your schema. For recipes:
+
+```sql
+CREATE TABLE recipes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    category TEXT,
+    servings INTEGER
+);
+
+CREATE TABLE ingredients (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    recipe_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    quantity TEXT,
+    FOREIGN KEY (recipe_id) REFERENCES recipes(id)
+);
+```
+
+Step 2: write a migration script that reads your JSON file and inserts
+everything into the database.
+
+Step 3: rewrite your CLI to use SQLite via Python's `sqlite3` module:
+
+```python
+import sqlite3
+
+def get_db(path="recipes.db"):
+    conn = sqlite3.connect(path)
+    conn.row_factory = sqlite3.Row  # return dicts instead of tuples
+    return conn
+
+def list_recipes(conn):
+    cursor = conn.execute("SELECT id, name, category FROM recipes ORDER BY name")
+    return cursor.fetchall()
+
+def add_recipe(conn, name, category, servings, ingredients):
+    with conn:  # transaction
+        cursor = conn.execute(
+            "INSERT INTO recipes (name, category, servings) VALUES (?, ?, ?)",
+            (name, category, servings)
+        )
+        recipe_id = cursor.lastrowid
+        for ingredient in ingredients:
+            conn.execute(
+                "INSERT INTO ingredients (recipe_id, name, quantity) VALUES (?, ?, ?)",
+                (recipe_id, ingredient['name'], ingredient.get('quantity', ''))
+            )
+```
+
+The CLI interface stays the same. Only the storage layer changes.
+
+---
+
+*Extension: Write a JOIN query that retrieves all recipes containing a
+specific ingredient, using SQL rather than your manual index:*
+
+```sql
+SELECT DISTINCT r.name FROM recipes r
+JOIN ingredients i ON i.recipe_id = r.id
+WHERE LOWER(i.name) = LOWER(?)
+```
+
+*Compare this to the hand-rolled index from Session 3. The database index is
+maintained automatically. What does the `DISTINCT` in the query do, and why
+is it needed?*
