@@ -1,7 +1,7 @@
 ---
 title: "Session 13a — The Josephus Problem"
 session: 13
-variant: a
+session_path: a
 ---
 
 <!---

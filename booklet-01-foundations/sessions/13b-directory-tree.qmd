@@ -1,7 +1,7 @@
 ---
 title: "Session 13b — Directory Tree Walk"
 session: 13
-variant: b
+session_path: b
 ---
 
 <!---

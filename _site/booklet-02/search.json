@@ -1,0 +1,755 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Curiouser and Curiouser",
+    "section": "",
+    "text": "1 Curiouser and Curiouser\nBooklet 1 ended with understanding. You built programs that manipulate bits and bytes, explored encoding and compression, constructed data structures from scratch, and wrote tests that prove your code does what you think. You crossed from “I can write a loop” to “I understand what a computer is actually doing with data.”\nThis booklet ends with something shipped.\nBy the final session you will have a real application — a CLI tool and a web interface sharing the same database — running on a real server at a real URL. Not a tutorial project. Not a skeleton you filled in. Something you built from the first line of code to the deployed process, understanding every layer as you added it.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#what-this-booklet-is",
+    "href": "index.html#what-this-booklet-is",
+    "title": "Curiouser and Curiouser",
+    "section": "1.1 What this booklet is",
+    "text": "1.1 What this booklet is\nA single continuous project, built across 14 sessions. You start with the simplest possible thing — a command-line tool that stores data in a file you design yourself — and end with a deployed web application. Every session builds on the previous one. You never throw anything away; you extend, refactor, or migrate it.\nThe project’s domain is your choice. The worked examples in this booklet use a recipe collection. Choose something that interests you: a music library, a sports results tracker, a tree species catalogue, anything with 2–3 entities and some natural relationships between them. The concepts are the same regardless of the domain; the investment is higher when it is yours.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#what-this-booklet-is-not",
+    "href": "index.html#what-this-booklet-is-not",
+    "title": "Curiouser and Curiouser",
+    "section": "1.2 What this booklet is not",
+    "text": "1.2 What this booklet is not\nIt is not a web development tutorial. It is not a database course. It is not a networking textbook. Each of those topics appears here — but only as far as the project requires, and only when the project’s current state makes the need visible.\nThe pattern is deliberate: the problem appears before the solution. You will feel the awkwardness of a custom file format before you see why JSON exists. You will watch concurrent clients corrupt your data before you see why queues exist. The friction is the lesson.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#how-this-differs-from-booklet-1",
+    "href": "index.html#how-this-differs-from-booklet-1",
+    "title": "Curiouser and Curiouser",
+    "section": "1.3 How this differs from Booklet 1",
+    "text": "1.3 How this differs from Booklet 1\nBooklet 1 was concept-driven: each session existed to illuminate a specific computer science idea, and the exercise was the vehicle. The concepts were the destination.\nBooklet 2 is project-driven: one application is the destination, and the concepts emerge from the problems that building it exposes. The coaching structure adapts slightly — the “what this opens up” beat becomes less “here is a new idea” and more “here is a problem our application now has.”\nThe four-beat session structure stays the same. The arc changes.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#the-four-beat-structure",
+    "href": "index.html#the-four-beat-structure",
+    "title": "Curiouser and Curiouser",
+    "section": "1.4 The four-beat structure",
+    "text": "1.4 The four-beat structure\nAs in Booklet 1:\n\nReview — look at the previous session’s work together\nAlternatives — other ways it could have been done\nWhat this opens up — the new problem the current state exposes\nNew task — the next step in building the application\n\nIf you are working with a coach, these headings structure your time together. If you are working alone, they are checkpoints — not just progress markers but thinking prompts. Do not skip the alternatives discussion just because there is no one to discuss it with. Think it through yourself; the habit is worth building.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#task-notation",
+    "href": "index.html#task-notation",
+    "title": "Curiouser and Curiouser",
+    "section": "1.5 Task notation",
+    "text": "1.5 Task notation\n\nBold — primary task\nNormal weight — alternative (a different path to the same concept)\nItalic — extension (stretch or depth, not a substitute)",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#time-commitment",
+    "href": "index.html#time-commitment",
+    "title": "Curiouser and Curiouser",
+    "section": "1.6 Time commitment",
+    "text": "1.6 Time commitment\n14 sessions, each 30–45 minutes. A little over 10 hours total. Some sessions (especially the deployment in Session 14) may take longer if your environment needs setup. Pace yourself accordingly.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#what-comes-after",
+    "href": "index.html#what-comes-after",
+    "title": "Curiouser and Curiouser",
+    "section": "1.7 What comes after",
+    "text": "1.7 What comes after\nBooklet 3, We’re All Mad Here, covers what happens when the real world hits your application: input validation, authentication, logging, error handling at scale, rate limiting. These topics were deliberately excluded here. Booklet 2 builds something that works; Booklet 3 makes it production-worthy.\nThe health check endpoint in Session 14’s extension is a seed for that conversation. If you did the extension, you already have the first piece.\n\nThe sessions begin on the next page. Session 1 starts where every real project starts: with a choice about how to store data, made before you know enough to make it well.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/01-cli-custom-format.html",
+    "href": "sessions/01-cli-custom-format.html",
+    "title": "2  Session 1 — A CLI Tool with a Custom File Format",
+    "section": "",
+    "text": "2.1 Review\n(No previous session — this is the start of the project.)\nBefore writing any code, make a decision: what are you building a collection of? Choose a domain that interests you:\nThe worked examples in this booklet use recipes. Wherever you see “recipe,” substitute your own domain’s primary entity.\nChoose now. The same domain stays with you for all 14 sessions.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Session 1 — A CLI Tool with a Custom File Format</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/01-cli-custom-format.html#review",
+    "href": "sessions/01-cli-custom-format.html#review",
+    "title": "2  Session 1 — A CLI Tool with a Custom File Format",
+    "section": "",
+    "text": "Recipes: Recipe, Ingredient, Category\nMusic: Track, Album, Artist\nSports: Match, Team, Player\nTrees: Species, Sighting, Location\nSomething else entirely",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Session 1 — A CLI Tool with a Custom File Format</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/01-cli-custom-format.html#alternatives",
+    "href": "sessions/01-cli-custom-format.html#alternatives",
+    "title": "2  Session 1 — A CLI Tool with a Custom File Format",
+    "section": "2.2 Alternatives",
+    "text": "2.2 Alternatives\nHow do you store data between program runs? You need persistence — a way for your program to remember what was added in a previous session. Options:\n\nWrite everything to a text file you design yourself\nUse a standard format like CSV or JSON\nUse a database\n\nStart with the first option. Not because it is the best choice — you will find out exactly why it is not — but because building it yourself makes the alternatives meaningful when you encounter them.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Session 1 — A CLI Tool with a Custom File Format</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/01-cli-custom-format.html#what-this-opens-up",
+    "href": "sessions/01-cli-custom-format.html#what-this-opens-up",
+    "title": "2  Session 1 — A CLI Tool with a Custom File Format",
+    "section": "2.3 What This Opens Up",
+    "text": "2.3 What This Opens Up\nYour program will need to: - Add a new item to the collection - List all items - Show details of a specific item - Save the collection so it persists between runs\nAll of that requires a file format: a way to write your data to disk and read it back. You are going to invent one.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Session 1 — A CLI Tool with a Custom File Format</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/01-cli-custom-format.html#new-task",
+    "href": "sessions/01-cli-custom-format.html#new-task",
+    "title": "2  Session 1 — A CLI Tool with a Custom File Format",
+    "section": "2.4 New Task",
+    "text": "2.4 New Task\nBuild a CLI tool with a custom file format for storing your collection.\nDesign a simple text format. For recipes, something like:\n---\nname: Pasta Carbonara\ncategory: Italian\nservings: 4\ningredients: 200g spaghetti, 150g pancetta, 3 eggs, 50g parmesan\n---\nname: Greek Salad\ncategory: Mediterranean\nservings: 2\ningredients: 2 tomatoes, 1 cucumber, 100g feta, olives\nWrite a program with these commands:\npython recipes.py add          # prompt for details, append to file\npython recipes.py list         # show all recipe names\npython recipes.py show \"Pasta Carbonara\"  # show full details\nimport sys\n\nDATA_FILE = \"recipes.txt\"\n\ndef parse_file(filename):\n    recipes = []\n    try:\n        with open(filename, 'r') as f:\n            current = {}\n            for line in f:\n                line = line.strip()\n                if line == '---':\n                    if current:\n                        recipes.append(current)\n                        current = {}\n                elif ':' in line:\n                    key, _, value = line.partition(':')\n                    current[key.strip()] = value.strip()\n            if current:\n                recipes.append(current)\n    except FileNotFoundError:\n        pass\n    return recipes\n\ndef save_file(filename, recipes):\n    with open(filename, 'w') as f:\n        for recipe in recipes:\n            f.write('---\\n')\n            for key, value in recipe.items():\n                f.write(f'{key}: {value}\\n')\nImplement add, list, and show. Make sure the round-trip works: add a recipe, quit, run the program again, and list it.\nNotice what the format cannot handle easily: what if a recipe name contains a colon? What if an ingredient description spans multiple lines? These are not bugs to fix now — they are friction to notice.\n\nExtension: Add a second entity — for recipes, add an Ingredient entity that has its own fields (name, unit, quantity). Store the relationship between a Recipe and its Ingredients in your file format. Notice how much more complicated the format becomes.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Session 1 — A CLI Tool with a Custom File Format</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/02-serialisation.html",
+    "href": "sessions/02-serialisation.html",
+    "title": "3  Session 2 — Serialisation",
+    "section": "",
+    "text": "3.1 Review\nLook at the custom format from Session 1. Try to break it: - Add a recipe with a colon in its name - Add an ingredient with a multi-line description - Add special characters: quotes, backslashes, line breaks\nWhat happens? Does your parser handle them? Probably not — your parser was written to handle the inputs you anticipated, not all possible inputs. Every custom format has this problem.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Session 2 — Serialisation</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/02-serialisation.html#alternatives",
+    "href": "sessions/02-serialisation.html#alternatives",
+    "title": "3  Session 2 — Serialisation",
+    "section": "3.2 Alternatives",
+    "text": "3.2 Alternatives\nThree common formats for structured text data:\nCSV: rows and columns. Simple for flat data; fragile for structured data. Fields with commas must be quoted; fields with quotes must be escaped. Invented many times, standardised imperfectly.\nXML: structured, verbose, widely used in the 1990s–2000s. Supports arbitrary nesting. Requires a parser. Hard to read manually.\nJSON: structured, compact, widely supported. The standard for web APIs. Supports strings, numbers, lists, and dicts. All edge cases in strings (quotes, backslashes, Unicode) are handled by the spec.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Session 2 — Serialisation</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/02-serialisation.html#what-this-opens-up",
+    "href": "sessions/02-serialisation.html#what-this-opens-up",
+    "title": "3  Session 2 — Serialisation",
+    "section": "3.3 What This Opens Up",
+    "text": "3.3 What This Opens Up\nYour custom format is a subset of what JSON can do, but without the edge-case handling, without the ecosystem of parsers, and without anyone else knowing how to read it. The cost of inventing your own format is that you maintain it alone.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Session 2 — Serialisation</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/02-serialisation.html#new-task",
+    "href": "sessions/02-serialisation.html#new-task",
+    "title": "3  Session 2 — Serialisation",
+    "section": "3.4 New Task",
+    "text": "3.4 New Task\nMigrate from your custom format to JSON.\nimport json\n\nDATA_FILE = \"recipes.json\"\n\ndef load(filename=DATA_FILE):\n    try:\n        with open(filename, 'r', encoding='utf-8') as f:\n            return json.load(f)\n    except FileNotFoundError:\n        return []\n\ndef save(recipes, filename=DATA_FILE):\n    with open(filename, 'w', encoding='utf-8') as f:\n        json.dump(recipes, f, indent=2, ensure_ascii=False)\nUpdate your CLI to use json.load and json.dump instead of your custom parser. The command interface (add, list, show) should not change at all — only the storage layer changes.\nNow try the inputs that broke your custom format. Do they work in JSON?\n\nExtension: Write a migration script — a one-time program that reads the old custom-format file and writes a new JSON file. This is the migration problem: you have existing data in an old format, new data goes to the new format, and at some point you run a converter to move everything across. This is a common real-world operation and it is worth doing at least once, even on a small dataset.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Session 2 — Serialisation</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/03-indexing-search.html",
+    "href": "sessions/03-indexing-search.html",
+    "title": "4  Session 3 — Indexing and Search",
+    "section": "",
+    "text": "4.1 Review\nThe JSON store works. add, list, show — all functional. Now try: add 50 recipes and search for all recipes that contain “garlic” as an ingredient.\nHow do you do it? You read the entire file and scan every recipe. That works. But what if you have 50,000 recipes? You still read every single one. The time to search grows with the number of recipes. For a small collection, that is fine. For a large one, it is not.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Session 3 — Indexing and Search</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/03-indexing-search.html#alternatives",
+    "href": "sessions/03-indexing-search.html#alternatives",
+    "title": "4  Session 3 — Indexing and Search",
+    "section": "4.2 Alternatives",
+    "text": "4.2 Alternatives\nThink about how a book solves this. A book does not make you read every page to find mentions of a term — it has an index at the back: a sorted list of terms, each with the page numbers where it appears. Looking up a term is fast; finding all pages is a list lookup.\nThe same idea applies here. You could sort your recipes by a field and use binary search. Or you could build a dict: field value → list of recipe IDs.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Session 3 — Indexing and Search</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/03-indexing-search.html#what-this-opens-up",
+    "href": "sessions/03-indexing-search.html#what-this-opens-up",
+    "title": "4  Session 3 — Indexing and Search",
+    "section": "4.3 What This Opens Up",
+    "text": "4.3 What This Opens Up\nAn index trades write cost for read speed: when you add a recipe, you must also update the index. But when you search, you look in the index first and only retrieve the matching records. For large datasets where reads vastly outnumber writes (which is common), that trade is worth making.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Session 3 — Indexing and Search</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/03-indexing-search.html#new-task",
+    "href": "sessions/03-indexing-search.html#new-task",
+    "title": "4  Session 3 — Indexing and Search",
+    "section": "4.4 New Task",
+    "text": "4.4 New Task\nBuild a search index on top of your JSON store.\nFor recipes, index by ingredient name:\ndef build_index(recipes):\n    index = {}\n    for i, recipe in enumerate(recipes):\n        for ingredient in recipe.get('ingredients', []):\n            # normalise: lowercase, strip whitespace\n            key = ingredient.strip().lower()\n            if key not in index:\n                index[key] = []\n            index[key].append(i)\n    return index\n\ndef search_by_ingredient(recipes, index, ingredient):\n    key = ingredient.strip().lower()\n    ids = index.get(key, [])\n    return [recipes[i] for i in ids]\nAdd a search command to your CLI:\npython recipes.py search garlic\nThen think about where the index lives: you rebuild it every time the program starts (load all recipes, build index). For a large dataset this gets slow. What would it take to persist the index to its own file?\n\nExtension: Generate a dataset of 10,000 recipes (write a script to create them with random ingredient lists). Measure search time with and without the index. Time the difference: the unindexed scan is O(N); the indexed lookup is O(1) for the dict and O(K) for the K matching records. If N is 10,000 and K is 50, how much faster should the index be?",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Session 3 — Indexing and Search</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/04-database.html",
+    "href": "sessions/04-database.html",
+    "title": "5  Session 4 — Moving to a Database",
+    "section": "",
+    "text": "5.1 Review\nThe JSON store and index from Sessions 2 and 3 work. But think about what you are doing manually:\nFor a personal recipe collection these are tolerable. For any serious application, they are not.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Session 4 — Moving to a Database</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/04-database.html#review",
+    "href": "sessions/04-database.html#review",
+    "title": "5  Session 4 — Moving to a Database",
+    "section": "",
+    "text": "You load the whole file every time the program starts\nYou save the whole file every time you add one recipe\nYou maintain a separate index structure that can become stale\nIf two processes wrote at the same time, the later write would overwrite the earlier one",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Session 4 — Moving to a Database</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/04-database.html#alternatives",
+    "href": "sessions/04-database.html#alternatives",
+    "title": "5  Session 4 — Moving to a Database",
+    "section": "5.2 Alternatives",
+    "text": "5.2 Alternatives\nA database is the standard solution to these problems. The most lightweight option is SQLite — a file-based database that needs no server, ships with Python, and handles all the above concerns correctly.\nYou could also persist the JSON in a more sophisticated way (append-only log, write-ahead log) but you would be rebuilding what databases already solved.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Session 4 — Moving to a Database</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/04-database.html#what-this-opens-up",
+    "href": "sessions/04-database.html#what-this-opens-up",
+    "title": "5  Session 4 — Moving to a Database",
+    "section": "5.3 What This Opens Up",
+    "text": "5.3 What This Opens Up\nA database stores data in tables (structured rows and columns), manages concurrent access, supports queries that filter and join data without loading everything, and provides atomic updates. You get the index built in; you express queries in SQL instead of Python loops.",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Session 4 — Moving to a Database</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/04-database.html#new-task",
+    "href": "sessions/04-database.html#new-task",
+    "title": "5  Session 4 — Moving to a Database",
+    "section": "5.4 New Task",
+    "text": "5.4 New Task\nMigrate your collection from JSON to SQLite.\nStep 1: design your schema. For recipes:\nCREATE TABLE recipes (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    name TEXT NOT NULL,\n    category TEXT,\n    servings INTEGER\n);\n\nCREATE TABLE ingredients (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    recipe_id INTEGER NOT NULL,\n    name TEXT NOT NULL,\n    quantity TEXT,\n    FOREIGN KEY (recipe_id) REFERENCES recipes(id)\n);\nStep 2: write a migration script that reads your JSON file and inserts everything into the database.\nStep 3: rewrite your CLI to use SQLite via Python’s sqlite3 module:\nimport sqlite3\n\ndef get_db(path=\"recipes.db\"):\n    conn = sqlite3.connect(path)\n    conn.row_factory = sqlite3.Row  # return dicts instead of tuples\n    return conn\n\ndef list_recipes(conn):\n    cursor = conn.execute(\"SELECT id, name, category FROM recipes ORDER BY name\")\n    return cursor.fetchall()\n\ndef add_recipe(conn, name, category, servings, ingredients):\n    with conn:  # transaction\n        cursor = conn.execute(\n            \"INSERT INTO recipes (name, category, servings) VALUES (?, ?, ?)\",\n            (name, category, servings)\n        )\n        recipe_id = cursor.lastrowid\n        for ingredient in ingredients:\n            conn.execute(\n                \"INSERT INTO ingredients (recipe_id, name, quantity) VALUES (?, ?, ?)\",\n                (recipe_id, ingredient['name'], ingredient.get('quantity', ''))\n            )\nThe CLI interface stays the same. Only the storage layer changes.\n\nExtension: Write a JOIN query that retrieves all recipes containing a specific ingredient, using SQL rather than your manual index:\nSELECT DISTINCT r.name FROM recipes r\nJOIN ingredients i ON i.recipe_id = r.id\nWHERE LOWER(i.name) = LOWER(?)\nCompare this to the hand-rolled index from Session 3. The database index is maintained automatically. What does the DISTINCT in the query do, and why is it needed?",
+    "crumbs": [
+      "Building the foundation",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Session 4 — Moving to a Database</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/05-sockets.html",
+    "href": "sessions/05-sockets.html",
+    "title": "6  Session 5 — Sockets",
+    "section": "",
+    "text": "6.1 Review\nThe database from Session 4 is a local file. Only one program, running on your machine, can use it at a time. What if you want to access your collection from a different machine? Or share it with someone else? Or let a web browser display it?\nFor all of that, you need a server: a program that runs continuously, accepts connections, and responds to requests.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Session 5 — Sockets</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/05-sockets.html#alternatives",
+    "href": "sessions/05-sockets.html#alternatives",
+    "title": "6  Session 5 — Sockets",
+    "section": "6.2 Alternatives",
+    "text": "6.2 Alternatives\nThere are many ways to build a server. The lowest-level option is a raw socket — a communication channel between two programs. HTTP, which web browsers use, is built on top of sockets. So is every other network protocol.\nStarting with raw sockets means you design your own protocol. That is uncomfortable — but the discomfort shows you why HTTP exists.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Session 5 — Sockets</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/05-sockets.html#what-this-opens-up",
+    "href": "sessions/05-sockets.html#what-this-opens-up",
+    "title": "6  Session 5 — Sockets",
+    "section": "6.3 What This Opens Up",
+    "text": "6.3 What This Opens Up\nA socket is a two-way communication channel. Your server listens for connections; a client connects and exchanges messages. You need to agree on how those messages are formatted — that agreement is your protocol.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Session 5 — Sockets</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/05-sockets.html#new-task",
+    "href": "sessions/05-sockets.html#new-task",
+    "title": "6  Session 5 — Sockets",
+    "section": "6.4 New Task",
+    "text": "6.4 New Task\nBuild a socket server and client for your recipe collection.\nServer:\nimport socket\nimport json\n\ndef start_server(host='localhost', port=9000):\n    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\n    server.bind((host, port))\n    server.listen(1)\n    print(f\"Server listening on {host}:{port}\")\n\n    while True:\n        conn, addr = server.accept()\n        print(f\"Connection from {addr}\")\n        try:\n            data = conn.recv(1024).decode('utf-8').strip()\n            response = handle_request(data)\n            conn.sendall(response.encode('utf-8'))\n        finally:\n            conn.close()\nClient:\ndef query_server(command, host='localhost', port=9000):\n    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:\n        s.connect((host, port))\n        s.sendall(command.encode('utf-8'))\n        response = s.recv(65536).decode('utf-8')\n        return response\nDesign a simple protocol: the client sends a command string (LIST, SHOW Pasta Carbonara), the server responds with JSON. Document your protocol — write down what the client can send and what the server will return. This documentation is a contract.\nNotice the problem: how does the client know the server has finished sending? Your recv(65536) works for small responses, but what about large ones? What if the response is exactly 65536 bytes?\n\nExtension: Add a length-prefix protocol: before sending data, the server sends the number of bytes as a 4-byte integer. The client reads that integer first, then reads exactly that many bytes. This solves the “how do I know it’s done?” problem. Implement it. Then consider: HTTP solves this differently — how?",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Session 5 — Sockets</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/06-concurrency.html",
+    "href": "sessions/06-concurrency.html",
+    "title": "7  Session 6 — The Concurrency Problem",
+    "section": "",
+    "text": "7.1 Review\nThe socket server from Session 5 handles one connection at a time. Try to connect two clients simultaneously — the second one waits until the first is done. That is a limitation, but also a protection: because only one client runs at a time, there is no risk of two clients interfering with each other.\nWhat if you fix the limitation by handling multiple connections concurrently? The protection disappears.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Session 6 — The Concurrency Problem</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/06-concurrency.html#alternatives",
+    "href": "sessions/06-concurrency.html#alternatives",
+    "title": "7  Session 6 — The Concurrency Problem",
+    "section": "7.2 Alternatives",
+    "text": "7.2 Alternatives\nTwo ways to handle multiple connections: - Threading: spawn a thread per connection; all threads share the same process memory - Forking: spawn a subprocess per connection; each has its own memory copy\nThreading is faster to set up but introduces shared state. Forking isolates state but is heavier. Both introduce the concurrency problem; they just make it appear in different forms.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Session 6 — The Concurrency Problem</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/06-concurrency.html#what-this-opens-up",
+    "href": "sessions/06-concurrency.html#what-this-opens-up",
+    "title": "7  Session 6 — The Concurrency Problem",
+    "section": "7.3 What This Opens Up",
+    "text": "7.3 What This Opens Up\nWhen two threads run simultaneously and both try to modify the same data, the result depends on which operation happens first — and you cannot control that from your code. This is a race condition: the correctness of the program depends on the timing of events you cannot predict or enforce.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Session 6 — The Concurrency Problem</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/06-concurrency.html#new-task",
+    "href": "sessions/06-concurrency.html#new-task",
+    "title": "7  Session 6 — The Concurrency Problem",
+    "section": "7.4 New Task",
+    "text": "7.4 New Task\nMake the concurrency problem visible.\nAdd threading to your server so it can handle multiple connections at once:\nimport threading\n\ndef start_server(host='localhost', port=9000):\n    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\n    server.bind((host, port))\n    server.listen(5)\n\n    while True:\n        conn, addr = server.accept()\n        thread = threading.Thread(target=handle_connection, args=(conn,))\n        thread.start()\nNow design an “ADD” operation that: 1. Reads the current list of recipes from the database 2. Sleeps for 100ms (simulating a slow operation) 3. Appends the new recipe and saves\nRun two clients simultaneously that both try to add a recipe. What happens? Add 10 different recipes this way. How many end up in the database?\n\nExtension: Add a threading.Lock around the read-modify-write operation and re-run the test. Does the corruption stop? Now try to create a deadlock: add two resources (e.g. a “data lock” and an “index lock”) and write code where Thread A acquires them in one order and Thread B in the reverse order. Run it and observe. A deadlock is when both threads wait for each other forever — the program freezes. Can you make it happen?",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Session 6 — The Concurrency Problem</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/07-event-driven.html",
+    "href": "sessions/07-event-driven.html",
+    "title": "8  Session 7 — Event-Driven Architecture",
+    "section": "",
+    "text": "8.1 Review\nSession 6 showed that concurrent writes to shared state produce corrupted data. One solution was a lock — acquire it before writing, release it after. The lock works, but it creates new problems: threads wait on each other, and a poorly designed locking scheme can deadlock.\nThere is a different approach: instead of threads fighting over shared data, have them put requests in a queue and a single worker process the queue one item at a time.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Session 7 — Event-Driven Architecture</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/07-event-driven.html#alternatives",
+    "href": "sessions/07-event-driven.html#alternatives",
+    "title": "8  Session 7 — Event-Driven Architecture",
+    "section": "8.2 Alternatives",
+    "text": "8.2 Alternatives\nLocks give threads direct access to shared data, with synchronisation enforced by the lock mechanism. Queues give threads a way to request operations without accessing the data directly — they send a message, the worker processes it.\nLocks are simpler to understand but harder to get right. Queues are a layer of indirection, but they make the data flow explicit and auditable.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Session 7 — Event-Driven Architecture</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/07-event-driven.html#what-this-opens-up",
+    "href": "sessions/07-event-driven.html#what-this-opens-up",
+    "title": "8  Session 7 — Event-Driven Architecture",
+    "section": "8.3 What This Opens Up",
+    "text": "8.3 What This Opens Up\nThe queue pattern separates the production of work (clients submitting requests) from the consumption of work (the worker processing them). The worker is single-threaded, so there is no race condition. Clients do not wait for each other — they put their requests in the queue and either wait for a result or move on.\nThis is event-driven architecture in miniature. It scales to message brokers (Kafka, RabbitMQ) that handle millions of events, but the underlying idea is the same.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Session 7 — Event-Driven Architecture</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/07-event-driven.html#new-task",
+    "href": "sessions/07-event-driven.html#new-task",
+    "title": "8  Session 7 — Event-Driven Architecture",
+    "section": "8.4 New Task",
+    "text": "8.4 New Task\nReplace direct database writes with an event queue.\nimport queue\nimport threading\n\nevent_queue = queue.Queue()\n\ndef database_worker(db_path):\n    conn = get_db(db_path)\n    while True:\n        event = event_queue.get()\n        if event is None:\n            break  # shutdown signal\n        event_type = event['type']\n        if event_type == 'add_recipe':\n            add_recipe(conn, **event['data'])\n        event_queue.task_done()\n\n# start the worker thread once\nworker = threading.Thread(target=database_worker, args=(\"recipes.db\",), daemon=True)\nworker.start()\n\ndef handle_add_request(data):\n    event_queue.put({'type': 'add_recipe', 'data': data})\n    event_queue.join()  # wait for it to be processed\nRun the same concurrent-client test from Session 6. Does the corruption disappear? Why?\n\nExtension: What happens if the queue fills up faster than the worker can process it? Modify queue.Queue(maxsize=10) and try to submit 100 requests quickly. What happens to the clients that try to put requests in a full queue? How would you handle this in a real system — reject the request, wait, or drop it? Each choice has a different implication for users.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Session 7 — Event-Driven Architecture</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/08-http.html",
+    "href": "sessions/08-http.html",
+    "title": "9  Session 8 — HTTP",
+    "section": "",
+    "text": "9.1 Review\nIn Session 5, you designed a protocol: the client sends a command string, the server responds with JSON. You ran into a problem: how does the client know when the server has finished sending?\nYou either hard-coded a buffer size (fragile), added a length prefix (works, but you had to invent and implement it), or used a delimiter (fragile for binary data). Each solution had a catch.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Session 8 — HTTP</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/08-http.html#alternatives",
+    "href": "sessions/08-http.html#alternatives",
+    "title": "9  Session 8 — HTTP",
+    "section": "9.2 Alternatives",
+    "text": "9.2 Alternatives\nHTTP solves all of these problems in a standardised way that every browser, curl, Postman, and HTTP library already understands:\n\nThe request format specifies the method (GET, POST), path, and headers\nThe response includes status code, headers (including Content-Length or Transfer-Encoding: chunked), and body\nBoth sides know exactly how much data to read\n\nThe protocol was designed by people who ran into exactly the problems you ran into in Session 5, plus many more.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Session 8 — HTTP</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/08-http.html#what-this-opens-up",
+    "href": "sessions/08-http.html#what-this-opens-up",
+    "title": "9  Session 8 — HTTP",
+    "section": "9.3 What This Opens Up",
+    "text": "9.3 What This Opens Up\nHTTP is the universal protocol for web communication. Any tool that speaks HTTP can talk to your server: a browser, curl, Python’s requests library, a mobile app, another server. Building on HTTP means you stop maintaining your own protocol and start using the ecosystem.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Session 8 — HTTP</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/08-http.html#new-task",
+    "href": "sessions/08-http.html#new-task",
+    "title": "9  Session 8 — HTTP",
+    "section": "9.4 New Task",
+    "text": "9.4 New Task\nStep 1: Speak HTTP manually over raw sockets.\nSend a valid HTTP response from your socket server without using any HTTP library:\ndef handle_connection(conn):\n    raw = conn.recv(4096).decode('utf-8')\n    # parse the request line\n    request_line = raw.split('\\r\\n')[0]\n    method, path, _ = request_line.split(' ', 2)\n\n    body = json.dumps({\"message\": f\"You requested {path}\"})\n    response = (\n        f\"HTTP/1.1 200 OK\\r\\n\"\n        f\"Content-Type: application/json\\r\\n\"\n        f\"Content-Length: {len(body.encode())}\\r\\n\"\n        f\"\\r\\n\"\n        f\"{body}\"\n    )\n    conn.sendall(response.encode('utf-8'))\nTest with curl -v http://localhost:9000/recipes. Read the verbose output — every line of the exchange is visible.\nStep 2: Switch to a proper HTTP library.\nUse Python’s built-in http.server or install Flask/FastAPI. The Session 9 web API will use Flask/FastAPI — this step confirms the switch.\n\nExtension: Print the raw HTTP request received from curl and read each line: the request line (method, path, HTTP version), the Host header, User-Agent, Accept, and the blank line that separates headers from the body. Write a description of each line in plain English. Understanding an HTTP request by reading raw bytes is a skill that pays off whenever something is not working and you need to know what is actually being sent.",
+    "crumbs": [
+      "Into the network",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Session 8 — HTTP</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/09-web-api.html",
+    "href": "sessions/09-web-api.html",
+    "title": "10  Session 9 — Web API",
+    "section": "",
+    "text": "10.1 Review\nSession 8 showed you the raw HTTP protocol. Session 9 uses a library to handle the boilerplate so you can focus on what your server actually does: deciding what to return for each path and method.\nThe CLI from Sessions 1–4 gives you one interface to your data. The web API you will build now gives you a second. Session 10 will make those two interfaces share the same data layer.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Session 9 — Web API</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/09-web-api.html#alternatives",
+    "href": "sessions/09-web-api.html#alternatives",
+    "title": "10  Session 9 — Web API",
+    "section": "10.2 Alternatives",
+    "text": "10.2 Alternatives\nREST (Representational State Transfer) is a convention for designing web APIs: resources are identified by URLs, operations are expressed with HTTP methods. GET /recipes lists all recipes. GET /recipes/42 shows one. POST /recipes creates one. DELETE /recipes/42 removes one.\nThis is a convention, not a technical requirement. You could use GET /getRecipes and GET /deleteRecipe?id=42 and it would work. But the convention is so widely expected that deviating from it confuses every tool and developer who uses your API.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Session 9 — Web API</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/09-web-api.html#what-this-opens-up",
+    "href": "sessions/09-web-api.html#what-this-opens-up",
+    "title": "10  Session 9 — Web API",
+    "section": "10.3 What This Opens Up",
+    "text": "10.3 What This Opens Up\nA web API is a program interface delivered over HTTP. A web page is a document delivered over HTTP. The protocol is the same; the content and intended consumer differ. A web API returns JSON for another program to consume; a web page returns HTML for a browser to render.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Session 9 — Web API</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/09-web-api.html#new-task",
+    "href": "sessions/09-web-api.html#new-task",
+    "title": "10  Session 9 — Web API",
+    "section": "10.4 New Task",
+    "text": "10.4 New Task\nBuild a REST API for your collection using Flask or FastAPI.\nfrom flask import Flask, request, jsonify, abort\nfrom database import get_db, list_recipes, get_recipe, add_recipe, delete_recipe\n\napp = Flask(__name__)\n\n@app.route('/recipes', methods=['GET'])\ndef get_recipes():\n    conn = get_db()\n    recipes = list_recipes(conn)\n    return jsonify([dict(r) for r in recipes])\n\n@app.route('/recipes/&lt;int:recipe_id&gt;', methods=['GET'])\ndef get_one_recipe(recipe_id):\n    conn = get_db()\n    recipe = get_recipe(conn, recipe_id)\n    if recipe is None:\n        abort(404)\n    return jsonify(dict(recipe))\n\n@app.route('/recipes', methods=['POST'])\ndef create_recipe():\n    data = request.get_json()\n    conn = get_db()\n    recipe_id = add_recipe(conn, **data)\n    return jsonify({'id': recipe_id}), 201\n\n@app.route('/recipes/&lt;int:recipe_id&gt;', methods=['DELETE'])\ndef remove_recipe(recipe_id):\n    conn = get_db()\n    delete_recipe(conn, recipe_id)\n    return '', 204\n\nif __name__ == '__main__':\n    app.run(debug=True)\nTest every route with curl:\ncurl http://localhost:5000/recipes\ncurl http://localhost:5000/recipes/1\ncurl -X POST -H \"Content-Type: application/json\" \\\n     -d '{\"name\": \"Test\", \"category\": \"Test\", \"servings\": 2}' \\\n     http://localhost:5000/recipes\ncurl -X DELETE http://localhost:5000/recipes/99\n\nExtension: Add pagination to the list endpoint: GET /recipes?page=1&per_page=10. Return metadata with the response: total count, current page, total pages. Why does pagination matter? What happens to the server if someone requests all 50,000 recipes at once?",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Session 9 — Web API</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/10-cli-and-web-together.html",
+    "href": "sessions/10-cli-and-web-together.html",
+    "title": "11  Session 10 — CLI and Web, Sharing One Core",
+    "section": "",
+    "text": "11.1 Review\nYou have two working interfaces to your recipe collection: - A CLI from Sessions 1–4 that reads arguments and prints text - A web API from Session 9 that reads HTTP requests and returns JSON\nBoth talk to the same SQLite database. But how did you write them? Did you copy the database functions? Did you duplicate the business logic?\nIf so, you now have the same code in two places. Change one, and you need to change the other. Add a bug to one, and it might not appear in the other. This is the classic problem of duplicated logic.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Session 10 — CLI and Web, Sharing One Core</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/10-cli-and-web-together.html#alternatives",
+    "href": "sessions/10-cli-and-web-together.html#alternatives",
+    "title": "11  Session 10 — CLI and Web, Sharing One Core",
+    "section": "11.2 Alternatives",
+    "text": "11.2 Alternatives\nThere are two shapes a multi-interface application can take:\nCopy-paste: each interface has its own copy of the data access code. Quick to write; expensive to maintain.\nShared core: the interfaces call the same functions, which live in a shared module. More structure upfront; trivial to add interfaces later.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Session 10 — CLI and Web, Sharing One Core</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/10-cli-and-web-together.html#what-this-opens-up",
+    "href": "sessions/10-cli-and-web-together.html#what-this-opens-up",
+    "title": "11  Session 10 — CLI and Web, Sharing One Core",
+    "section": "11.3 What This Opens Up",
+    "text": "11.3 What This Opens Up\nWhen the core is shared and the interface is separate, adding a new interface is just writing the interface. The core does not change. This is separation of concerns: the question “how do I access a recipe?” is answered once, in one place.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Session 10 — CLI and Web, Sharing One Core</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/10-cli-and-web-together.html#new-task",
+    "href": "sessions/10-cli-and-web-together.html#new-task",
+    "title": "11  Session 10 — CLI and Web, Sharing One Core",
+    "section": "11.4 New Task",
+    "text": "11.4 New Task\nRefactor so that the CLI and API share one data layer.\nCreate a module core.py (or database.py) that contains all the functions that talk to the database:\n# core.py\nimport sqlite3\n\nDB_PATH = \"recipes.db\"\n\ndef get_connection():\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    return conn\n\ndef list_all_recipes():\n    with get_connection() as conn:\n        return [dict(r) for r in conn.execute(\n            \"SELECT id, name, category, servings FROM recipes ORDER BY name\"\n        ).fetchall()]\n\ndef get_recipe_by_id(recipe_id):\n    with get_connection() as conn:\n        row = conn.execute(\n            \"SELECT * FROM recipes WHERE id = ?\", (recipe_id,)\n        ).fetchone()\n        return dict(row) if row else None\n\ndef create_recipe(name, category, servings, ingredients=None):\n    with get_connection() as conn:\n        cursor = conn.execute(\n            \"INSERT INTO recipes (name, category, servings) VALUES (?, ?, ?)\",\n            (name, category, servings)\n        )\n        return cursor.lastrowid\n\ndef delete_recipe(recipe_id):\n    with get_connection() as conn:\n        conn.execute(\"DELETE FROM recipes WHERE id = ?\", (recipe_id,))\nUpdate cli.py to import from core. Update api.py to import from core. Neither file should contain any SQL.\nNow add a batch_import.py that reads a CSV file and imports all rows using create_recipe(). Count the lines you wrote: it should be mostly the CSV parsing, with create_recipe() calls at the end.\n\nExtension: Draw the current architecture. Three boxes at the top (CLI, API, batch import); one box in the middle (core); one box at the bottom (SQLite database). Each arrow represents a function call or database query. Where does each concern live? What would need to change if you switched from SQLite to PostgreSQL? (Answer: only core.py.)",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Session 10 — CLI and Web, Sharing One Core</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/11-html-formatting.html",
+    "href": "sessions/11-html-formatting.html",
+    "title": "12  Session 11 — HTML and Templates",
+    "section": "",
+    "text": "12.1 Review\nThe web API from Session 9 returns JSON. JSON is ideal for another program to consume — it is structured, unambiguous, easy to parse. But open a browser and go to http://localhost:5000/recipes. What do you see?\nRaw JSON. Correct. But not useful to a human who wants to browse their recipe collection.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Session 11 — HTML and Templates</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/11-html-formatting.html#alternatives",
+    "href": "sessions/11-html-formatting.html#alternatives",
+    "title": "12  Session 11 — HTML and Templates",
+    "section": "12.2 Alternatives",
+    "text": "12.2 Alternatives\nTwo ways to make the browser display something readable:\n\nServer-side rendering: the server returns HTML that the browser displays\nClient-side rendering: the server returns JSON and JavaScript in the browser builds the HTML\n\nBoth are widely used. Server-side rendering is simpler to start with and works without JavaScript. Session 13 will show where client-side rendering makes sense.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Session 11 — HTML and Templates</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/11-html-formatting.html#what-this-opens-up",
+    "href": "sessions/11-html-formatting.html#what-this-opens-up",
+    "title": "12  Session 11 — HTML and Templates",
+    "section": "12.3 What This Opens Up",
+    "text": "12.3 What This Opens Up\nHTML is a document format — a way of describing the structure of content so a browser can render it. A paragraph is a &lt;p&gt;. A heading is an &lt;h1&gt;. A list is a &lt;ul&gt; with &lt;li&gt; items. The browser takes the structure and renders it visually.\nYour web server can return HTML instead of JSON for any route. For a human- facing page, it should.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Session 11 — HTML and Templates</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/11-html-formatting.html#new-task",
+    "href": "sessions/11-html-formatting.html#new-task",
+    "title": "12  Session 11 — HTML and Templates",
+    "section": "12.4 New Task",
+    "text": "12.4 New Task\nAdd an HTML list page to your web API.\nFirst, build it by string concatenation so you can see the mechanics:\n@app.route('/recipes/html', methods=['GET'])\ndef recipes_html():\n    recipes = list_all_recipes()\n    items = ''.join(f'&lt;li&gt;{r[\"name\"]} ({r[\"category\"]})&lt;/li&gt;' for r in recipes)\n    html = f\"\"\"&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;&lt;meta charset=\"UTF-8\"&gt;&lt;title&gt;Recipes&lt;/title&gt;&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;My Recipe Collection&lt;/h1&gt;\n  &lt;ul&gt;{items}&lt;/ul&gt;\n&lt;/body&gt;\n&lt;/html&gt;\"\"\"\n    return html, 200, {'Content-Type': 'text/html'}\nThen switch to a Jinja2 template:\n&lt;!-- templates/recipes.html --&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;&lt;meta charset=\"UTF-8\"&gt;&lt;title&gt;Recipes&lt;/title&gt;&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;My Recipe Collection&lt;/h1&gt;\n  &lt;ul&gt;\n    {% for recipe in recipes %}\n    &lt;li&gt;{{ recipe.name }} ({{ recipe.category }})&lt;/li&gt;\n    {% endfor %}\n  &lt;/ul&gt;\n&lt;/body&gt;\n&lt;/html&gt;\nfrom flask import render_template\n\n@app.route('/recipes/html', methods=['GET'])\ndef recipes_html():\n    recipes = list_all_recipes()\n    return render_template('recipes.html', recipes=recipes)\n\nExtension: Open the browser’s developer tools (F12), go to the Network tab, and reload the page. Click on the request. Examine: the status code, the Content-Type header, the response body. Compare with the JSON endpoint. What is different? What is the same? This is the same HTTP exchange you saw raw in Session 8 — now rendered in a UI.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Session 11 — HTML and Templates</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/12-static-website.html",
+    "href": "sessions/12-static-website.html",
+    "title": "13  Session 12 — A Static Website",
+    "section": "",
+    "text": "13.1 Review\nSession 11 added HTML responses to the web API. The server generates HTML on the fly — every request triggers a database query, builds the HTML, and returns it. That is dynamic: the response can vary based on the database state, the request parameters, or the time of day.\nIs dynamic always necessary? For a recipe collection that changes rarely, generating new HTML on every request is doing more work than needed.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Session 12 — A Static Website</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/12-static-website.html#alternatives",
+    "href": "sessions/12-static-website.html#alternatives",
+    "title": "13  Session 12 — A Static Website",
+    "section": "13.2 Alternatives",
+    "text": "13.2 Alternatives\nA static website is pre-built HTML files served directly. The server does not run code for each request — it just sends files. This is how most websites worked before server-side scripting was common, and it is how many modern documentation sites and blogs work (including, by the way, the Quarto book you are reading now).\nStatic has advantages: fast, cheap, no server-side code, scales to any traffic automatically through CDN. Disadvantage: cannot react to user input or show data that changes per-request.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Session 12 — A Static Website</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/12-static-website.html#what-this-opens-up",
+    "href": "sessions/12-static-website.html#what-this-opens-up",
+    "title": "13  Session 12 — A Static Website",
+    "section": "13.3 What This Opens Up",
+    "text": "13.3 What This Opens Up\nMany applications benefit from a hybrid: a static site for pages that do not change (home page, about page, a browsable catalogue) and a dynamic layer for pages that do (a form, search results, a user account).\nUnderstanding when to use which is an architectural skill.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Session 12 — A Static Website</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/12-static-website.html#new-task",
+    "href": "sessions/12-static-website.html#new-task",
+    "title": "13  Session 12 — A Static Website",
+    "section": "13.4 New Task",
+    "text": "13.4 New Task\nGenerate a static website from your database.\nWrite a Python script (not a server — a build script) that:\n\nReads all recipes from the database\nGenerates an index.html with a list of all recipes (each linking to its own page)\nGenerates a recipes/[id].html page for each recipe\nWrites all files to an output/ directory\n\nimport os\nfrom jinja2 import Environment, FileSystemLoader\nfrom core import list_all_recipes, get_recipe_by_id\n\nenv = Environment(loader=FileSystemLoader('templates'))\nos.makedirs('output/recipes', exist_ok=True)\n\nrecipes = list_all_recipes()\n\n# generate index\ntemplate = env.get_template('index.html')\nwith open('output/index.html', 'w') as f:\n    f.write(template.render(recipes=recipes))\n\n# generate detail pages\ndetail_template = env.get_template('recipe.html')\nfor recipe in recipes:\n    full = get_recipe_by_id(recipe['id'])\n    with open(f'output/recipes/{recipe[\"id\"]}.html', 'w') as f:\n        f.write(detail_template.render(recipe=full))\n\nprint(f\"Generated {len(recipes)} recipe pages.\")\nServe the output directory with Python’s built-in server to verify: python -m http.server 8080 --directory output\n\nExtension: Add a recipe and run the build script again. The new page appears. Now think about: what would need to happen for the site to update automatically when the database changes? (Answer: the build script would need to run on every change, or on a schedule.) This is the tradeoff: static sites require a rebuild to reflect changes; dynamic sites reflect them immediately but at higher cost per request.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Session 12 — A Static Website</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13-dynamic-website.html",
+    "href": "sessions/13-dynamic-website.html",
+    "title": "14  Session 13 — A Dynamic Website",
+    "section": "",
+    "text": "14.1 Review\nThe static website from Session 12 is a collection of files. Adding a recipe requires running the build script and regenerating all the files. The website does not update itself — it cannot, because it is just files.\nWhat does “dynamic” mean? It means the server responds differently based on the current state of the database, the content of the request, or who is asking. A page that shows “you have 12 recipes” is dynamic: if you add one, it shows 13.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Session 13 — A Dynamic Website</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13-dynamic-website.html#alternatives",
+    "href": "sessions/13-dynamic-website.html#alternatives",
+    "title": "14  Session 13 — A Dynamic Website",
+    "section": "14.2 Alternatives",
+    "text": "14.2 Alternatives\nA search form that works without JavaScript: the user types in a box, clicks Submit, the browser sends a GET request with the query in the URL, and the server returns a new page with the results. The entire interaction is between the browser and the server; the browser is just a display.\nA search form that works with JavaScript: the user types, and the results update as they type, without the page reloading. This requires code running in the browser — JavaScript — that intercepts keystrokes, sends its own requests to the server, and updates the page.\nBoth work. The first is simpler and requires less JavaScript. The second provides a better user experience. Most real applications use both.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Session 13 — A Dynamic Website</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13-dynamic-website.html#what-this-opens-up",
+    "href": "sessions/13-dynamic-website.html#what-this-opens-up",
+    "title": "14  Session 13 — A Dynamic Website",
+    "section": "14.3 What This Opens Up",
+    "text": "14.3 What This Opens Up\nThe browser is two things: a document renderer (displays HTML) and a runtime (executes JavaScript). The server can only influence what the browser displays when a new page is loaded. JavaScript gives the browser the ability to change what is displayed without loading a new page.\nUnderstanding the client-server boundary — what the server does vs what the browser does — is fundamental to web development.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Session 13 — A Dynamic Website</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13-dynamic-website.html#new-task",
+    "href": "sessions/13-dynamic-website.html#new-task",
+    "title": "14  Session 13 — A Dynamic Website",
+    "section": "14.4 New Task",
+    "text": "14.4 New Task\nAdd a form to add a recipe and a dynamic list page.\n&lt;!-- templates/add.html --&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;&lt;meta charset=\"UTF-8\"&gt;&lt;title&gt;Add Recipe&lt;/title&gt;&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Add a Recipe&lt;/h1&gt;\n  &lt;form method=\"POST\" action=\"/recipes/add\"&gt;\n    &lt;label&gt;Name: &lt;input type=\"text\" name=\"name\" required&gt;&lt;/label&gt;&lt;br&gt;\n    &lt;label&gt;Category: &lt;input type=\"text\" name=\"category\"&gt;&lt;/label&gt;&lt;br&gt;\n    &lt;label&gt;Servings: &lt;input type=\"number\" name=\"servings\" min=\"1\"&gt;&lt;/label&gt;&lt;br&gt;\n    &lt;button type=\"submit\"&gt;Add Recipe&lt;/button&gt;\n  &lt;/form&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n@app.route('/recipes/add', methods=['GET', 'POST'])\ndef add_recipe_form():\n    if request.method == 'POST':\n        name = request.form['name']\n        category = request.form.get('category', '')\n        servings = int(request.form.get('servings', 1))\n        create_recipe(name, category, servings)\n        return redirect('/recipes/html')\n    return render_template('add.html')\nTest the full flow: visit the form in a browser, submit it, and verify the new recipe appears in the list page.\n\nExtension: Add a single line of JavaScript that shows a character count below the name field as the user types:\n&lt;input type=\"text\" name=\"name\" id=\"name\" required\n       oninput=\"document.getElementById('count').textContent = this.value.length + ' characters'\"&gt;\n&lt;span id=\"count\"&gt;0 characters&lt;/span&gt;\nThis runs in the browser, not on the server. The server never sees the character count — it only receives the final value when the form is submitted. That distinction — server vs browser, request time vs interaction time — is what JavaScript makes visible.",
+    "crumbs": [
+      "Building the web layer",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Session 13 — A Dynamic Website</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/14-deployment.html",
+    "href": "sessions/14-deployment.html",
+    "title": "15  Session 14 — Deployment",
+    "section": "",
+    "text": "15.1 Review\nYour application runs on your laptop. When you close the terminal, the server stops. When someone else tries to access it, they cannot — there is no URL for them to go to.\nDeployment means running your application on a server that is always on, accessible from anywhere, and that keeps running after you log out.",
+    "crumbs": [
+      "Shipping it",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Session 14 — Deployment</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/14-deployment.html#alternatives",
+    "href": "sessions/14-deployment.html#alternatives",
+    "title": "15  Session 14 — Deployment",
+    "section": "15.2 Alternatives",
+    "text": "15.2 Alternatives\nThree common deployment options:\nCloud VM (EC2, DigitalOcean Droplet, Hetzner): you rent a server, install your dependencies, run your code. Full control; full responsibility.\nPlatform-as-a-Service (Heroku, Railway, Render): you push your code and the platform handles servers, OS, scaling. Less control; less responsibility.\nServerless (AWS Lambda, Vercel functions): your code runs on demand, not as a persistent process. Excellent for APIs with variable load; less appropriate for applications that need a persistent database connection.\nThis session uses a cloud VM — the most educational option because you can see every layer.",
+    "crumbs": [
+      "Shipping it",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Session 14 — Deployment</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/14-deployment.html#what-this-opens-up",
+    "href": "sessions/14-deployment.html#what-this-opens-up",
+    "title": "15  Session 14 — Deployment",
+    "section": "15.3 What This Opens Up",
+    "text": "15.3 What This Opens Up\nThe difference between development and production is not just scale — it is configuration, persistence, and reliability. In development, you run the server from a terminal; if it crashes, you restart it. In production, something else needs to restart it. In development, your secrets are in a .env file on your machine. In production, they need to be set as environment variables on the server, not in a file that could accidentally be included in a commit.",
+    "crumbs": [
+      "Shipping it",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Session 14 — Deployment</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/14-deployment.html#new-task",
+    "href": "sessions/14-deployment.html#new-task",
+    "title": "15  Session 14 — Deployment",
+    "section": "15.4 New Task",
+    "text": "15.4 New Task\nDeploy your application to a real server.\nStep 1: Prepare the server.\nOn a fresh Ubuntu VM:\nsudo apt update && sudo apt install -y python3 python3-pip git\npip install uv\nClone your repository:\ngit clone https://github.com/yourusername/your-repo.git\ncd your-repo\nuv sync\nStep 2: Configure environment variables.\nDo not hardcode the database path or any secrets in your code. Use environment variables:\nimport os\nDB_PATH = os.environ.get(\"DB_PATH\", \"recipes.db\")\nOn the server:\nexport DB_PATH=\"/data/recipes.db\"\nStep 3: Run the web server persistently.\nUse systemd to keep the server running:\n# /etc/systemd/system/recipes.service\n[Unit]\nDescription=Recipe Collection Web App\nAfter=network.target\n\n[Service]\nUser=ubuntu\nWorkingDirectory=/home/ubuntu/your-repo\nEnvironment=DB_PATH=/data/recipes.db\nExecStart=/home/ubuntu/.local/bin/uv run flask run --host=0.0.0.0 --port=5000\nRestart=always\n\n[Install]\nWantedBy=multi-user.target\nsudo systemctl enable recipes\nsudo systemctl start recipes\nsudo systemctl status recipes\nStep 4: Verify both interfaces.\nOpen http://your-server-ip:5000/recipes/html in a browser. Then SSH into the server and run the CLI:\npython cli.py list\npython cli.py add\nBoth should be reading from and writing to the same database.\n\nExtension: Add a health check endpoint:\n@app.route('/health')\ndef health():\n    try:\n        # verify the database is accessible\n        conn = get_connection()\n        conn.execute(\"SELECT 1\")\n        return jsonify({\"status\": \"ok\", \"database\": \"connected\"})\n    except Exception as e:\n        return jsonify({\"status\": \"error\", \"detail\": str(e)}), 500\nA health check is the first step toward monitoring: a URL that operations teams and automated systems can poll to confirm the application is alive. Booklet 3, “We’re All Mad Here,” covers monitoring, alerting, and what happens when the health check starts returning errors. The seed is planted here.\n\n\n\n\n\n\nNoteLook at the stack you’re standing on\n\n\n\nIn Session 1, you built a CLI tool that wrote data to a text file you designed yourself. Now you have a deployed web application: a database, a REST API, an HTML interface, a CLI — all sharing the same data layer — running on a real server at a real URL.\nEvery component of that stack was built one session at a time. You did not add the database until the file format showed its limitations. You did not add the web interface until the data layer was solid. You did not deploy until there was something worth deploying.\nThat is how software gets built.",
+    "crumbs": [
+      "Shipping it",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Session 14 — Deployment</span>"
+    ]
+  },
+  {
+    "objectID": "../README.html",
+    "href": "../README.html",
+    "title": "Through the Coding Glass",
+    "section": "",
+    "text": "The booklets\nBeyond the Prompt — in a world where generative AI can produce working code on demand, this series teaches what AI cannot: the internal model needed to understand what that code is actually doing, judge whether it is correct, and know what to ask for in the first place."
+  },
+  {
+    "objectID": "../README.html#the-booklets",
+    "href": "../README.html#the-booklets",
+    "title": "Through the Coding Glass",
+    "section": "",
+    "text": "Booklet 1 — Through the Coding Glass\nThe moment of crossing over\nFoundations. Computer science and software engineering concepts explored through small, self-contained coding exercises. The student crosses from “I can write a loop” to “I understand what a computer is actually doing with data.” Ends with Huffman encoding and a test suite.\n→ booklet-01-foundations/\n\n\n\nBooklet 2 — Curiouser and Curiouser\nEvery layer we add reveals another layer beneath it\nA single continuous application built across 14 sessions: from a CLI tool with a custom file format to a deployed web application with a shared data layer. The student ends with something running at a real URL that they built entirely themselves from the ground up.\n→ booklet-02-curiouser/\n\n\n\nBooklet 3 — We’re All Mad Here\nProduction systems are chaotic and that’s normal — here’s how you navigate it\nStatus: title confirmed, content to be scoped separately.\n→ booklet-03-mad/"
+  },
+  {
+    "objectID": "../README.html#format",
+    "href": "../README.html#format",
+    "title": "Through the Coding Glass",
+    "section": "Format",
+    "text": "Format\nEach booklet is a Quarto book rendered to: - Static website (published to GitHub Pages) - PDF (for download) - EPUB (for e-readers)"
+  },
+  {
+    "objectID": "../README.html#session-format",
+    "href": "../README.html#session-format",
+    "title": "Through the Coding Glass",
+    "section": "Session format",
+    "text": "Session format\nEvery session in every booklet follows the same four-beat structure:\n\nReview — look at the previous session’s solution together\nAlternatives — other ways it could have been done, and whether any are better\nWhat this opens up — the problem or question the current solution exposes\nNew task — the next exercise, tied to the new concept"
+  },
+  {
+    "objectID": "../README.html#time-commitment",
+    "href": "../README.html#time-commitment",
+    "title": "Through the Coding Glass",
+    "section": "Time commitment",
+    "text": "Time commitment\nBooklet 1: under 10 hours total — suitable for an hour a day (two weeks), once or twice a week with a coach (6–12 weeks), or intensive (a session or two per day)."
+  }
+]

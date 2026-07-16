@@ -1,0 +1,931 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Through the Coding Glass",
+    "section": "",
+    "text": "1 Beyond the Prompt\nThere is a thing that generative AI cannot do.\nIt can produce working code — often good code, sometimes surprisingly elegant code — faster than most humans can type. Ask it to sort a list, parse a file, build a simple web server, and it will deliver. For many tasks, this is genuinely useful, and there is no shame in using it.\nBut there is a question that comes before all of those tasks, and one that comes after, and AI cannot answer either of them well.\nThe question that comes before: What should I actually build? Not the implementation — the shape of it. What data structure fits this problem? What are the failure modes? Is this a sorting problem or a search problem? Is the bottleneck in reading data or processing it? These are not questions that yield to a prompt. They require a mental model of how computers work, how programs execute, what structures exist and why.\nThe question that comes after: Is this right? Not “does it run” — it ran. But does it handle empty input? Does it do what I think when the data has accents in it? Does it slow to a crawl when the list has a million entries instead of ten? You cannot evaluate code you do not understand. You cannot catch the edge case you cannot imagine.\nThis booklet is not about producing code. It is about building the internal model that lets you understand the code you produce — or that AI produces for you — and judge whether it is correct, efficient, and fit for purpose.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#what-this-booklet-is",
+    "href": "index.html#what-this-booklet-is",
+    "title": "Through the Coding Glass",
+    "section": "1.1 What this booklet is",
+    "text": "1.1 What this booklet is\nA series of short sessions, each built around a small coding exercise. The exercises are chosen to illuminate specific computer science and software engineering ideas — the ideas drive the sessions, and Python is the vehicle. You will learn just enough Python to do each task. You will not be learning Python comprehensively.\nBy the end you will have:\n\nWritten programs that manipulate bits, bytes, characters, and files\nBuilt data structures from scratch and understood why they have the shapes they do\nSeen compression, encoding, search, and pathfinding ideas applied to real problems\nDeveloped the habit of asking “is there a better way?” and sometimes knowing the answer\nWritten tests that prove your code works, including tests that catch bugs you didn’t know you had\n\nThis is Booklet 1 of a planned series called Through the Coding Glass. The title is a nod to Alice stepping through the looking glass into a world where things are stranger, more interesting, and more powerful the deeper you go. Each booklet takes you further in. This one is the moment of crossing over.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#what-this-booklet-is-not",
+    "href": "index.html#what-this-booklet-is-not",
+    "title": "Through the Coding Glass",
+    "section": "1.2 What this booklet is not",
+    "text": "1.2 What this booklet is not\nIt is not a comprehensive Python course. It is not a reference. It is not a collection of programming puzzles disconnected from each other. And it is not a substitute for reading more, thinking more, and writing more code than this booklet contains.\nIt is a starting point, deliberately structured so that each session opens a door the previous one didn’t show existed.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#the-no-shortcuts-rule",
+    "href": "index.html#the-no-shortcuts-rule",
+    "title": "Through the Coding Glass",
+    "section": "1.3 The “no shortcuts” rule",
+    "text": "1.3 The “no shortcuts” rule\nSeveral exercises in this booklet ask you not to use a Python built-in that would solve the problem immediately. No bin() when converting to binary. No base64 module when encoding in Base64. No stack library when you need a stack.\nThis is not dogma. Each time the rule applies, the text will say why in one sentence. The reason is always the same in spirit: you cannot understand what a tool does if you have never done the thing yourself. Once you have built it by hand, using the built-in is fine — you will use it knowing what is happening underneath.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#the-four-beat-structure",
+    "href": "index.html#the-four-beat-structure",
+    "title": "Through the Coding Glass",
+    "section": "1.4 The four-beat structure",
+    "text": "1.4 The four-beat structure\nEvery session in this booklet follows the same shape. This is not just organisational tidiness — it is how the material is meant to be used.\n1. Review Look at the previous session’s solution together. What did you write? Does it work? Is it clear?\n2. Alternatives Could it have been done differently? Is there a version that is shorter, faster, more readable, or more robust? Neither the original nor the alternative is necessarily better — the question is the point.\n3. What this opens up The solution you reviewed exposes something: a limitation, an edge case, a natural next question. This is the hook for the new session. The new concept is not introduced from nowhere — it grows out of something you already built.\n4. New task The next exercise. Tied to the new concept. Self-contained enough to attempt in one sitting.\nIf you are working through this book with a coach, the four headings structure your session together. If you are working alone, they are checkpoints: read the review, think about alternatives before reading what the book says, notice what the opening-up section is pointing at before you see the new task.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#task-notation",
+    "href": "index.html#task-notation",
+    "title": "Through the Coding Glass",
+    "section": "1.5 Task notation",
+    "text": "1.5 Task notation\nThroughout this booklet, tasks are marked as follows:\n\nBold — the primary task. This is the one you should do.\nNormal weight — an alternative: a different path to the same concept. Useful if you want variety on a second pass, or if your coach is using this material with multiple students.\nItalic — an extension: a stretch or depth addition to the core task, not a substitute. Do it if you want to go further; skip it if you want to move on.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#how-to-use-this-book",
+    "href": "index.html#how-to-use-this-book",
+    "title": "Through the Coding Glass",
+    "section": "1.6 How to use this book",
+    "text": "1.6 How to use this book\nWith a coach: each session is designed for about 30–45 minutes together. The coach leads the review and alternatives discussion; the student works on the new task between sessions (or in the session, depending on your setup). The four-beat structure is explicit so that any coach can replicate the method with their own students — this book is also a run-sheet.\nSolo: work at whatever pace suits you. Read the session, attempt the task, then come back to look at the alternatives before moving on. The extensions are there when you want to go deeper.\nTime commitment: 16 sessions (plus two optional warm-ups), each 30–45 minutes. Under 10 hours total. Suitable for an hour a day for two weeks, once or twice a week for six to twelve weeks with a coach, or intensively over a few days.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#the-series",
+    "href": "index.html#the-series",
+    "title": "Through the Coding Glass",
+    "section": "1.7 The series",
+    "text": "1.7 The series\nThis is Booklet 1. It ends with you understanding what a computer is actually doing with data — encoding it, compressing it, structuring it, and searching it.\nBooklet 2, Curiouser and Curiouser, takes one continuous project — a small application you build from scratch — and develops it across 14 sessions from a CLI tool with a hand-rolled file format all the way to a deployed web application. Booklet 1 ends with understanding; Booklet 2 ends with something shipped.\nBooklet 3, We’re All Mad Here, covers what happens when the real world hits your application: validation, authentication, observability, error handling at scale. That is where the production topics live — deliberately deferred until you have something worth making production-worthy.\n\nThe sessions begin on the next page. The first two are optional warm-ups — skip them if you are already comfortable writing loops, conditionals, and functions. Session 3 is where most students start.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/01-basics.html",
+    "href": "sessions/01-basics.html",
+    "title": "2  Session 1 — Getting Started",
+    "section": "",
+    "text": "2.1 Review\n(No previous session to review — this is the first session.)\nStart by checking that Python is installed and you can run a file from the terminal. Type python --version and confirm you see a number. If not, stop here and get Python installed.",
+    "crumbs": [
+      "Optional warm-up sessions",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Session 1 — Getting Started</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/01-basics.html#alternatives",
+    "href": "sessions/01-basics.html#alternatives",
+    "title": "2  Session 1 — Getting Started",
+    "section": "2.2 Alternatives",
+    "text": "2.2 Alternatives\n(No previous solution to discuss — but introduce the idea now.)\nThe habit of asking “could this be done differently?” starts here, even before you have written anything. There are already multiple ways to print something to the screen in Python. We will use print(). Later you will see that there are others.",
+    "crumbs": [
+      "Optional warm-up sessions",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Session 1 — Getting Started</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/01-basics.html#what-this-opens-up",
+    "href": "sessions/01-basics.html#what-this-opens-up",
+    "title": "2  Session 1 — Getting Started",
+    "section": "2.3 What This Opens Up",
+    "text": "2.3 What This Opens Up\nBefore writing anything, notice: a program takes input and produces output. Everything in this booklet is a variation on that theme. The question is always what form the input takes, what happens to it, and what form the output has.",
+    "crumbs": [
+      "Optional warm-up sessions",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Session 1 — Getting Started</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/01-basics.html#new-task",
+    "href": "sessions/01-basics.html#new-task",
+    "title": "2  Session 1 — Getting Started",
+    "section": "2.4 New Task",
+    "text": "2.4 New Task\nWrite a command-line program that greets a person by name.\nThe name should be passed as an argument when running the program:\npython greet.py Alice\nShould print:\nHello, Alice!\nAdd a condition: if no name is given, print Hello, stranger! instead.\nThen add a loop: greet five people whose names are in a list, one per line.\nBefore you start: create a git repository for your work. After each step that works, commit it. The commit message does not need to be clever — \"greet one person\" is fine. The point is that you can always go back.\n\nExtension: Write FizzBuzz — print numbers 1 to 100, replacing multiples of 3 with “Fizz”, multiples of 5 with “Buzz”, and multiples of both with “FizzBuzz”. Then extend it: instead of hardcoding 3 and 5, accept the two divisors as command-line arguments.\n# starter: reading a command-line argument\nimport sys\n\nname = sys.argv[1] if len(sys.argv) &gt; 1 else \"stranger\"\nprint(f\"Hello, {name}!\")",
+    "crumbs": [
+      "Optional warm-up sessions",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Session 1 — Getting Started</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/02-functions.html",
+    "href": "sessions/02-functions.html",
+    "title": "3  Session 2 — Functions",
+    "section": "",
+    "text": "3.1 Review\nLook at the program from Session 1 together. It works. Does it feel organised?\nPick one part and ask: if you came back to this in a month, would you know what this piece does just from reading it?",
+    "crumbs": [
+      "Optional warm-up sessions",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Session 2 — Functions</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/02-functions.html#alternatives",
+    "href": "sessions/02-functions.html#alternatives",
+    "title": "3  Session 2 — Functions",
+    "section": "3.2 Alternatives",
+    "text": "3.2 Alternatives\nCould you write the greeting differently? What if you put the name-lookup logic at the top, the loop in the middle, and the printing at the bottom? Does that make it easier to read? Does it make anything harder?\nRearranging code without changing what it does is called refactoring. You have already done it if you have ever reworded a sentence in a document without changing its meaning.",
+    "crumbs": [
+      "Optional warm-up sessions",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Session 2 — Functions</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/02-functions.html#what-this-opens-up",
+    "href": "sessions/02-functions.html#what-this-opens-up",
+    "title": "3  Session 2 — Functions",
+    "section": "3.3 What This Opens Up",
+    "text": "3.3 What This Opens Up\nPrograms get longer. The Session 1 program is short enough to hold in your head at once. Real programs are not. The technique for managing that is giving names to pieces of code that do one thing — so you can think about the name instead of the details every time you use it.\nThat is what a function is: a named piece of code that you can call by name, pass things into, and get a result back from.",
+    "crumbs": [
+      "Optional warm-up sessions",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Session 2 — Functions</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/02-functions.html#new-task",
+    "href": "sessions/02-functions.html#new-task",
+    "title": "3  Session 2 — Functions",
+    "section": "3.4 New Task",
+    "text": "3.4 New Task\nTake your Session 1 program and refactor it into functions.\nYou should end up with at least:\n\nA function greet(name) that returns a greeting string (not prints it — returns it)\nA function greet_list(names) that calls greet() for each name and prints the results\nA short main block at the bottom that calls greet_list()\n\nThe program should behave identically from the outside. Nothing the user sees should change.\ndef greet(name):\n    return f\"Hello, {name}!\"\n\ndef greet_list(names):\n    for name in names:\n        print(greet(name))\n\n# main block\nnames = [\"Alice\", \"Bob\", \"Charlie\", \"Diana\", \"Eve\"]\ngreet_list(names)\nOnce you have that working, try a temperature converter: separate functions celsius_to_fahrenheit(c) and fahrenheit_to_celsius(f), each accepting a number and returning a number. Write a main block that converts a list of temperatures both ways.\n\nExtension: Write a function that calls another function — for example, a describe_temperature(celsius) function that calls celsius_to_fahrenheit() and returns a sentence like \"20°C is 68°F, which is warm.\" Notice how composing functions lets you build up behaviour without rewriting logic.",
+    "crumbs": [
+      "Optional warm-up sessions",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Session 2 — Functions</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/03-encoding.html",
+    "href": "sessions/03-encoding.html",
+    "title": "4  Session 3 — Numbers, Characters, and Encoding",
+    "section": "",
+    "text": "4.1 Review\n(If you did Sessions 1 and 2: look at your functions from Session 2. Does each function do exactly one thing? Does the name tell you what it does? If you started here: welcome — Sessions 1 and 2 are optional groundwork.)",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Session 3 — Numbers, Characters, and Encoding</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/03-encoding.html#alternatives",
+    "href": "sessions/03-encoding.html#alternatives",
+    "title": "4  Session 3 — Numbers, Characters, and Encoding",
+    "section": "4.2 Alternatives",
+    "text": "4.2 Alternatives\nConsider: how does a computer store the letter 'A'? It cannot store a shape — it can only store numbers. So somewhere, there must be an agreement about which number represents which letter.\nThat agreement is called an encoding. The simplest widely-used one is ASCII, which assigns numbers 0–127 to the characters that early computers needed: letters, digits, punctuation, and some control codes.\nCould the assignment have been different? Absolutely — it is arbitrary. It is different in some older systems (EBCDIC, for example, puts letters in a completely different order). The agreement is the encoding; the number is just a number.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Session 3 — Numbers, Characters, and Encoding</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/03-encoding.html#what-this-opens-up",
+    "href": "sessions/03-encoding.html#what-this-opens-up",
+    "title": "4  Session 3 — Numbers, Characters, and Encoding",
+    "section": "4.3 What This Opens Up",
+    "text": "4.3 What This Opens Up\nOnce you know that a character is a number, you can do arithmetic on it. ord('A') is 65. ord('B') is 66. Adding 1 to the number for 'A' gives you 'B'. Subtracting 32 from a lowercase letter gives you the uppercase version. And you can represent any number in any base — including binary (base 2) and hexadecimal (base 16).",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Session 3 — Numbers, Characters, and Encoding</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/03-encoding.html#new-task",
+    "href": "sessions/03-encoding.html#new-task",
+    "title": "4  Session 3 — Numbers, Characters, and Encoding",
+    "section": "4.4 New Task",
+    "text": "4.4 New Task\nPart 1: Manual number-base conversion\nWrite functions to convert a positive integer to binary and to hexadecimal, without using Python’s built-in bin(), hex(), or format() functions.\n\nWhy no built-in? Because the algorithm is the lesson. Once you have written it yourself, bin() is just shorthand for something you understand.\n\ndef to_binary(n):\n    # divide repeatedly by 2, collect remainders\n    ...\n\ndef to_hex(n):\n    # divide repeatedly by 16, map remainders to hex digits\n    digits = \"0123456789ABCDEF\"\n    ...\nCheck your results: to_binary(42) should give \"101010\". to_hex(255) should give \"FF\".\nPart 2: ROT13 using ord and chr\nROT13 rotates each letter 13 positions through the alphabet. 'A' becomes 'N', 'B' becomes 'O', and so on. Applying ROT13 twice returns the original, which makes it its own inverse.\nWrite rot13(text) using ord() and chr() arithmetic — no string replacement methods, no lookup tables.\ndef rot13(text):\n    result = []\n    for char in text:\n        if 'A' &lt;= char &lt;= 'Z':\n            # shift within the uppercase range\n            rotated = chr((ord(char) - ord('A') + 13) % 26 + ord('A'))\n            result.append(rotated)\n        elif 'a' &lt;= char &lt;= 'z':\n            rotated = chr((ord(char) - ord('a') + 13) % 26 + ord('a'))\n            result.append(rotated)\n        else:\n            result.append(char)\n    return ''.join(result)\nCheck: rot13(rot13(\"Hello, World!\")) should give back \"Hello, World!\".\n\nExtension: Try text.upper() on a string that contains an accented character like 'café' or an emoji like '👋'. What happens? Now try reversing the string — does the emoji survive? This is a preview of the Unicode problem. You do not need to fully solve it here; the point is to notice that it exists.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Session 3 — Numbers, Characters, and Encoding</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/04-text-and-files.html",
+    "href": "sessions/04-text-and-files.html",
+    "title": "5  Session 4 — Text and Files",
+    "section": "",
+    "text": "5.1 Review\nLook at the ROT13 function from Session 3. It processes a string character by character. What if the string is very long? What if it came from a file instead of being typed inline?\nNotice that the function does not care where the string came from — it just receives characters and returns characters. That separation is useful.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Session 4 — Text and Files</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/04-text-and-files.html#alternatives",
+    "href": "sessions/04-text-and-files.html#alternatives",
+    "title": "5  Session 4 — Text and Files",
+    "section": "5.2 Alternatives",
+    "text": "5.2 Alternatives\nThere are two ways to think about text: as a sequence of characters to be processed (what Session 3 did), and as data to be understood — words, structure, meaning. A word-frequency counter lives at the boundary between those two ideas.\nCould you count frequencies without storing all the words first? Yes — you could count as you read. Would that be better? Depends on the file size. This is an early example of a tension between simplicity and efficiency.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Session 4 — Text and Files</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/04-text-and-files.html#what-this-opens-up",
+    "href": "sessions/04-text-and-files.html#what-this-opens-up",
+    "title": "5  Session 4 — Text and Files",
+    "section": "5.3 What This Opens Up",
+    "text": "5.3 What This Opens Up\nSession 3 gave you individual characters. Now you have files: persistent stores of text that exist before and after your program runs. Reading from and writing to files is how programs interact with the world beyond the terminal session. It also means your data can be as large as the file — you are no longer limited to what you can type.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Session 4 — Text and Files</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/04-text-and-files.html#new-task",
+    "href": "sessions/04-text-and-files.html#new-task",
+    "title": "5  Session 4 — Text and Files",
+    "section": "5.4 New Task",
+    "text": "5.4 New Task\nBuild a word and character frequency counter.\nDownload any plain-text file — a book from Project Gutenberg is ideal, for example the first chapter of Alice’s Adventures in Wonderland. Save it as input.txt.\nWrite a program that:\n\nReads input.txt\nCounts how often each word appears (case-insensitive)\nCounts how often each character appears\nWrites the results to output.txt, sorted by frequency (most common first)\n\ndef count_words(text):\n    words = text.lower().split()\n    counts = {}\n    for word in words:\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n\ndef write_frequency_table(counts, filename):\n    sorted_items = sorted(counts.items(), key=lambda x: x[1], reverse=True)\n    with open(filename, 'w', encoding='utf-8') as f:\n        for item, count in sorted_items:\n            f.write(f\"{count:6d}  {item}\\n\")\n\nwith open('input.txt', 'r', encoding='utf-8') as f:\n    text = f.read()\n\nword_counts = count_words(text)\nwrite_frequency_table(word_counts, 'output.txt')\nprint(f\"Found {len(word_counts)} unique words.\")\nLook at the output. Does the most common word surprise you? Does the least common?\n\nExtension: Strip punctuation before counting — commas attached to words, full stops at the end of sentences, and so on — so that \"word\" and \"word,\" are counted as the same word. Then compute character frequencies the same way and save both tables. You will use the character frequency table again in Session 15, where it will become the input to a Huffman encoder.\n\n\n\n\n\n\nNote\n\n\n\nSave the character frequency table if you do the extension. Session 15 will optionally use it as real input data rather than a generated example.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Session 4 — Text and Files</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/05-run-length-encoding.html",
+    "href": "sessions/05-run-length-encoding.html",
+    "title": "6  Session 5 — Run-Length Encoding",
+    "section": "",
+    "text": "6.1 Review\nLook at the frequency counter from Session 4. It reads a file and produces a summary — a much shorter representation of the data. Could you reconstruct the original text from the frequency table? No. The table is lossy.\nIs that a problem? Depends on what you need. If you just want to know which words are common, the table is everything. If you need the original text, you need something different.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Session 5 — Run-Length Encoding</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/05-run-length-encoding.html#alternatives",
+    "href": "sessions/05-run-length-encoding.html#alternatives",
+    "title": "6  Session 5 — Run-Length Encoding",
+    "section": "6.2 Alternatives",
+    "text": "6.2 Alternatives\nThere are two fundamentally different kinds of data transformation: lossy and lossless. A lossy transformation throws away information — the frequency table is lossy. A lossless transformation keeps everything: you can always get the original back. Compression that claims to be lossless must be lossless by definition — otherwise it is not compression, it is data loss.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Session 5 — Run-Length Encoding</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/05-run-length-encoding.html#what-this-opens-up",
+    "href": "sessions/05-run-length-encoding.html#what-this-opens-up",
+    "title": "6  Session 5 — Run-Length Encoding",
+    "section": "6.3 What This Opens Up",
+    "text": "6.3 What This Opens Up\nThe frequency table was a summary — useful, but lossy. What if you want to make data smaller while keeping everything? That is what compression is for. The simplest possible compression idea: if a value repeats, say so once and say how many times, instead of writing it out every time.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Session 5 — Run-Length Encoding</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/05-run-length-encoding.html#new-task",
+    "href": "sessions/05-run-length-encoding.html#new-task",
+    "title": "6  Session 5 — Run-Length Encoding",
+    "section": "6.4 New Task",
+    "text": "6.4 New Task\nImplement run-length encoding (RLE) — encode and decode.\nRLE replaces runs of repeated characters with the character and a count. \"AAAAABBBCC\" becomes \"5A3B2C\". A single character with no repetition is still written with a count: \"ABCD\" becomes \"1A1B1C1D\".\nWrite two functions:\ndef rle_encode(text):\n    if not text:\n        return \"\"\n    result = []\n    count = 1\n    for i in range(1, len(text)):\n        if text[i] == text[i-1]:\n            count += 1\n        else:\n            result.append(f\"{count}{text[i-1]}\")\n            count = 1\n    result.append(f\"{count}{text[-1]}\")\n    return ''.join(result)\n\ndef rle_decode(encoded):\n    result = []\n    i = 0\n    while i &lt; len(encoded):\n        # read the number\n        num_str = \"\"\n        while i &lt; len(encoded) and encoded[i].isdigit():\n            num_str += encoded[i]\n            i += 1\n        # read the character\n        result.append(encoded[i] * int(num_str))\n        i += 1\n    return ''.join(result)\nTest round-trip correctness: rle_decode(rle_encode(original)) == original must be true for every input you try.\nThen measure: for which inputs does RLE make the data smaller? For which does it make it bigger?\n\nExtension: Try RLE on three different inputs: a highly repetitive string (\"AAAAAAAAAA...\"), natural language text, and a random string of characters. Compute the compression ratio (encoded length / original length) for each. For which is RLE a win? For which is it a loss? Can you characterise the inputs where RLE helps?",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Session 5 — Run-Length Encoding</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/06-base64.html",
+    "href": "sessions/06-base64.html",
+    "title": "7  Session 6 — Base64",
+    "section": "",
+    "text": "7.1 Review\nRLE from Session 5 was a compression algorithm — in the right conditions, it made data smaller. It could be reversed perfectly. The data before and after encoding are semantically identical; the encoded form just takes less space (sometimes).\nWhat is the encoded form made of? Characters. Digits and letters. Text.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Session 6 — Base64</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/06-base64.html#alternatives",
+    "href": "sessions/06-base64.html#alternatives",
+    "title": "7  Session 6 — Base64",
+    "section": "7.2 Alternatives",
+    "text": "7.2 Alternatives\nRLE trades size for repetition. It assumes that data has runs to exploit. Natural language does not — RLE on English prose often makes it bigger.\nSo: when you need to reduce size, you need a smarter algorithm. Session 15 covers one (Huffman encoding). But reducing size is not the only reason to transform data. What if the problem is not size but what characters appear?",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Session 6 — Base64</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/06-base64.html#what-this-opens-up",
+    "href": "sessions/06-base64.html#what-this-opens-up",
+    "title": "7  Session 6 — Base64",
+    "section": "7.3 What This Opens Up",
+    "text": "7.3 What This Opens Up\nSome systems — email servers, URLs, JSON, HTML — were built for text. They handle the visible characters (letters, digits, punctuation) reliably. They do not handle arbitrary binary data (images, audio, compressed files) reliably — they may corrupt it, strip bytes, or refuse it entirely.\nBase64 solves this by representing arbitrary binary data using only 64 characters that every text system can handle. The cost: roughly 33% overhead. The benefit: your binary data arrives intact no matter what text-handling system it passes through.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Session 6 — Base64</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/06-base64.html#new-task",
+    "href": "sessions/06-base64.html#new-task",
+    "title": "7  Session 6 — Base64",
+    "section": "7.4 New Task",
+    "text": "7.4 New Task\nImplement Base64 encoding and decoding at the bit level.\n\nWhy no built-in? Because the bit-grouping and regrouping is the lesson. Once you have done it yourself, import base64 is just shorthand.\n\nBase64 takes 3 bytes at a time (24 bits), splits them into four 6-bit groups, and maps each group to a character from a 64-character alphabet.\nAlphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\nPadding:  =  (used when input is not a multiple of 3 bytes)\nALPHABET = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\"\n\ndef base64_encode(data: bytes) -&gt; str:\n    result = []\n    # process 3 bytes at a time\n    for i in range(0, len(data), 3):\n        chunk = data[i:i+3]\n        # combine bytes into a single integer\n        combined = 0\n        for byte in chunk:\n            combined = (combined &lt;&lt; 8) | byte\n        # extract 6-bit groups (left to right)\n        pad = 3 - len(chunk)\n        combined &lt;&lt;= (pad * 8)   # pad missing bytes on the right\n        for shift in [18, 12, 6, 0]:\n            if shift == 0 and pad &gt; 0:\n                result.append('=')\n            elif shift == 6 and pad &gt; 1:\n                result.append('=')\n            else:\n                result.append(ALPHABET[(combined &gt;&gt; shift) & 0x3F])\n    return ''.join(result)\nWrite base64_decode(text: str) -&gt; bytes as well. Test:\nencoded = base64_encode(b\"Man\")\nassert encoded == \"TWFu\"\nassert base64_decode(encoded) == b\"Man\"\n\nExtension: Encode a small image file (e.g. a tiny PNG) and measure the size before and after. Confirm the overhead is close to 33% and explain arithmetically why it must be: 3 bytes in → 4 characters out, so the ratio is always 4/3. Then discuss: emails send images as attachments; URLs embed small images as data: URIs. In both cases, Base64 is the mechanism. Why is the size penalty worth it?",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Session 6 — Base64</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/07-classes.html",
+    "href": "sessions/07-classes.html",
+    "title": "8  Session 7 — Classes and Encapsulation",
+    "section": "",
+    "text": "8.1 Review\nLook at any function from the previous sessions. Each one takes input and returns output. The function itself has no memory — call it twice with the same input and you get the same output. It does not remember previous calls.\nIs that always what you want? In the Base64 encoder, yes. In a bank account, no.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Session 7 — Classes and Encapsulation</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/07-classes.html#alternatives",
+    "href": "sessions/07-classes.html#alternatives",
+    "title": "8  Session 7 — Classes and Encapsulation",
+    "section": "8.2 Alternatives",
+    "text": "8.2 Alternatives\nYou could represent a bank account as a dictionary:\naccount = {\"owner\": \"Alice\", \"balance\": 100}\naccount[\"balance\"] -= 200  # now -100\nThat works. But it does not stop you putting the balance negative. It does not enforce any rules at all — anyone who has access to the dict can set any value to anything.\nYou could add a function: withdraw(account, amount) that checks the balance. But that is discipline, not structure. Someone else (or you, in a hurry) can still bypass the function.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Session 7 — Classes and Encapsulation</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/07-classes.html#what-this-opens-up",
+    "href": "sessions/07-classes.html#what-this-opens-up",
+    "title": "8  Session 7 — Classes and Encapsulation",
+    "section": "8.3 What This Opens Up",
+    "text": "8.3 What This Opens Up\nYou need a way to keep data and the rules about that data together, and to prevent code outside the pair from breaking the rules. That is what a class is: data and behaviour bundled together, with the bundle in control of what can change.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Session 7 — Classes and Encapsulation</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/07-classes.html#new-task",
+    "href": "sessions/07-classes.html#new-task",
+    "title": "8  Session 7 — Classes and Encapsulation",
+    "section": "8.4 New Task",
+    "text": "8.4 New Task\nBuild a BankAccount class.\nIt must have: - An __init__ method setting the owner name and an initial balance (default 0) - A deposit(amount) method that increases the balance - A withdraw(amount) method that decreases the balance but refuses if it would go negative, printing an error message instead - A balance property that returns the current balance - A __str__ method that returns something like \"Alice's account: £150\"\nclass BankAccount:\n    def __init__(self, owner, initial_balance=0):\n        self._owner = owner\n        self._balance = initial_balance\n\n    def deposit(self, amount):\n        self._balance += amount\n\n    def withdraw(self, amount):\n        if amount &gt; self._balance:\n            print(f\"Refused: cannot withdraw £{amount}, balance is only £{self._balance}\")\n            return False\n        self._balance -= amount\n        return True\n\n    @property\n    def balance(self):\n        return self._balance\n\n    def __str__(self):\n        return f\"{self._owner}'s account: £{self._balance}\"\nTest it: make a deposit, a valid withdrawal, and a withdrawal that should fail. Then try to set account._balance = -1000 directly — it works (Python does not truly prevent it), but the convention of the leading underscore signals “do not do this from outside the class.”\n\nExtension: Add a _transactions list as a private attribute. Append a record to it each time deposit or withdraw is called (successful withdrawals only, or all attempts — your choice, but decide and be consistent). Write a print_history() method that displays the transaction log. How would you represent each transaction? A dict? A named tuple? A small class? Consider what you actually need before choosing.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Session 7 — Classes and Encapsulation</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/08-rpn-calculator.html",
+    "href": "sessions/08-rpn-calculator.html",
+    "title": "9  Session 8 — The RPN Calculator",
+    "section": "",
+    "text": "9.1 Review\nThe BankAccount from Session 7 kept state between operations. It had an internal balance that changed over time. A deposit and then a withdraw are sequential — the second depends on the result of the first.\nThat pattern — accumulate a result step by step through a sequence of operations — appears in many places. One of them is arithmetic evaluation.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Session 8 — The RPN Calculator</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/08-rpn-calculator.html#alternatives",
+    "href": "sessions/08-rpn-calculator.html#alternatives",
+    "title": "9  Session 8 — The RPN Calculator",
+    "section": "9.2 Alternatives",
+    "text": "9.2 Alternatives\nHow do you evaluate 2 + 3 * 4? In standard (infix) notation, you need to know operator precedence: multiplication before addition. The parentheses version (2 + (3 * 4)) is unambiguous but verbose.\nReverse Polish Notation (RPN) eliminates the ambiguity entirely by writing the operator after its operands: 2 3 4 * +. You read left to right; when you hit an operator, you apply it to the two most recent numbers. No precedence rules needed.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Session 8 — The RPN Calculator</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/08-rpn-calculator.html#what-this-opens-up",
+    "href": "sessions/08-rpn-calculator.html#what-this-opens-up",
+    "title": "9  Session 8 — The RPN Calculator",
+    "section": "9.3 What This Opens Up",
+    "text": "9.3 What This Opens Up\nTo evaluate RPN, you need a structure that remembers “the most recent thing” and can get to “the one before that” after you pop the most recent thing off. First in, last out. That is a stack.\nFor now, we will use a plain Python list as our stack. Lists support append (push) and pop. That is all we need. But there is nothing stopping us from accidentally reading from the middle, or forgetting what the list represents, or using it for something else. We will come back to that problem in Session 10.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Session 8 — The RPN Calculator</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/08-rpn-calculator.html#new-task",
+    "href": "sessions/08-rpn-calculator.html#new-task",
+    "title": "9  Session 8 — The RPN Calculator",
+    "section": "9.4 New Task",
+    "text": "9.4 New Task\nBuild an RPN calculator using a plain list as a stack.\nThe calculator reads a line of input like \"3 4 + 2 *\", processes each token left to right, pushes numbers onto the stack, and applies operators to the top two numbers.\ndef calculate(expression):\n    stack = []\n    tokens = expression.split()\n\n    for token in tokens:\n        if token == '+':\n            b, a = stack.pop(), stack.pop()\n            stack.append(a + b)\n        elif token == '-':\n            b, a = stack.pop(), stack.pop()\n            stack.append(a - b)\n        elif token == '*':\n            b, a = stack.pop(), stack.pop()\n            stack.append(a * b)\n        elif token == '/':\n            b, a = stack.pop(), stack.pop()\n            stack.append(a / b)\n        else:\n            stack.append(float(token))\n\n    return stack[0]\n\n# test\nprint(calculate(\"3 4 + 2 *\"))   # (3 + 4) * 2 = 14\nprint(calculate(\"5 1 2 + 4 * + 3 -\"))  # 14\nGet this working. Then notice what you do not like about it.\n\n\n\n\n\n\nNote\n\n\n\nWhat happens if you type \"+\" with nothing on the stack? What if you enter \"3 4 5 +\" (one number left over)? What if you enter \"abc\"? None of these are handled. They crash in various ways. This is intentional — Session 11 addresses error handling. For now, note where things could go wrong.\n\n\n\nExtension: What does malformed input look like? Try to enumerate the failure modes: too few operands, unrecognised token, leftover values on the stack. Don’t fix them yet — just make a list. You will be asked to fix them in Session 11, and having already thought about the failure modes will make that session faster.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Session 8 — The RPN Calculator</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/09-refactoring.html",
+    "href": "sessions/09-refactoring.html",
+    "title": "10  Session 9 — Refactoring and Dynamic Dispatch",
+    "section": "",
+    "text": "10.1 Review\nThe Session 8 calculator works. Given \"3 4 + 2 *\", it returns 14. But look at the for token in tokens loop: there is a long chain of if/elif branches, one per operator. If you want to add modulo (%), you add another elif. If you want power (**), another elif. The function grows every time the set of supported operations grows.\nIs that a problem? For four operators, no. For forty? For a plugin system where operators come from outside your code? Yes.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Session 9 — Refactoring and Dynamic Dispatch</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/09-refactoring.html#alternatives",
+    "href": "sessions/09-refactoring.html#alternatives",
+    "title": "10  Session 9 — Refactoring and Dynamic Dispatch",
+    "section": "10.2 Alternatives",
+    "text": "10.2 Alternatives\nAn if/elif chain is one way to map a token to a behaviour. A dict is another: {'+': add, '-': subtract, ...}. Both work. The dict version separates the mapping (which grows) from the dispatch mechanism (which stays the same). Adding a new operator means adding one entry to the dict — nothing else changes.\nThis idea — that code should be open to extension but closed to modification — is sometimes called the open/closed principle. It is not a rule to follow dogmatically; it is a shape to notice when it appears.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Session 9 — Refactoring and Dynamic Dispatch</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/09-refactoring.html#what-this-opens-up",
+    "href": "sessions/09-refactoring.html#what-this-opens-up",
+    "title": "10  Session 9 — Refactoring and Dynamic Dispatch",
+    "section": "10.3 What This Opens Up",
+    "text": "10.3 What This Opens Up\nWhen you replace a chain of conditionals with a lookup table, the lookup itself becomes data. Data can be moved: into a config file, into a database, into a function argument. The dispatch mechanism becomes general, independent of what it dispatches to. That generalisation is worth something.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Session 9 — Refactoring and Dynamic Dispatch</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/09-refactoring.html#new-task",
+    "href": "sessions/09-refactoring.html#new-task",
+    "title": "10  Session 9 — Refactoring and Dynamic Dispatch",
+    "section": "10.4 New Task",
+    "text": "10.4 New Task\nRefactor the Session 8 calculator to use a dict of operator → function.\nimport operator\n\nOPERATIONS = {\n    '+': operator.add,\n    '-': operator.sub,\n    '*': operator.mul,\n    '/': operator.truediv,\n}\n\ndef calculate(expression, operations=OPERATIONS):\n    stack = []\n    for token in expression.split():\n        if token in operations:\n            b, a = stack.pop(), stack.pop()\n            stack.append(operations[token](a, b))\n        else:\n            stack.append(float(token))\n    return stack[0]\nNow add modulo and power. Count the lines you changed: it should be two additions to OPERATIONS and nothing else.\n\nExtension: Move OPERATIONS to a separate dict that you pass in as a parameter (note it is already done above as operations=OPERATIONS). Write a test that passes in a custom operations dict with a ^ operator that maps to power, and verify the calculator uses it. Notice that the calculate function itself did not change at all — you extended it without modifying it.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Session 9 — Refactoring and Dynamic Dispatch</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/10-custom-stack.html",
+    "href": "sessions/10-custom-stack.html",
+    "title": "11  Session 10 — Building a Stack",
+    "section": "",
+    "text": "11.1 Review\nThe Session 9 calculator uses a list as a stack. It calls stack.append() to push and stack.pop() to pop. It works. But the list also supports stack[2], stack.insert(0, x), len(stack), and dozens of other operations that a stack is not supposed to offer.\nNothing in the current design prevents misuse. If someone (or you, six months later) accidentally writes stack[0] when they meant stack[-1], the code runs but gives a wrong answer. No error. No warning.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Session 10 — Building a Stack</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/10-custom-stack.html#alternatives",
+    "href": "sessions/10-custom-stack.html#alternatives",
+    "title": "11  Session 10 — Building a Stack",
+    "section": "11.2 Alternatives",
+    "text": "11.2 Alternatives\nSession 7’s BankAccount had the same shape of problem — a dict could hold a balance, but a dict cannot enforce the “no negative” rule. The solution there was a class. The same solution applies here.\nThe difference is the guarantee offered: a bank account guarantees the balance rule. A stack guarantees the access rule: you can only see, add to, and remove from the top.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Session 10 — Building a Stack</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/10-custom-stack.html#what-this-opens-up",
+    "href": "sessions/10-custom-stack.html#what-this-opens-up",
+    "title": "11  Session 10 — Building a Stack",
+    "section": "11.3 What This Opens Up",
+    "text": "11.3 What This Opens Up\nWhen you build a data structure as a class, the class defines the interface: what operations are allowed, in what order, with what preconditions. Users of the class do not need to know what is inside — they just need to know the interface. That separation makes your code easier to reason about, because you can think about the stack as a stack (with its guarantee) rather than as a list (with all of its operations).",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Session 10 — Building a Stack</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/10-custom-stack.html#new-task",
+    "href": "sessions/10-custom-stack.html#new-task",
+    "title": "11  Session 10 — Building a Stack",
+    "section": "11.4 New Task",
+    "text": "11.4 New Task\nBuild a Stack class and plug it into the RPN calculator.\nThe class should support exactly four operations:\nclass Stack:\n    def __init__(self):\n        self._items = []\n\n    def push(self, item):\n        self._items.append(item)\n\n    def pop(self):\n        if self.is_empty():\n            raise IndexError(\"pop from empty stack\")\n        return self._items.pop()\n\n    def peek(self):\n        if self.is_empty():\n            raise IndexError(\"peek at empty stack\")\n        return self._items[-1]\n\n    def is_empty(self):\n        return len(self._items) == 0\n\n    def __len__(self):\n        return len(self._items)\nNow update the calculator from Session 9 to use Stack instead of a plain list. The change should be small — replace the list creation and the append calls with their Stack equivalents. Verify the calculator still works.\n\nExtension: Implement the stack’s storage using a linked list instead of a Python list. Each element in the linked list is a Node object with a value and a next pointer. The Stack class keeps a pointer to the top node. Push adds a new node at the front; pop removes it. The interface (push, pop, peek, is_empty) stays identical. This previews Session 12, where a linked list appears again — but there, the interesting operation is removal from the middle, not just from the end.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Session 10 — Building a Stack</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/11-error-handling.html",
+    "href": "sessions/11-error-handling.html",
+    "title": "12  Session 11 — Error Handling",
+    "section": "",
+    "text": "12.1 Review\nThe Session 9/10 calculator crashes on bad input. Try calculate(\"+ 3\") and it raises IndexError: pop from empty stack. That is technically a correct response — something did go wrong — but it is not a useful one. The user gets a traceback instead of a message that says what was wrong with their expression.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Session 11 — Error Handling</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/11-error-handling.html#alternatives",
+    "href": "sessions/11-error-handling.html#alternatives",
+    "title": "12  Session 11 — Error Handling",
+    "section": "12.2 Alternatives",
+    "text": "12.2 Alternatives\nThere are two schools of thought about errors:\nFail loudly: let errors propagate as exceptions. The program crashes, but the crash tells you exactly where and why. Good for unexpected errors.\nFail gracefully: catch errors and handle them — print a message, return a default, ask the user to try again. Good for expected errors (bad user input, missing file).\nThe skill is knowing which kind of error you have.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Session 11 — Error Handling</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/11-error-handling.html#what-this-opens-up",
+    "href": "sessions/11-error-handling.html#what-this-opens-up",
+    "title": "12  Session 11 — Error Handling",
+    "section": "12.3 What This Opens Up",
+    "text": "12.3 What This Opens Up\nPython’s exception system lets you distinguish failure types: ValueError for bad values, FileNotFoundError for missing files, ZeroDivisionError for division by zero. Catching the specific exception you expect, and letting others propagate, is the pattern.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Session 11 — Error Handling</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/11-error-handling.html#new-task",
+    "href": "sessions/11-error-handling.html#new-task",
+    "title": "12  Session 11 — Error Handling",
+    "section": "12.4 New Task",
+    "text": "12.4 New Task\nAdd error handling to the RPN calculator.\nThe calculator should handle:\n\nDivision by zero: \"10 0 /\" — print a useful message, return None\nUnknown token: \"3 foo +\" — print which token was unrecognised\nToo few operands: \"3 +\" — print a message about missing operands\nLeftover values: \"3 4 5 +\" — print a message about unconsumed values\n\ndef calculate(expression, operations=OPERATIONS):\n    stack = Stack()\n    tokens = expression.split()\n\n    for token in tokens:\n        if token in operations:\n            if len(stack) &lt; 2:\n                raise ValueError(f\"Not enough operands for '{token}'\")\n            b, a = stack.pop(), stack.pop()\n            try:\n                stack.push(operations[token](a, b))\n            except ZeroDivisionError:\n                raise ValueError(\"Division by zero\")\n        else:\n            try:\n                stack.push(float(token))\n            except ValueError:\n                raise ValueError(f\"Unknown token: '{token}'\")\n\n    if len(stack) != 1:\n        raise ValueError(f\"Expression left {len(stack)} values on stack (expected 1)\")\n\n    return stack.pop()\nThen add error handling to the file reader from Session 4:\ntry:\n    with open(filename, 'r', encoding='utf-8') as f:\n        text = f.read()\nexcept FileNotFoundError:\n    print(f\"Error: file '{filename}' not found.\")\n    text = None\nexcept PermissionError:\n    print(f\"Error: no permission to read '{filename}'.\")\n    text = None\n\nExtension: Write a function safe_calculate(expression) that wraps calculate() in a try/except and returns either (True, result) or (False, error_message). Then write a loop that asks the user for expressions until they type “quit”, printing the result or error for each. Notice how the clean separation between “the calculation” and “handling failure” makes both parts easier to read.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Session 11 — Error Handling</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/12-memoized-recursion.html",
+    "href": "sessions/12-memoized-recursion.html",
+    "title": "13  Session 12 — Recursion and Memoization",
+    "section": "",
+    "text": "13.1 Review\nSessions 8–11 built and refined a single calculator. Each session improved the design without breaking the behaviour. That is what refactoring looks like in practice: the same thing, better shaped.\nThe calculator evaluates expressions by maintaining a stack — a sequence of pending values that it works through step by step. That is an iterative approach. There is another approach: break a problem into smaller versions of itself, solve those, and combine the results.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Session 12 — Recursion and Memoization</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/12-memoized-recursion.html#alternatives",
+    "href": "sessions/12-memoized-recursion.html#alternatives",
+    "title": "13  Session 12 — Recursion and Memoization",
+    "section": "13.2 Alternatives",
+    "text": "13.2 Alternatives\nFibonacci defined iteratively:\ndef fib_iterative(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\nFibonacci defined recursively:\ndef fib_recursive(n):\n    if n &lt;= 1:\n        return n\n    return fib_recursive(n - 1) + fib_recursive(n - 2)\nBoth compute the same thing. The iterative version is fast; the recursive version is elegant but dangerously slow for large inputs. Why?",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Session 12 — Recursion and Memoization</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/12-memoized-recursion.html#what-this-opens-up",
+    "href": "sessions/12-memoized-recursion.html#what-this-opens-up",
+    "title": "13  Session 12 — Recursion and Memoization",
+    "section": "13.3 What This Opens Up",
+    "text": "13.3 What This Opens Up\nThe recursive version computes fib(30) by computing fib(29) and fib(28). To compute fib(29), it computes fib(28) and fib(27). Notice that fib(28) is computed twice. The further down the tree you go, the more times each value is recomputed. For fib(40), fib(20) is computed hundreds of thousands of times.\nThe fix: store the result the first time you compute it. The next time it is needed, return the stored result instead of recomputing. A dict is the right structure for this — it maps inputs to outputs, and lookup is fast.",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Session 12 — Recursion and Memoization</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/12-memoized-recursion.html#new-task",
+    "href": "sessions/12-memoized-recursion.html#new-task",
+    "title": "13  Session 12 — Recursion and Memoization",
+    "section": "13.4 New Task",
+    "text": "13.4 New Task\nImplement Fibonacci with memoization.\nFirst, run the naive version on inputs 10, 20, 30, 35. Record how long each takes (you can use time.time() around the call). Then memoize:\ndef fib(n, memo={}):\n    if n in memo:\n        return memo[n]\n    if n &lt;= 1:\n        return n\n    result = fib(n - 1, memo) + fib(n - 2, memo)\n    memo[n] = result\n    return result\nRun the memoized version on 100, 500, 1000. Compare with the naive version at 35.\n\n\n\n\n\n\nNote\n\n\n\nThe memo={} default argument is a Python quirk: default dict arguments are shared across all calls to the function. This happens to be useful here (the cache persists between calls) but is a common source of bugs in other contexts. In production code you would use functools.lru_cache instead.\n\n\n\nExtension: Print the state of the memo dict at each recursive call — just print(f\"Computing fib({n}), memo size: {len(memo)}\"). Watch the cache fill. Count how many calls are made with and without memoization for fib(10). The ratio is the speedup. Can you derive a formula for how many calls the naive version makes for fib(n)?",
+    "crumbs": [
+      "Core sessions",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Session 12 — Recursion and Memoization</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13a-josephus.html",
+    "href": "sessions/13a-josephus.html",
+    "title": "14  Session 13a — The Josephus Problem",
+    "section": "",
+    "text": "14.1 Review\nMemoization in Session 12 used a dict as a cache — same input, same output, stored so you do not recompute. The dict is a perfect fit for that because keys map directly to values.\nBut not every data structure maps inputs to outputs. Some model relationships between things. Session 10’s linked list (in the extension) modelled a sequence where each element knows only its neighbour. That is a different kind of structure.",
+    "crumbs": [
+      "Session 13 — choose your path",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Session 13a — The Josephus Problem</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13a-josephus.html#alternatives",
+    "href": "sessions/13a-josephus.html#alternatives",
+    "title": "14  Session 13a — The Josephus Problem",
+    "section": "14.2 Alternatives",
+    "text": "14.2 Alternatives\nThe Josephus problem: N people stand in a circle. Every Kth person is eliminated until one remains. Given N and K, who survives?\nYou could simulate this with a Python list: people.pop(index). That works. But list removal shifts every element after the removed one — it is doing memory work you cannot see. A linked list removal changes two pointers and nothing else.",
+    "crumbs": [
+      "Session 13 — choose your path",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Session 13a — The Josephus Problem</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13a-josephus.html#what-this-opens-up",
+    "href": "sessions/13a-josephus.html#what-this-opens-up",
+    "title": "14  Session 13a — The Josephus Problem",
+    "section": "14.3 What This Opens Up",
+    "text": "14.3 What This Opens Up\nCircular linked lists model circular sequences naturally: each node has a next pointer, and the last node’s next points back to the first. Removal in the middle is a pointer change. There is no “shift everything after.”",
+    "crumbs": [
+      "Session 13 — choose your path",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Session 13a — The Josephus Problem</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13a-josephus.html#new-task",
+    "href": "sessions/13a-josephus.html#new-task",
+    "title": "14  Session 13a — The Josephus Problem",
+    "section": "14.4 New Task",
+    "text": "14.4 New Task\nSimulate the Josephus problem using a circular linked list.\nclass Node:\n    def __init__(self, value):\n        self.value = value\n        self.next = None\n\ndef build_circle(n):\n    head = Node(1)\n    current = head\n    for i in range(2, n + 1):\n        current.next = Node(i)\n        current = current.next\n    current.next = head  # close the circle\n    return head\n\ndef josephus(n, k):\n    current = build_circle(n)\n    while current.next != current:  # more than one person\n        # advance k-1 steps (current will be the one before the eliminated)\n        for _ in range(k - 1):\n            current = current.next\n        print(f\"Eliminating {current.next.value}\")\n        current.next = current.next.next  # remove the next node\n        current = current.next\n    return current.value\n\nsurvivor = josephus(7, 3)\nprint(f\"Survivor: {survivor}\")\nRun it with different values of N and K. Watch who gets eliminated at each step.\n\nExtension: Write a function safe_position(n, k) that returns the starting position (1-indexed) you should choose to survive. Does the survivor position change smoothly as N increases, or does it jump around? Plot it if you can.",
+    "crumbs": [
+      "Session 13 — choose your path",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Session 13a — The Josephus Problem</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13b-directory-tree.html",
+    "href": "sessions/13b-directory-tree.html",
+    "title": "15  Session 13b — Directory Tree Walk",
+    "section": "",
+    "text": "15.1 Review\nSession 12’s Fibonacci function solved a problem by breaking it into smaller versions of the same problem: fib(n) in terms of fib(n-1) and fib(n-2). The key property was self-similarity — the smaller versions had the same shape as the original.\nA directory tree has the same property. A directory contains files and subdirectories. A subdirectory contains files and subdirectories. The structure is the same at every level.",
+    "crumbs": [
+      "Session 13 — choose your path",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Session 13b — Directory Tree Walk</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13b-directory-tree.html#alternatives",
+    "href": "sessions/13b-directory-tree.html#alternatives",
+    "title": "15  Session 13b — Directory Tree Walk",
+    "section": "15.2 Alternatives",
+    "text": "15.2 Alternatives\nYou could walk a directory tree iteratively using an explicit stack (like the Session 10 Stack). Push the root, pop a directory, add its contents, repeat. The iterative and recursive versions do the same work — they just manage the “what to do next” stack differently. Recursion uses the call stack implicitly; iteration manages it explicitly.",
+    "crumbs": [
+      "Session 13 — choose your path",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Session 13b — Directory Tree Walk</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13b-directory-tree.html#what-this-opens-up",
+    "href": "sessions/13b-directory-tree.html#what-this-opens-up",
+    "title": "15  Session 13b — Directory Tree Walk",
+    "section": "15.3 What This Opens Up",
+    "text": "15.3 What This Opens Up\nThe same pattern — a function that calls itself on its own components — appears everywhere in computing: file systems, HTML documents, arithmetic expressions, organisational hierarchies. It is called the composite pattern. Once you can write it, you can traverse any tree-shaped structure.",
+    "crumbs": [
+      "Session 13 — choose your path",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Session 13b — Directory Tree Walk</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13b-directory-tree.html#new-task",
+    "href": "sessions/13b-directory-tree.html#new-task",
+    "title": "15  Session 13b — Directory Tree Walk",
+    "section": "15.4 New Task",
+    "text": "15.4 New Task\nWrite a recursive directory tree walker.\nGiven a starting path, print the tree structure with indentation showing depth, and include file sizes.\nimport os\n\ndef walk_tree(path, indent=0):\n    name = os.path.basename(path)\n    if os.path.isfile(path):\n        size = os.path.getsize(path)\n        print(f\"{'  ' * indent}{name}  ({size} bytes)\")\n    elif os.path.isdir(path):\n        print(f\"{'  ' * indent}{name}/\")\n        try:\n            for entry in sorted(os.listdir(path)):\n                walk_tree(os.path.join(path, entry), indent + 1)\n        except PermissionError:\n            print(f\"{'  ' * (indent+1)}[permission denied]\")\n\nwalk_tree(\".\")\nRun it on a directory you know. Then add a max_depth parameter: if the current depth exceeds max_depth, stop descending.\nAlso compute and print total directory sizes: a directory’s size is the sum of its contents recursively.\n\nExtension: Walk a directory tree and compute word counts for every .txt or .py file. Print a summary: total words across all files, the five largest files by word count, and the most common word across all files. This uses the file-reading code from Session 4 — the word count function you wrote there should work unchanged here.",
+    "crumbs": [
+      "Session 13 — choose your path",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Session 13b — Directory Tree Walk</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13c-town-map.html",
+    "href": "sessions/13c-town-map.html",
+    "title": "16  Session 13c — Town Map",
+    "section": "",
+    "text": "16.1 Review\nSession 12 introduced the idea of breaking problems into smaller versions of themselves (recursion). Session 13b applied that to trees — structures where each node has children but no cycles. Now consider a different kind of structure: one where connections can go in any direction and there can be cycles. A road network, for example.",
+    "crumbs": [
+      "Session 13 — choose your path",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Session 13c — Town Map</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13c-town-map.html#alternatives",
+    "href": "sessions/13c-town-map.html#alternatives",
+    "title": "16  Session 13c — Town Map",
+    "section": "16.2 Alternatives",
+    "text": "16.2 Alternatives\nA tree is a special case of a graph: a connected graph with no cycles. The traversal techniques generalise — but cycle detection becomes necessary. Without it, a recursive traversal of a graph with a cycle will loop forever.\nBFS and DFS (breadth-first and depth-first search) are the two fundamental traversal strategies. BFS visits everything at distance 1 before anything at distance 2; DFS goes as deep as possible before backtracking. For “is there a path?” both work. For “what is the shortest path?” BFS is the right choice on unweighted graphs.",
+    "crumbs": [
+      "Session 13 — choose your path",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Session 13c — Town Map</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13c-town-map.html#what-this-opens-up",
+    "href": "sessions/13c-town-map.html#what-this-opens-up",
+    "title": "16  Session 13c — Town Map",
+    "section": "16.3 What This Opens Up",
+    "text": "16.3 What This Opens Up\nReal-world relationships — roads, friendships, web links, package dependencies — are graphs. Every “find the shortest route” problem, every “six degrees of separation” question, every “what depends on what” analysis is a graph problem. BFS is the starting tool.",
+    "crumbs": [
+      "Session 13 — choose your path",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Session 13c — Town Map</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/13c-town-map.html#new-task",
+    "href": "sessions/13c-town-map.html#new-task",
+    "title": "16  Session 13c — Town Map",
+    "section": "16.4 New Task",
+    "text": "16.4 New Task\nBuild a town map as an adjacency list and answer connectivity questions.\n# adjacency list: each town maps to its directly connected neighbours\ntown_map = {\n    \"Ayton\":     [\"Beeton\", \"Ceeton\"],\n    \"Beeton\":    [\"Ayton\", \"Deeton\"],\n    \"Ceeton\":    [\"Ayton\", \"Eeeton\"],\n    \"Deeton\":    [\"Beeton\", \"Feeton\"],\n    \"Eeeton\":    [\"Ceeton\", \"Feeton\"],\n    \"Feeton\":    [\"Deeton\", \"Eeeton\", \"Geeton\"],\n    \"Geeton\":    [\"Feeton\"],\n}\n\ndef are_connected(graph, start, end):\n    visited = set()\n    queue = [start]\n    while queue:\n        current = queue.pop(0)\n        if current == end:\n            return True\n        if current not in visited:\n            visited.add(current)\n            queue.extend(graph.get(current, []))\n    return False\n\ndef hops_between(graph, start, end):\n    visited = set()\n    queue = [(start, 0)]  # (town, distance)\n    while queue:\n        current, distance = queue.pop(0)\n        if current == end:\n            return distance\n        if current not in visited:\n            visited.add(current)\n            for neighbour in graph.get(current, []):\n                queue.append((neighbour, distance + 1))\n    return -1  # not connected\nTest: how many hops from Ayton to Geeton? Are all towns connected?\n\n\n\n\n\n\nNote\n\n\n\nKeep this map. Session 14 (Dijkstra’s shortest path) will add road distances to it and find the shortest weighted path on the same structure.\n\n\n\nExtension: Write reachable_within(graph, start, n) that returns all towns reachable from start in at most n hops. What does the set look like for n=1, 2, 3? At what value of n does it stop growing (i.e. every reachable town is included)?",
+    "crumbs": [
+      "Session 13 — choose your path",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Session 13c — Town Map</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/14-shortest-path.html",
+    "href": "sessions/14-shortest-path.html",
+    "title": "17  Session 14 — Shortest Path",
+    "section": "",
+    "text": "17.1 Review\nSession 13c’s BFS found the path with the fewest hops — it treated all roads as equal. Real roads are not equal: driving 10 km is not the same as driving 100 km. When connections have different costs, “fewest hops” is not the same as “shortest path.”\nAdd distances to the town map from Session 13c:",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Session 14 — Shortest Path</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/14-shortest-path.html#review",
+    "href": "sessions/14-shortest-path.html#review",
+    "title": "17  Session 14 — Shortest Path",
+    "section": "",
+    "text": "town_map = {\n    \"Ayton\":  [(\"Beeton\", 4),  (\"Ceeton\", 2)],\n    \"Beeton\": [(\"Ayton\", 4),   (\"Deeton\", 5)],\n    \"Ceeton\": [(\"Ayton\", 2),   (\"Eeeton\", 3)],\n    \"Deeton\": [(\"Beeton\", 5),  (\"Feeton\", 1)],\n    \"Eeeton\": [(\"Ceeton\", 3),  (\"Feeton\", 6)],\n    \"Feeton\": [(\"Deeton\", 1),  (\"Eeeton\", 6), (\"Geeton\", 2)],\n    \"Geeton\": [(\"Feeton\", 2)],\n}",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Session 14 — Shortest Path</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/14-shortest-path.html#alternatives",
+    "href": "sessions/14-shortest-path.html#alternatives",
+    "title": "17  Session 14 — Shortest Path",
+    "section": "17.2 Alternatives",
+    "text": "17.2 Alternatives\nOn an unweighted graph, BFS gives the shortest path (fewest hops). On a weighted graph, it does not — BFS ignores edge weights entirely.\nDijkstra’s algorithm generalises BFS for weighted graphs by always visiting the unvisited node with the lowest cumulative cost so far. It uses a priority queue instead of a plain queue: instead of “who has been waiting longest?” the question is “who is cheapest to reach right now?”",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Session 14 — Shortest Path</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/14-shortest-path.html#what-this-opens-up",
+    "href": "sessions/14-shortest-path.html#what-this-opens-up",
+    "title": "17  Session 14 — Shortest Path",
+    "section": "17.3 What This Opens Up",
+    "text": "17.3 What This Opens Up\nDijkstra is an example of a greedy algorithm: at each step, make the locally optimal choice (visit the cheapest unvisited node). For shortest paths on graphs with non-negative weights, greedy is globally optimal. That is not always true — many problems where greedy fails locally are the interesting cases — but for this problem it works.",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Session 14 — Shortest Path</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/14-shortest-path.html#new-task",
+    "href": "sessions/14-shortest-path.html#new-task",
+    "title": "17  Session 14 — Shortest Path",
+    "section": "17.4 New Task",
+    "text": "17.4 New Task\nFind the shortest path between two towns using Dijkstra’s algorithm.\nimport heapq\n\ndef dijkstra(graph, start, end):\n    # distances[town] = best known cost to reach town from start\n    distances = {town: float('inf') for town in graph}\n    distances[start] = 0\n    previous = {town: None for town in graph}\n\n    # priority queue: (cost, town)\n    queue = [(0, start)]\n\n    while queue:\n        cost, current = heapq.heappop(queue)\n\n        if current == end:\n            # reconstruct path\n            path = []\n            while current is not None:\n                path.append(current)\n                current = previous[current]\n            return cost, list(reversed(path))\n\n        if cost &gt; distances[current]:\n            continue  # stale entry in the queue\n\n        for neighbour, weight in graph.get(current, []):\n            new_cost = cost + weight\n            if new_cost &lt; distances[neighbour]:\n                distances[neighbour] = new_cost\n                previous[neighbour] = current\n                heapq.heappush(queue, (new_cost, neighbour))\n\n    return float('inf'), []  # no path found\n\ncost, path = dijkstra(town_map, \"Ayton\", \"Geeton\")\nprint(f\"Shortest path: {' → '.join(path)}, cost: {cost}\")\nCompare with the BFS result from Session 13c: are they different? Why?\n\nExtension: Run both BFS (hop count) and Dijkstra (weighted distance) on several pairs and compare. Find a pair where the fewest-hops path and the shortest-distance path are different routes. Explain why: a direct road with high cost vs a longer route with lower total cost.",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Session 14 — Shortest Path</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/15-huffman.html",
+    "href": "sessions/15-huffman.html",
+    "title": "18  Session 15 — Huffman Encoding",
+    "section": "",
+    "text": "18.1 Review\nLook back at the journey across Sessions 3–6:\nFixed-size encoding (like ASCII, where every character is 8 bits) wastes space: rare characters get the same allocation as common ones. What if you could give shorter codes to common characters and longer ones to rare characters?",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Session 15 — Huffman Encoding</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/15-huffman.html#review",
+    "href": "sessions/15-huffman.html#review",
+    "title": "18  Session 15 — Huffman Encoding",
+    "section": "",
+    "text": "Session 3: characters are numbers. ord('A') is 65. Every character has a fixed-size representation.\nSession 4: some characters appear more often than others. In English text, e is far more common than z.\nSession 5: RLE exploits patterns in sequences to make data smaller.\nSession 6: Base64 makes data bigger to make it compatible.",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Session 15 — Huffman Encoding</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/15-huffman.html#alternatives",
+    "href": "sessions/15-huffman.html#alternatives",
+    "title": "18  Session 15 — Huffman Encoding",
+    "section": "18.2 Alternatives",
+    "text": "18.2 Alternatives\nThe idea of variable-length codes is natural. The challenge is making them decodable: if a is 0 and b is 01, you cannot tell whether 0 is a or the start of b. Huffman’s insight is the prefix property: no code is the prefix of another. If you build the codes from a tree, the prefix property is guaranteed automatically.",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Session 15 — Huffman Encoding</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/15-huffman.html#what-this-opens-up",
+    "href": "sessions/15-huffman.html#what-this-opens-up",
+    "title": "18  Session 15 — Huffman Encoding",
+    "section": "18.3 What This Opens Up",
+    "text": "18.3 What This Opens Up\nHuffman encoding is used in JPEG, MP3, PNG, and many other formats — anywhere you want to compress data without losing any of it. It is lossless (unlike JPEG’s lossy colour compression) and it is optimal: no other prefix-code assignment can do better on the same input.",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Session 15 — Huffman Encoding</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/15-huffman.html#new-task",
+    "href": "sessions/15-huffman.html#new-task",
+    "title": "18  Session 15 — Huffman Encoding",
+    "section": "18.4 New Task",
+    "text": "18.4 New Task\nBuild a Huffman encoder and decoder.\nimport heapq\nfrom collections import Counter\n\nclass HuffmanNode:\n    def __init__(self, char, freq):\n        self.char = char\n        self.freq = freq\n        self.left = None\n        self.right = None\n\n    def __lt__(self, other):\n        return self.freq &lt; other.freq\n\ndef build_tree(text):\n    freq = Counter(text)\n    heap = [HuffmanNode(char, count) for char, count in freq.items()]\n    heapq.heapify(heap)\n\n    while len(heap) &gt; 1:\n        left = heapq.heappop(heap)\n        right = heapq.heappop(heap)\n        merged = HuffmanNode(None, left.freq + right.freq)\n        merged.left = left\n        merged.right = right\n        heapq.heappush(heap, merged)\n\n    return heap[0]\n\ndef build_codes(node, prefix=\"\", codes=None):\n    if codes is None:\n        codes = {}\n    if node.char is not None:\n        codes[node.char] = prefix or \"0\"  # single-character edge case\n    else:\n        build_codes(node.left,  prefix + \"0\", codes)\n        build_codes(node.right, prefix + \"1\", codes)\n    return codes\n\ndef huffman_encode(text):\n    tree = build_tree(text)\n    codes = build_codes(tree)\n    encoded = ''.join(codes[char] for char in text)\n    return encoded, codes, tree\n\ndef huffman_decode(encoded, tree):\n    result = []\n    node = tree\n    for bit in encoded:\n        node = node.left if bit == \"0\" else node.right\n        if node.char is not None:\n            result.append(node.char)\n            node = tree\n    return ''.join(result)\n\ntext = \"this is an example of huffman encoding\"\nencoded, codes, tree = huffman_encode(text)\ndecoded = huffman_decode(encoded, tree)\nassert decoded == text\nprint(f\"Original:  {len(text) * 8} bits (at 8 bits per character)\")\nprint(f\"Encoded:   {len(encoded)} bits\")\nprint(f\"Ratio:     {len(encoded) / (len(text) * 8):.2%}\")\nIf you saved a character frequency table in Session 4’s extension, use that as your input instead of the short example above.\n\nExtension: Compare the compression ratio of Huffman, RLE, and Base64 on the same input string. Huffman should win easily against RLE on natural language; Base64 will be larger than the original. Can you find an input where RLE beats Huffman? (Hint: highly repetitive inputs.)\n\n\n\n\n\n\nNoteLook how far you’ve come\n\n\n\nIn Session 3, you wrote ord('A') and saw that a character is a number. Today you built a system that assigns different-length numbers to different characters based on how often they appear — and proved that it can reconstruct the original exactly. Every session between then and now contributed something to making that possible.",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Session 15 — Huffman Encoding</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/16-testing.html",
+    "href": "sessions/16-testing.html",
+    "title": "19  Session 16 — Testing",
+    "section": "",
+    "text": "19.1 Review\nLook back at every session. Each one ended with a “New Task.” Each one began with a “Review” of the previous task. The question in Review was always the same: does it work? Is it right?\nYou answered that question by reading the code, running it, and thinking about it. That is a reasonable approach for a short program in a single session. It is not a reliable approach for code that needs to be maintained, extended, or handed to someone else.",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Session 16 — Testing</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/16-testing.html#alternatives",
+    "href": "sessions/16-testing.html#alternatives",
+    "title": "19  Session 16 — Testing",
+    "section": "19.2 Alternatives",
+    "text": "19.2 Alternatives\nThere are two ways to know your code is correct:\n\nConvince yourself by reading it and running it on a few examples\nWrite down the examples as tests that can be run automatically\n\nThe first is fast and fragile — it depends on you being in the right state of mind, on the right day, thinking of the right examples. The second is slower to write but can be run any time, by anyone, without thinking about it.\nTests are not just a safety net — they are a specification. A test says: “given this input, this is the correct output.” Before you write the code, the test tells you what “done” means. After you write the code, the test tells you if it still means the same thing.",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Session 16 — Testing</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/16-testing.html#what-this-opens-up",
+    "href": "sessions/16-testing.html#what-this-opens-up",
+    "title": "19  Session 16 — Testing",
+    "section": "19.3 What This Opens Up",
+    "text": "19.3 What This Opens Up\nYou have built programs across 15 sessions. Each one was reviewed and discussed. Now you formalise that review: write tests that express what you believed to be true about the programs, and see if the programs agree.",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Session 16 — Testing</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/16-testing.html#new-task",
+    "href": "sessions/16-testing.html#new-task",
+    "title": "19  Session 16 — Testing",
+    "section": "19.4 New Task",
+    "text": "19.4 New Task\nWrite a test suite for at least two of your earlier programs.\nChoose programs you care about. Good candidates: - The RPN calculator (Sessions 8–11): many edge cases to test - The Huffman encoder (Session 15): round-trip correctness is the key property - The stack (Session 10): boundary conditions (empty stack, single element) - The file reader (Sessions 4, 11): missing file, empty file\nUse Python’s built-in unittest module:\nimport unittest\nfrom calculator import calculate\n\nclass TestCalculator(unittest.TestCase):\n\n    def test_simple_addition(self):\n        self.assertEqual(calculate(\"3 4 +\"), 7.0)\n\n    def test_chain_operations(self):\n        self.assertEqual(calculate(\"5 1 2 + 4 * + 3 -\"), 14.0)\n\n    def test_division(self):\n        self.assertAlmostEqual(calculate(\"10 3 /\"), 3.333, places=2)\n\n    def test_division_by_zero(self):\n        with self.assertRaises(ValueError):\n            calculate(\"10 0 /\")\n\n    def test_empty_expression(self):\n        with self.assertRaises((ValueError, IndexError)):\n            calculate(\"\")\n\n    def test_unknown_token(self):\n        with self.assertRaises(ValueError):\n            calculate(\"3 foo +\")\n\nif __name__ == '__main__':\n    unittest.main()\nRun the tests: python -m pytest test_calculator.py or python test_calculator.py.\n\nSeeded-bug variant: ask your coach to introduce a subtle bug into one of your earlier programs — an off-by-one error in the Huffman tree, a wrong condition in the stack’s is_empty, a boundary error in Base64 padding. Your task: write a test that fails because of the bug, then fix the bug and make the test pass. This is the red-green-fix cycle.\n\n*Extension: Go back to your tests and think about what you did not test. What happens with: - An empty string passed to the Huffman encoder? - A single-element stack when you call pop() twice? - A Huffman frequency table where all characters appear equally often? - RLE encoding an empty string?\nWrite tests for the cases you missed. Do any of them fail? If so, is the failure in the test expectation or in the code?*\n\n\n\n\n\n\nNoteThe end of the beginning\n\n\n\nEvery session in this booklet, you discussed whether a solution was good — in “Alternatives” at the start and by reading the code you wrote. Now you have a way to prove it.\nTesting does not make programs correct. It makes correctness visible — now and in the future, for you and for anyone else who touches the code. That is the last idea this booklet wanted to give you, and you have arrived at it by building everything that made it necessary.\nBooklet 2, Curiouser and Curiouser, takes one continuous project from a command-line tool all the way to a deployed web application. The question there is not “what does a computer do with data?” but “how do you build something that works in the real world?” Same four-beat structure. New set of problems. Same habit of asking whether the solution is good.",
+    "crumbs": [
+      "Closing sessions",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Session 16 — Testing</span>"
+    ]
+  },
+  {
+    "objectID": "../README.html",
+    "href": "../README.html",
+    "title": "Through the Coding Glass",
+    "section": "",
+    "text": "The booklets\nBeyond the Prompt — in a world where generative AI can produce working code on demand, this series teaches what AI cannot: the internal model needed to understand what that code is actually doing, judge whether it is correct, and know what to ask for in the first place."
+  },
+  {
+    "objectID": "../README.html#the-booklets",
+    "href": "../README.html#the-booklets",
+    "title": "Through the Coding Glass",
+    "section": "",
+    "text": "Booklet 1 — Through the Coding Glass\nThe moment of crossing over\nFoundations. Computer science and software engineering concepts explored through small, self-contained coding exercises. The student crosses from “I can write a loop” to “I understand what a computer is actually doing with data.” Ends with Huffman encoding and a test suite.\n→ booklet-01-foundations/\n\n\n\nBooklet 2 — Curiouser and Curiouser\nEvery layer we add reveals another layer beneath it\nA single continuous application built across 14 sessions: from a CLI tool with a custom file format to a deployed web application with a shared data layer. The student ends with something running at a real URL that they built entirely themselves from the ground up.\n→ booklet-02-curiouser/\n\n\n\nBooklet 3 — We’re All Mad Here\nProduction systems are chaotic and that’s normal — here’s how you navigate it\nStatus: title confirmed, content to be scoped separately.\n→ booklet-03-mad/"
+  },
+  {
+    "objectID": "../README.html#format",
+    "href": "../README.html#format",
+    "title": "Through the Coding Glass",
+    "section": "Format",
+    "text": "Format\nEach booklet is a Quarto book rendered to: - Static website (published to GitHub Pages) - PDF (for download) - EPUB (for e-readers)"
+  },
+  {
+    "objectID": "../README.html#session-format",
+    "href": "../README.html#session-format",
+    "title": "Through the Coding Glass",
+    "section": "Session format",
+    "text": "Session format\nEvery session in every booklet follows the same four-beat structure:\n\nReview — look at the previous session’s solution together\nAlternatives — other ways it could have been done, and whether any are better\nWhat this opens up — the problem or question the current solution exposes\nNew task — the next exercise, tied to the new concept"
+  },
+  {
+    "objectID": "../README.html#time-commitment",
+    "href": "../README.html#time-commitment",
+    "title": "Through the Coding Glass",
+    "section": "Time commitment",
+    "text": "Time commitment\nBooklet 1: under 10 hours total — suitable for an hour a day (two weeks), once or twice a week with a coach (6–12 weeks), or intensive (a session or two per day)."
+  }
+]
