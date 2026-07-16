@@ -31,7 +31,7 @@ powerful the deeper you go. Each booklet takes you further in.
 
 ::: {.g-col-12 .g-col-md-4}
 ### Booklet 1
-**[Through the Coding Glass](booklet-01-foundations/index.qmd)**
+**[Through the Coding Glass](booklet-01/index.html)**
 
 *The moment of crossing over*
 
@@ -42,12 +42,12 @@ a loop" to "I understand what a computer is actually doing with data."
 Ends with Huffman encoding and a test suite.
 Ends with **understanding**.
 
-[Start reading →](booklet-01-foundations/index.qmd)
+[Start reading →](booklet-01/index.html)
 :::
 
 ::: {.g-col-12 .g-col-md-4}
 ### Booklet 2
-**[Curiouser and Curiouser](booklet-02-curiouser/index.qmd)**
+**[Curiouser and Curiouser](booklet-02/index.html)**
 
 *Every layer reveals another layer beneath it*
 
@@ -58,7 +58,7 @@ where the CLI and web interface share the same database.
 Ends at a real URL you built from scratch.
 Ends with **something shipped**.
 
-[Start reading →](booklet-02-curiouser/index.qmd)
+[Start reading →](booklet-02/index.html)
 :::
 
 ::: {.g-col-12 .g-col-md-4}

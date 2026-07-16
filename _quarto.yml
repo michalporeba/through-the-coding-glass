@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - index.qmd
 
 website:
   title: "Through the Coding Glass"
@@ -9,9 +11,9 @@ website:
       - text: "Home"
         href: index.qmd
       - text: "Booklet 1 — Foundations"
-        href: booklet-01-foundations/index.qmd
+        href: booklet-01/index.html
       - text: "Booklet 2 — Curiouser and Curiouser"
-        href: booklet-02-curiouser/index.qmd
+        href: booklet-02/index.html
     right:
       - icon: github
         href: https://github.com/michalpor/through-the-coding-glass
